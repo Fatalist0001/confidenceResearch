@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-09",
+  "updated": "2026-11-29",
   "purpose": "One entry per model family. The runner reads the flags from here instead of relying on prose, so an agent picks a profile instead of reproducing model exceptions from memory.",
   "how_to_use": "scripts/run.ps1 -Profile <id> -Stage <stage> -Tag <tag> -Model <path.gguf>",
   "profile_fields": {
@@ -93,6 +93,42 @@
         "Generation inputs have no gold answers or supporting-fact annotations. The runner uses the matching *.questions.jsonl only for labeling.",
         "Never run probe.py, baseline calibration, layer selection or training on this profile. -Stage transfer applies the saved main_qwen08_q4 probe as-is."
       ]
+    },
+    "hotpot-qwen2b": {
+      "description": "Local HotpotQA series: Qwen3.5-2B Q4_K_M, source-selected C/12.",
+      "applies_to": ["qwen3.5"], "binary": "active", "flags": {"max_len": 8192, "layers": "12"},
+      "inputs": {"pilot": {"source": "data/hotpotqa_qwen08_v2/pilot.jsonl", "questions": "data/hotpotqa_qwen08_v2/pilot.questions.jsonl"}, "main": {"source": "data/hotpotqa_qwen08_v2/main.jsonl", "questions": "data/hotpotqa_qwen08_v2/main.questions.jsonl"}},
+      "prompt_expectation": {"add_bos": false, "first_token": 248045},
+      "evaluation": {"kind": "hotpotqa_frozen_transfer", "source_run": "main_qwen35_2b_q4", "protocol": "data/hotpotqa_series_v1/qwen2b/protocol.json", "label_column": "hotpot_em", "required_splits": ["test"], "expected_rows": {"pilot": 200, "main": 500}}
+    },
+    "hotpot-qwen4b": {
+      "description": "Local HotpotQA series: Qwen3.5-4B Q4_K_M, source-selected C/15.",
+      "applies_to": ["qwen3.5"], "binary": "active", "flags": {"max_len": 8192, "layers": "15"},
+      "inputs": {"pilot": {"source": "data/hotpotqa_qwen08_v2/pilot.jsonl", "questions": "data/hotpotqa_qwen08_v2/pilot.questions.jsonl"}, "main": {"source": "data/hotpotqa_qwen08_v2/main.jsonl", "questions": "data/hotpotqa_qwen08_v2/main.questions.jsonl"}},
+      "prompt_expectation": {"add_bos": false, "first_token": 248045},
+      "evaluation": {"kind": "hotpotqa_frozen_transfer", "source_run": "main_qwen35_4b_q4", "protocol": "data/hotpotqa_series_v1/qwen4b/protocol.json", "label_column": "hotpot_em", "required_splits": ["test"], "expected_rows": {"pilot": 200, "main": 500}}
+    },
+    "hotpot-qwen9b": {
+      "description": "Local HotpotQA series: Qwen3.5-9B Q4_K_M, C/16; skip main if pilot projects over 30 minutes.",
+      "applies_to": ["qwen3.5"], "binary": "active", "flags": {"max_len": 8192, "layers": "16", "ngl": 99},
+      "pilot_gate": {"max_estimated_hours": 0.5},
+      "inputs": {"pilot": {"source": "data/hotpotqa_qwen08_v2/pilot.jsonl", "questions": "data/hotpotqa_qwen08_v2/pilot.questions.jsonl"}, "main": {"source": "data/hotpotqa_qwen08_v2/main.jsonl", "questions": "data/hotpotqa_qwen08_v2/main.questions.jsonl"}},
+      "prompt_expectation": {"add_bos": false, "first_token": 248045},
+      "evaluation": {"kind": "hotpotqa_frozen_transfer", "source_run": "main_qwen35_9b_q4", "protocol": "data/hotpotqa_series_v1/qwen9b/protocol.json", "label_column": "hotpot_em", "required_splits": ["test"], "expected_rows": {"pilot": 200, "main": 500}}
+    },
+    "hotpot-gemmae2b": {
+      "description": "Local HotpotQA series: Gemma 4 E2B with BOS; source C/19 was trained without BOS.",
+      "applies_to": ["gemma4-small"], "binary": "active", "flags": {"max_len": 8192, "layers": "19"},
+      "inputs": {"pilot": {"source": "data/hotpotqa_qwen08_v2/pilot.jsonl", "questions": "data/hotpotqa_qwen08_v2/pilot.questions.jsonl"}, "main": {"source": "data/hotpotqa_qwen08_v2/main.jsonl", "questions": "data/hotpotqa_qwen08_v2/main.questions.jsonl"}},
+      "prompt_expectation": {"add_bos": true, "first_token": 2},
+      "evaluation": {"kind": "hotpotqa_frozen_transfer", "source_run": "main_gemma4e2b", "protocol": "data/hotpotqa_series_v1/gemmae2b/protocol.json", "label_column": "hotpot_em", "required_splits": ["test"], "expected_rows": {"pilot": 200, "main": 500}}
+    },
+    "hotpot-gemmae4b": {
+      "description": "Local HotpotQA series: Gemma 4 E4B with BOS, source-selected C/20.",
+      "applies_to": ["gemma4-small"], "binary": "active", "flags": {"max_len": 8192, "layers": "20"},
+      "inputs": {"pilot": {"source": "data/hotpotqa_qwen08_v2/pilot.jsonl", "questions": "data/hotpotqa_qwen08_v2/pilot.questions.jsonl"}, "main": {"source": "data/hotpotqa_qwen08_v2/main.jsonl", "questions": "data/hotpotqa_qwen08_v2/main.questions.jsonl"}},
+      "prompt_expectation": {"add_bos": true, "first_token": 2},
+      "evaluation": {"kind": "hotpotqa_frozen_transfer", "source_run": "main_gemma4e4b_bos_master", "protocol": "data/hotpotqa_series_v1/gemmae4b/protocol.json", "label_column": "hotpot_em", "required_splits": ["test"], "expected_rows": {"pilot": 200, "main": 500}}
     },
     "qwen9b": {
       "description": "Qwen 3.5 9B Q4_K_M: 5.68 GB, fits 6 GB VRAM only with -ngl 99 (peak 5860 MiB).",

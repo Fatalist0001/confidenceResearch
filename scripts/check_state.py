@@ -357,9 +357,11 @@ def check_registry(rep, runs_doc):
                 rep.add(f"{name}: transfer summary matches artifacts",
                         bool(summary) and all(summary[key] == transfer.get(key) for key in summary))
                 feature = transfer.get("frozen_feature") or {}
+                source_run = evaluation.get("source_run")
+                expected = (main_runs.get(source_run, {}).get("probe") or {}) if source_run else {"layer_id": 13, "lambda": 1000.0}
                 rep.add(f"{name}: frozen feature is not fitted on target",
-                        feature.get("point") == "C" and feature.get("layer_id") == 13 and
-                        feature.get("target_array_index") == 0 and feature.get("lambda") == 1000.0 and
+                        bool(expected) and feature.get("point") == "C" and feature.get("layer_id") == expected.get("layer_id") and
+                        feature.get("target_array_index") == 0 and feature.get("lambda") == expected.get("lambda") and
                         feature.get("fit_on_target") is False and feature.get("calibration") is False)
                 source = transfer.get("source_probe") or {}
                 source_path = source.get("path", "")
@@ -379,7 +381,24 @@ def check_registry(rep, runs_doc):
                             sum(r.get("analysis_included") == "1" for r in score_rows) == primary_n and
                             all(all(bool(r.get(key, "")) == (r.get("analysis_included") == "1")
                                     for key in ("frozen_probe_logit", "first_token_logprob", "negative_first_token_entropy"))
-                                for r in score_rows))
+                                 for r in score_rows))
+
+        if entry.get("holdout_readout"):
+            holdout = entry["holdout_readout"]
+            result_dir = os.path.join(OUT, holdout["directory"])
+            result = read_json(os.path.join(result_dir, "result.json"))
+            scored = read_csv_rows(os.path.join(result_dir, "test_scores.csv"))
+            included = [r for r in scored if r["analysis_included"] == "1"]
+            rep.add(f"{name}: holdout scores, weights and fit provenance",
+                    result["run"] == name and len(scored) == holdout["planned_test"] and
+                    len(included) == holdout["test_n"] and not set(result["fit"]["train_ids"]).intersection(r["id"] for r in scored) and
+                    sha256(os.path.join(result_dir, "test_scores.csv")) == result["scores"]["sha256"] and
+                    sha256(os.path.join(result_dir, "adapted_model.npz")) == result["model"]["sha256"])
+            for method, measured in holdout["methods"].items():
+                kept = [r for r in included if r[method + "_retained"] == "1"]
+                rep.add(f"{name}: {method} held-out errors at half coverage",
+                        len(kept) == measured["retained"] == (len(included) + 1) // 2 and
+                        sum(r["hotpot_em"] == "0" for r in kept) == measured["wrong"])
 
     for name, entry in pilots.items():
         path = os.path.join(OUT, name)

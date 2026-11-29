@@ -58,6 +58,8 @@
 /pipeline/data/hotpotqa_raw/
 /pipeline/data/hotpotqa_qwen08_v*/*.jsonl
 /pipeline/data/hotpotqa_qwen08_v*/*.tokens.stderr.txt
+/pipeline/data/hotpotqa_series_v*/*/*.tokens.jsonl
+/pipeline/data/hotpotqa_series_v*/*/*.tokens.stderr.txt
 
 .env
 .vscode

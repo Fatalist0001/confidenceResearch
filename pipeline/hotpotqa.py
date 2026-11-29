@@ -165,10 +165,14 @@ def make_inputs(rows):
     return inputs, questions
 
 
-def check_token_counts(tokens, inputs, max_len=8192, answer_budget=64):
+def check_token_counts(tokens, inputs, max_len=8192, answer_budget=64, add_bos=False, first_token=None):
     require([r.get("id") for r in tokens] == [r["id"] for r in inputs], "token diagnostic ID order mismatch")
     require([r.get("row") for r in tokens] == list(range(len(inputs))), "token diagnostic row mismatch")
-    require(all(r.get("add_bos") is False for r in tokens), "Qwen must report add_bos=false")
+    require(all(r.get("add_bos") is add_bos for r in tokens), f"expected add_bos={add_bos}")
+    if add_bos:
+        require(all(r["first_token"] == r["bos_id"] for r in tokens), "missing leading BOS")
+    if first_token is not None:
+        require(all(r["first_token"] == first_token for r in tokens), "unexpected first prompt token")
     lengths = [r["n_prompt"] for r in tokens]
     require(lengths and all(isinstance(n, int) and 0 < n <= max_len - answer_budget for n in lengths),
             "a prompt does not leave the frozen 64-token answer budget; do not replace questions")
@@ -176,7 +180,7 @@ def check_token_counts(tokens, inputs, max_len=8192, answer_budget=64):
     require(tokens[0]["rendered_prompt"].count(inputs[0]["question"]) == 1, "rendered prompt changed/doubled the user text")
     return {"rows": len(tokens), "min": min(lengths), "max": max(lengths),
             "median": float(np.median(lengths)), "answer_budget": answer_budget,
-            "first_token": tokens[0]["first_token"], "add_bos": False,
+            "first_token": tokens[0]["first_token"], "add_bos": add_bos,
             "first_rendered_sha256": hashlib.sha256(tokens[0]["rendered_prompt"].encode("utf-8")).hexdigest()}
 
 
@@ -276,10 +280,14 @@ def prepare(args):
 
 def check_protocol(path, kind, input_path=None, questions_path=None, model_path=None):
     protocol = read_json(path)
-    require(protocol.get("schema_version") == 1 and protocol.get("kind") == KIND and protocol.get("profile") == PROFILE,
-            "not the frozen Qwen HotpotQA protocol")
-    require(protocol["flags"] == profile_flags(), "profile flags changed since protocol freeze")
-    require(protocol["source_probe"]["sha256"] == PROBE_SHA, "wrong source probe")
+    if protocol.get("schema_version") == 2:
+        from hotpotqa_series import check_definition
+        check_definition(protocol, path)
+    else:
+        require(protocol.get("schema_version") == 1 and protocol.get("kind") == KIND and protocol.get("profile") == PROFILE,
+                "not the frozen Qwen HotpotQA protocol")
+        require(protocol["flags"] == profile_flags(), "profile flags changed since protocol freeze")
+        require(protocol["source_probe"]["sha256"] == PROBE_SHA, "wrong source probe")
     require(protocol["evaluation"]["expected_rows"] == COUNTS, "sample sizes changed")
     all_ids = protocol["stages"]["pilot"]["ids"] + protocol["stages"]["main"]["ids"]
     require(len(all_ids) == len(set(all_ids)) == sum(COUNTS.values()), "pilot/evaluation IDs overlap")
@@ -290,7 +298,8 @@ def check_protocol(path, kind, input_path=None, questions_path=None, model_path=
             "input/gold/sample ID order mismatch")
     require(all(set(r) == {"id", "question", "split", "dataset"} and r["split"] == "test" and r["dataset"] == "hotpotqa" for r in inputs),
             "generation JSONL contains annotations, answers or a non-test split")
-    check_token_counts(read_jsonl(check_fingerprint(stage["tokens"])), inputs)
+    expectation = protocol["prompt_expectation"] if protocol["schema_version"] == 2 else {}
+    check_token_counts(read_jsonl(check_fingerprint(stage["tokens"])), inputs, **expectation)
     check_fingerprint(protocol["source_probe"])
     check_fingerprint(protocol["source_config"])
     check_fingerprint(protocol["source_audit"])
@@ -308,7 +317,7 @@ def check_run(directory, protocol_path, kind, questions_path=None):
     directory = Path(directory)
     runner = read_json(directory / "runner.json")
     evaluation = runner.get("evaluation") or {}
-    require(runner["profile"] == PROFILE and runner["stage"] == kind and runner["flags"] == FLAGS,
+    require(runner["profile"] == protocol["profile"] and runner["stage"] == kind and runner["flags"] == protocol["flags"],
             "runner profile/stage/flags mismatch")
     require(evaluation.get("kind") == KIND and evaluation.get("protocol_sha256", "").lower() == sha256(protocol_path),
             "runner did not use this frozen protocol")
@@ -318,9 +327,11 @@ def check_run(directory, protocol_path, kind, questions_path=None):
             Path(runner["questions"]).resolve() == Path(protocol["stages"][kind]["questions"]["path"]).resolve(), "runner input/gold path mismatch")
     config = read_json(directory / "config.json")
     require(Path(config["batch"]).resolve() == Path(runner["input"]).resolve(), "config batch does not match the frozen input")
-    require(config["model_name"] == "Qwen3.5-0.8B" and Path(config["model"]).resolve() == Path(protocol["model"]["path"]).resolve(), "wrong target model")
-    require(config["layers"] == [13] and config["n_layers"] == 24 and config["n_embd"] == 1024 and config["n_layers_selected"] == 1,
-            "target is not the frozen C/model-layer-13 feature")
+    feature = frozen_feature(protocol)
+    require(config["model_name"] == feature["model_name"] and Path(config["model"]).resolve() == Path(protocol["model"]["path"]).resolve(), "wrong target model")
+    require(config["layers"] == [feature["layer_id"]] and config["n_layers"] == feature["n_layers"] and
+            config["n_embd"] == feature["width"] and config["n_layers_selected"] == 1,
+            f"target is not the frozen C/model-layer-{feature['layer_id']} feature")
     require(config["generate"] is True and config["template"] is True and config["thinking"] is False and
             config["max_len"] == 8192 and config["max_new_tokens"] == 64 and config.get("sampling", {}).get("type") == "raw_argmax",
             "generation differs from the frozen raw-argmax protocol")
@@ -427,6 +438,12 @@ def primary_indices(meta, hidden, layer_index):
     return idx, reasons
 
 
+def frozen_feature(protocol):
+    if protocol["schema_version"] == 1:
+        return {"model_name": "Qwen3.5-0.8B", "layer_id": 13, "n_layers": 24, "width": 1024, "lambda": 1000.0}
+    return protocol["feature"]
+
+
 def score(args):
     directory = Path(args.dir)
     out, scores_out = Path(args.out), Path(args.scores_out)
@@ -443,8 +460,9 @@ def score(args):
         str(r["completed"]) == saved["completed"] for r, saved in zip(expected, labels)), "saved official labels are inconsistent")
     probe = load_probe_model(protocol["source_probe"]["path"])
     hidden = np.load(directory / "hidden_c.npy", mmap_mode="r", allow_pickle=False)
-    require(hidden.shape == (COUNTS["main"], 1, 1024) and hidden.dtype == np.float16, "wrong target hidden shape/dtype")
-    layer_index = config["layers"].index(probe["info"]["layer_id"])
+    feature = frozen_feature(protocol)
+    require(hidden.shape == (COUNTS["main"], 1, feature["width"]) and hidden.dtype == np.float16, "wrong target hidden shape/dtype")
+    layer_index = config["layers"].index(feature["layer_id"])
     idx, analysis_reasons = primary_indices(meta, hidden, layer_index)
     y = np.asarray([expected[i]["hotpot_em"] for i in idx], dtype=float)
     require(len(y) > 0 and 0 < y.sum() < len(y), "primary completed cohort must contain both classes")
@@ -456,7 +474,7 @@ def score(args):
     all_f1 = np.asarray([r["hotpot_f1"] for r in expected], dtype=float)
     results = {
         "kind": KIND, "protocol": fingerprint(args.protocol), "source_probe": protocol["source_probe"],
-        "frozen_feature": {"point": "C", "layer_id": 13, "target_array_index": layer_index, "lambda": 1000.0,
+        "frozen_feature": {"point": "C", "layer_id": feature["layer_id"], "target_array_index": layer_index, "lambda": feature["lambda"],
                            "standardization": "unchanged saved train mu/sd", "fit_on_target": False, "calibration": False},
         "dataset": protocol["dataset"], "binary_caveat": protocol["binary_caveat"],
         "accuracy_all_attempts": {"n": len(meta), "correct": int(all_em.sum()), "em": float(all_em.mean()), "em_ci": mean_ci(all_em),
@@ -482,7 +500,7 @@ def score(args):
     for j, i in enumerate(idx):
         score_rows[i].update(frozen_probe_logit=format(probe_score[j], ".17g"), first_token_logprob=format(scores["logprob"][j], ".17g"),
                              negative_first_token_entropy=format(scores["negative_entropy"][j], ".17g"))
-    require(sha256(PROBE_PATH) == PROBE_SHA, "source probe changed during scoring")
+    check_fingerprint(protocol["source_probe"])
     write_csv(scores_out, score_rows)
     results["scores"] = fingerprint(scores_out)
     write_json(out, results)

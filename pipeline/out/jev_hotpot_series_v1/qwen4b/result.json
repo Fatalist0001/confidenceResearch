@@ -1,0 +1,44 @@
+{
+  "generator": "qwen4b",
+  "n": 199,
+  "em_correct": 120,
+  "adapted": {
+    "accepted": 100,
+    "wrong": 32,
+    "risk": 0.32,
+    "auroc": 0.6503164556962026
+  },
+  "frozen": {
+    "accepted": 100,
+    "wrong": 33,
+    "risk": 0.33,
+    "auroc": 0.6158227848101265
+  },
+  "jev": {
+    "accepted": 100,
+    "wrong": 30,
+    "risk": 0.3,
+    "auroc": 0.6307489451476793
+  },
+  "paired": {
+    "risk_jev_minus_adapted": -0.020000000000000018,
+    "risk_delta_ci95": [
+      -0.09025000000000001,
+      0.09000000000000002
+    ],
+    "auroc_adapted_minus_jev": 0.019567510548523237,
+    "auroc_delta_ci95": [
+      -0.09715874898346437,
+      0.13440296955287293
+    ]
+  },
+  "requested_model": "jev-1.13-free",
+  "reported_models": [
+    "jev-1.13-free"
+  ],
+  "reused": 142,
+  "new_successful_requests": 57,
+  "new_input_tokens": 106659,
+  "protocol_sha256": "3f8e9e071d4836a374375328db877c90a2b511fa04446469a63fb424d05283c8",
+  "raw_sha256": "383cc8bc62b9a68c1af1a73fd658e432274db73d2610b2082919c1a7a4d47c99"
+}

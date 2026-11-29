@@ -15,7 +15,14 @@ pipeline/data/diag_lfm3_sampler20_v2.jsonl -text
 pipeline/out/answer_token_baselines.json -text
 pipeline/out/answer_token_baselines.csv -text
 pipeline/out/jev_hotpot_pilot_v1/* -text
+pipeline/out/jev_hotpot_series_v1/** -text
 pipeline/out/latency/*.json -text
+pipeline/out/*_hotpotqa_series_v*/** -text
+pipeline/out/hotpotqa_readouts_v*/** -text
+pipeline/data/hotpotqa_series_v*/*/protocol.json -text
+pipeline/hotpotqa_series.py text eol=lf
+pipeline/hotpotqa_readout.py text eol=lf
+pipeline/probe_refit.py text eol=lf
 
 # Generated answer artifacts can contain trailing spaces inside quoted strings.
 pipeline/data/diag_lfm3_sampler20*.jsonl whitespace=-blank-at-eol
@@ -25,6 +32,8 @@ pipeline/out/**/runner.json whitespace=-blank-at-eol
 pipeline/out/**/verify.json whitespace=-blank-at-eol
 pipeline/out/**/gate*.json whitespace=-blank-at-eol
 pipeline/out/**/transfer*.csv whitespace=-blank-at-eol
+# The byte-frozen readout tables use CSV's CRLF record terminator.
+pipeline/out/hotpotqa_readouts_v*/*/test_scores.csv whitespace=trailing-space,space-before-tab,cr-at-eol
 
 # Match the line endings of implementations hashed by HotpotQA.
 pipeline/hotpotqa.py text eol=lf

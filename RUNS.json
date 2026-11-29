@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-09",
+  "updated": "2026-11-29",
   "generator": "scripts/build_runs.py",
   "generated_from": "pipeline/out/*/{config.json,meta.jsonl,labels.csv,baseline.json,probe.json,verify.json,transfer.json}",
   "read_this_first": "docs/START-HERE.md",
@@ -1256,6 +1256,1018 @@
         "warns": 0
       },
       "notes": "Master binary, leading <bos>, arch llama. Statistically indistinguishable from Qwen 9B and Gemma E4B."
+    },
+    "main_qwen2b_hotpotqa_series_v1": {
+      "kind": "main",
+      "family": "qwen3.5",
+      "model": "Qwen3.5-2B Q4_K_M",
+      "status": "valid",
+      "canonical": false,
+      "usable_for_analysis": true,
+      "prompt_regime": "default_bos",
+      "restriction": null,
+      "meta_rows": 500,
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "shape": [
+        500,
+        1,
+        2048
+      ],
+      "labels": {
+        "rows": 500,
+        "labeled": 500,
+        "null": 0,
+        "truncated": 1,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.492
+      },
+      "baseline_test_auroc": null,
+      "probe": null,
+      "probe_status": "frozen_transfer",
+      "verify": {
+        "status": "passed",
+        "fails": 0,
+        "warns": 0
+      },
+      "notes": "Same HotpotQA documents and IDs as the 0.8B anchor, one source-selected layer. Frozen transfer and target-trained readout are separate; Jev scores the same eligible held-out candidate answers.",
+      "evaluation": {
+        "kind": "hotpotqa_frozen_transfer",
+        "source_run": "main_qwen35_2b_q4",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      },
+      "transfer": {
+        "source_probe": {
+          "path": "D:/VScode_pr/confidenceResearch/pipeline/out/main_qwen35_2b_q4/probe_model.npz",
+          "sha256": "7cb3253f1e28ef8c478f7e542bc059e2efadf5384945648979b014ac07c85c47",
+          "bytes": 52248
+        },
+        "protocol": {
+          "path": "D:/VScode_pr/confidenceResearch/pipeline/data/hotpotqa_series_v1/qwen2b/protocol.json",
+          "sha256": "f22232207f4ad3624d5c9526395763f922111c53a9a1f5990ca18be1cdc2996b",
+          "bytes": 65602
+        },
+        "frozen_feature": {
+          "point": "C",
+          "layer_id": 12,
+          "target_array_index": 0,
+          "lambda": 3000.0,
+          "standardization": "unchanged saved train mu/sd",
+          "fit_on_target": false,
+          "calibration": false
+        },
+        "accuracy_all_attempts": {
+          "n": 500,
+          "correct": 246,
+          "em": 0.492,
+          "em_ci": [
+            0.45195,
+            0.536
+          ],
+          "f1": 0.6526897385912914,
+          "f1_ci": [
+            0.6187464187598115,
+            0.6885263832897606
+          ]
+        },
+        "coverage": {
+          "attempted": 500,
+          "primary": 499,
+          "primary_fraction": 0.998,
+          "completed": 499,
+          "completion_reasons": {
+            "completed": 499,
+            "truncated": 1
+          },
+          "analysis_reasons": {
+            "included": 499,
+            "truncated": 1
+          },
+          "truncated": 1,
+          "empty_answers": 0
+        },
+        "primary": {
+          "n": 499,
+          "correct": 246,
+          "em": 0.49298597194388777,
+          "f1": 0.6526889941305729,
+          "label_column": "hotpot_em",
+          "same_rows_for_all_methods": true
+        },
+        "metrics": {
+          "probe": {
+            "n": 499,
+            "pos": 246,
+            "base_rate": 0.49298597194388777,
+            "auroc": 0.6026221922298275,
+            "auprc": 0.5885592492217776,
+            "auroc_ci": [
+              0.5541309465816452,
+              0.6507967088419324
+            ],
+            "auprc_ci": [
+              0.5315981531000742,
+              0.6584965750344778
+            ]
+          },
+          "logprob": {
+            "n": 499,
+            "pos": 246,
+            "base_rate": 0.49298597194388777,
+            "auroc": 0.6634049937337319,
+            "auprc": 0.6122845454283631,
+            "auroc_ci": [
+              0.6118781033551194,
+              0.710710216807724
+            ],
+            "auprc_ci": [
+              0.5546505391131477,
+              0.6836619313604444
+            ]
+          },
+          "negative_entropy": {
+            "n": 499,
+            "pos": 246,
+            "base_rate": 0.49298597194388777,
+            "auroc": 0.666827340210161,
+            "auprc": 0.6192598047888833,
+            "auroc_ci": [
+              0.6181798473756882,
+              0.7127408683892726
+            ],
+            "auprc_ci": [
+              0.5614156408327037,
+              0.6919379550920257
+            ]
+          }
+        },
+        "paired_deltas": {
+          "probe_vs_logprob": {
+            "auroc": {
+              "delta": -0.06078280150390436,
+              "ci": [
+                -0.12051597653369701,
+                0.0007159488289193831
+              ]
+            },
+            "auprc": {
+              "delta": -0.023725296206585478,
+              "ci": [
+                -0.08871557566420575,
+                0.04281978432838248
+              ]
+            }
+          },
+          "probe_vs_negative_entropy": {
+            "auroc": {
+              "delta": -0.0642051479803335,
+              "ci": [
+                -0.1263329954628663,
+                -0.0012294143255430175
+              ]
+            },
+            "auprc": {
+              "delta": -0.030700555567105714,
+              "ci": [
+                -0.09504132586504442,
+                0.03567967012701667
+              ]
+            }
+          }
+        },
+        "retained_accuracy_50": {
+          "probe": {
+            "retained": 250,
+            "correct": 139,
+            "accuracy": 0.556,
+            "coverage": 0.501002004008016
+          },
+          "logprob": {
+            "retained": 250,
+            "correct": 154,
+            "accuracy": 0.616,
+            "coverage": 0.501002004008016
+          },
+          "negative_entropy": {
+            "retained": 250,
+            "correct": 156,
+            "accuracy": 0.624,
+            "coverage": 0.501002004008016
+          }
+        },
+        "binary_caveat": "Source 3ad2230/37, default_bos; HotpotQA 785322d17/12033, stock template with tokenizer BOS policy."
+      },
+      "holdout_readout": {
+        "directory": "hotpotqa_readouts_v1/qwen2b",
+        "train_n": 299,
+        "lambda": 30.0,
+        "planned_test": 199,
+        "test_n": 199,
+        "test_correct": 95,
+        "methods": {
+          "adapted": {
+            "auroc": 0.6379554655870445,
+            "retained": 100,
+            "wrong": 43
+          },
+          "frozen": {
+            "auroc": 0.641497975708502,
+            "retained": 100,
+            "wrong": 44
+          }
+        }
+      },
+      "jev_comparison": {
+        "directory": "jev_hotpot_series_v1/qwen2b",
+        "requested_model": "jev-1.13-free",
+        "n": 199,
+        "em_correct": 95,
+        "jev": {
+          "accepted": 100,
+          "wrong": 38,
+          "risk": 0.38,
+          "auroc": 0.7051619433198381
+        },
+        "paired": {
+          "risk_jev_minus_adapted": -0.04999999999999999,
+          "risk_delta_ci95": [
+            -0.16999999999999998,
+            0.020000000000000018
+          ],
+          "auroc_adapted_minus_jev": -0.06720647773279353,
+          "auroc_delta_ci95": [
+            -0.17699775538233,
+            0.03384360629940539
+          ]
+        },
+        "reused": 98,
+        "new_successful_requests": 101,
+        "new_input_tokens": 192546
+      }
+    },
+    "main_qwen4b_hotpotqa_series_v1": {
+      "kind": "main",
+      "family": "qwen3.5",
+      "model": "Qwen3.5-4B Q4_K_M",
+      "status": "valid",
+      "canonical": false,
+      "usable_for_analysis": true,
+      "prompt_regime": "default_bos",
+      "restriction": null,
+      "meta_rows": 500,
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "shape": [
+        500,
+        1,
+        2560
+      ],
+      "labels": {
+        "rows": 500,
+        "labeled": 500,
+        "null": 0,
+        "truncated": 0,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.592
+      },
+      "baseline_test_auroc": null,
+      "probe": null,
+      "probe_status": "frozen_transfer",
+      "verify": {
+        "status": "passed",
+        "fails": 0,
+        "warns": 0
+      },
+      "notes": "Same HotpotQA documents and IDs as the 0.8B anchor, one source-selected layer. Frozen transfer and target-trained readout are separate; Jev scores the same eligible held-out candidate answers.",
+      "evaluation": {
+        "kind": "hotpotqa_frozen_transfer",
+        "source_run": "main_qwen35_4b_q4",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      },
+      "transfer": {
+        "source_probe": {
+          "path": "D:/VScode_pr/confidenceResearch/pipeline/out/main_qwen35_4b_q4/probe_model.npz",
+          "sha256": "a92ac0b304dc734080092961200edb0c8160fda0896424bc0fcaf5055cb77404",
+          "bytes": 64540
+        },
+        "protocol": {
+          "path": "D:/VScode_pr/confidenceResearch/pipeline/data/hotpotqa_series_v1/qwen4b/protocol.json",
+          "sha256": "059e6c39e4595f5b385428e0bd383b6f0ab5d86ba0a938735897b2013254c935",
+          "bytes": 65604
+        },
+        "frozen_feature": {
+          "point": "C",
+          "layer_id": 15,
+          "target_array_index": 0,
+          "lambda": 3000.0,
+          "standardization": "unchanged saved train mu/sd",
+          "fit_on_target": false,
+          "calibration": false
+        },
+        "accuracy_all_attempts": {
+          "n": 500,
+          "correct": 296,
+          "em": 0.592,
+          "em_ci": [
+            0.548,
+            0.636
+          ],
+          "f1": 0.7519907196577008,
+          "f1_ci": [
+            0.721226414539339,
+            0.7824879995999807
+          ]
+        },
+        "coverage": {
+          "attempted": 500,
+          "primary": 500,
+          "primary_fraction": 1.0,
+          "completed": 500,
+          "completion_reasons": {
+            "completed": 500
+          },
+          "analysis_reasons": {
+            "included": 500
+          },
+          "truncated": 0,
+          "empty_answers": 0
+        },
+        "primary": {
+          "n": 500,
+          "correct": 296,
+          "em": 0.592,
+          "f1": 0.7519907196577008,
+          "label_column": "hotpot_em",
+          "same_rows_for_all_methods": true
+        },
+        "metrics": {
+          "probe": {
+            "n": 500,
+            "pos": 296,
+            "base_rate": 0.592,
+            "auroc": 0.5929219660837308,
+            "auprc": 0.6842914786411965,
+            "auroc_ci": [
+              0.5450221085854783,
+              0.6408128670952435
+            ],
+            "auprc_ci": [
+              0.6257920770232643,
+              0.7421565970352129
+            ]
+          },
+          "logprob": {
+            "n": 500,
+            "pos": 296,
+            "base_rate": 0.592,
+            "auroc": 0.6901165871754107,
+            "auprc": 0.7130911237107179,
+            "auroc_ci": [
+              0.6389849305233358,
+              0.7367457738019353
+            ],
+            "auprc_ci": [
+              0.6549540079606735,
+              0.7725417216939381
+            ]
+          },
+          "negative_entropy": {
+            "n": 500,
+            "pos": 296,
+            "base_rate": 0.592,
+            "auroc": 0.6918057763646,
+            "auprc": 0.7145951086418232,
+            "auroc_ci": [
+              0.641193856310749,
+              0.7397430021807566
+            ],
+            "auprc_ci": [
+              0.6556970629809421,
+              0.7731009028832528
+            ]
+          }
+        },
+        "paired_deltas": {
+          "probe_vs_logprob": {
+            "auroc": {
+              "delta": -0.09719462109167987,
+              "ci": [
+                -0.15165406482979063,
+                -0.04199414507940547
+              ]
+            },
+            "auprc": {
+              "delta": -0.028799645069521373,
+              "ci": [
+                -0.08238258946606118,
+                0.024259327848047855
+              ]
+            }
+          },
+          "probe_vs_negative_entropy": {
+            "auroc": {
+              "delta": -0.09888381028086912,
+              "ci": [
+                -0.1528172659614038,
+                -0.04412297482168285
+              ]
+            },
+            "auprc": {
+              "delta": -0.030303630000626636,
+              "ci": [
+                -0.08327457112266114,
+                0.023051295430341307
+              ]
+            }
+          }
+        },
+        "retained_accuracy_50": {
+          "probe": {
+            "retained": 250,
+            "correct": 163,
+            "accuracy": 0.652,
+            "coverage": 0.5
+          },
+          "logprob": {
+            "retained": 250,
+            "correct": 183,
+            "accuracy": 0.732,
+            "coverage": 0.5
+          },
+          "negative_entropy": {
+            "retained": 250,
+            "correct": 181,
+            "accuracy": 0.724,
+            "coverage": 0.5
+          }
+        },
+        "binary_caveat": "Source 3ad2230/37, default_bos; HotpotQA 785322d17/12033, stock template with tokenizer BOS policy."
+      },
+      "holdout_readout": {
+        "directory": "hotpotqa_readouts_v1/qwen4b",
+        "train_n": 300,
+        "lambda": 300.0,
+        "planned_test": 199,
+        "test_n": 199,
+        "test_correct": 120,
+        "methods": {
+          "adapted": {
+            "auroc": 0.6503164556962026,
+            "retained": 100,
+            "wrong": 32
+          },
+          "frozen": {
+            "auroc": 0.6158227848101265,
+            "retained": 100,
+            "wrong": 33
+          }
+        }
+      },
+      "jev_comparison": {
+        "directory": "jev_hotpot_series_v1/qwen4b",
+        "requested_model": "jev-1.13-free",
+        "n": 199,
+        "em_correct": 120,
+        "jev": {
+          "accepted": 100,
+          "wrong": 30,
+          "risk": 0.3,
+          "auroc": 0.6307489451476793
+        },
+        "paired": {
+          "risk_jev_minus_adapted": -0.020000000000000018,
+          "risk_delta_ci95": [
+            -0.09025000000000001,
+            0.09000000000000002
+          ],
+          "auroc_adapted_minus_jev": 0.019567510548523237,
+          "auroc_delta_ci95": [
+            -0.09715874898346437,
+            0.13440296955287293
+          ]
+        },
+        "reused": 142,
+        "new_successful_requests": 57,
+        "new_input_tokens": 106659
+      }
+    },
+    "main_gemmae2b_hotpotqa_series_v1": {
+      "kind": "main",
+      "family": "gemma4-small",
+      "model": "Gemma 4 E2B Q4_K_M",
+      "status": "valid",
+      "canonical": false,
+      "usable_for_analysis": true,
+      "prompt_regime": "default_bos",
+      "restriction": null,
+      "meta_rows": 500,
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "shape": [
+        500,
+        1,
+        1536
+      ],
+      "labels": {
+        "rows": 500,
+        "labeled": 500,
+        "null": 0,
+        "truncated": 1,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.448
+      },
+      "baseline_test_auroc": null,
+      "probe": null,
+      "probe_status": "frozen_transfer",
+      "verify": {
+        "status": "passed",
+        "fails": 0,
+        "warns": 0
+      },
+      "notes": "Same HotpotQA documents and IDs as the 0.8B anchor, one source-selected layer. Frozen transfer and target-trained readout are separate; Jev scores the same eligible held-out candidate answers.",
+      "evaluation": {
+        "kind": "hotpotqa_frozen_transfer",
+        "source_run": "main_gemma4e2b",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      },
+      "transfer": {
+        "source_probe": {
+          "path": "D:/VScode_pr/confidenceResearch/pipeline/out/main_gemma4e2b/probe_model.npz",
+          "sha256": "8c10712e1fa7ef0ad00f8c33a62ed816d93e12237532254c5a4c6a4ca9bb325c",
+          "bytes": 39860
+        },
+        "protocol": {
+          "path": "D:/VScode_pr/confidenceResearch/pipeline/data/hotpotqa_series_v1/gemmae2b/protocol.json",
+          "sha256": "4549fd4a8efd14e8c6fe3b98abfebe77b190380689de89fd4a3b416207c7b8e0",
+          "bytes": 65576
+        },
+        "frozen_feature": {
+          "point": "C",
+          "layer_id": 19,
+          "target_array_index": 0,
+          "lambda": 1000.0,
+          "standardization": "unchanged saved train mu/sd",
+          "fit_on_target": false,
+          "calibration": false
+        },
+        "accuracy_all_attempts": {
+          "n": 500,
+          "correct": 224,
+          "em": 0.448,
+          "em_ci": [
+            0.404,
+            0.494
+          ],
+          "f1": 0.595098510668076,
+          "f1_ci": [
+            0.5562344968003012,
+            0.6345926483516483
+          ]
+        },
+        "coverage": {
+          "attempted": 500,
+          "primary": 499,
+          "primary_fraction": 0.998,
+          "completed": 499,
+          "completion_reasons": {
+            "completed": 499,
+            "truncated": 1
+          },
+          "analysis_reasons": {
+            "included": 499,
+            "truncated": 1
+          },
+          "truncated": 1,
+          "empty_answers": 0
+        },
+        "primary": {
+          "n": 499,
+          "correct": 224,
+          "em": 0.44889779559118237,
+          "f1": 0.5952708705910762,
+          "label_column": "hotpot_em",
+          "same_rows_for_all_methods": true
+        },
+        "metrics": {
+          "probe": {
+            "n": 499,
+            "pos": 224,
+            "base_rate": 0.44889779559118237,
+            "auroc": 0.520974025974026,
+            "auprc": 0.49483553102193123,
+            "auroc_ci": [
+              0.47078952905379157,
+              0.5728735622110714
+            ],
+            "auprc_ci": [
+              0.43482234231637745,
+              0.5609421284790821
+            ]
+          },
+          "logprob": {
+            "n": 499,
+            "pos": 224,
+            "base_rate": 0.44889779559118237,
+            "auroc": 0.6122564935064935,
+            "auprc": 0.5293361850847463,
+            "auroc_ci": [
+              0.5618484157452709,
+              0.6606450847078535
+            ],
+            "auprc_ci": [
+              0.4701244418319285,
+              0.6012460334989476
+            ]
+          },
+          "negative_entropy": {
+            "n": 499,
+            "pos": 224,
+            "base_rate": 0.44889779559118237,
+            "auroc": 0.6144155844155844,
+            "auprc": 0.5297804628151042,
+            "auroc_ci": [
+              0.5645921261281589,
+              0.6620343797053775
+            ],
+            "auprc_ci": [
+              0.47005814745270774,
+              0.6009791301766949
+            ]
+          }
+        },
+        "paired_deltas": {
+          "probe_vs_logprob": {
+            "auroc": {
+              "delta": -0.09128246753246749,
+              "ci": [
+                -0.14703965655371096,
+                -0.03623565582558562
+              ]
+            },
+            "auprc": {
+              "delta": -0.034500654062815106,
+              "ci": [
+                -0.09194401737023067,
+                0.020622114668977502
+              ]
+            }
+          },
+          "probe_vs_negative_entropy": {
+            "auroc": {
+              "delta": -0.09344155844155844,
+              "ci": [
+                -0.14910584146679037,
+                -0.038863501639368386
+              ]
+            },
+            "auprc": {
+              "delta": -0.03494493179317293,
+              "ci": [
+                -0.0924464615444594,
+                0.019788791428107955
+              ]
+            }
+          }
+        },
+        "retained_accuracy_50": {
+          "probe": {
+            "retained": 250,
+            "correct": 116,
+            "accuracy": 0.464,
+            "coverage": 0.501002004008016
+          },
+          "logprob": {
+            "retained": 250,
+            "correct": 136,
+            "accuracy": 0.544,
+            "coverage": 0.501002004008016
+          },
+          "negative_entropy": {
+            "retained": 250,
+            "correct": 135,
+            "accuracy": 0.54,
+            "coverage": 0.501002004008016
+          }
+        },
+        "binary_caveat": "Source c9b758d/2, legacy_no_bos; HotpotQA 785322d17/12033, stock template with tokenizer BOS policy."
+      },
+      "holdout_readout": {
+        "directory": "hotpotqa_readouts_v1/gemmae2b",
+        "train_n": 299,
+        "lambda": 1000.0,
+        "planned_test": 199,
+        "test_n": 199,
+        "test_correct": 89,
+        "methods": {
+          "adapted": {
+            "auroc": 0.719611848825332,
+            "retained": 100,
+            "wrong": 38
+          },
+          "frozen": {
+            "auroc": 0.5267620020429009,
+            "retained": 100,
+            "wrong": 55
+          }
+        }
+      },
+      "jev_comparison": {
+        "directory": "jev_hotpot_series_v1/gemmae2b",
+        "requested_model": "jev-1.13-free",
+        "n": 199,
+        "em_correct": 89,
+        "jev": {
+          "accepted": 100,
+          "wrong": 37,
+          "risk": 0.37,
+          "auroc": 0.7127170582226762
+        },
+        "paired": {
+          "risk_jev_minus_adapted": -0.010000000000000009,
+          "risk_delta_ci95": [
+            -0.10025000000000002,
+            0.09000000000000002
+          ],
+          "auroc_adapted_minus_jev": 0.006894790602655854,
+          "auroc_delta_ci95": [
+            -0.09856697488892971,
+            0.1176198376360693
+          ]
+        },
+        "reused": 147,
+        "new_successful_requests": 52,
+        "new_input_tokens": 98669
+      }
+    },
+    "main_gemmae4b_hotpotqa_series_v1": {
+      "kind": "main",
+      "family": "gemma4-small",
+      "model": "Gemma 4 E4B Q4_K_M",
+      "status": "valid",
+      "canonical": false,
+      "usable_for_analysis": true,
+      "prompt_regime": "default_bos",
+      "restriction": null,
+      "meta_rows": 500,
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "shape": [
+        500,
+        1,
+        2560
+      ],
+      "labels": {
+        "rows": 500,
+        "labeled": 500,
+        "null": 0,
+        "truncated": 0,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.514
+      },
+      "baseline_test_auroc": null,
+      "probe": null,
+      "probe_status": "frozen_transfer",
+      "verify": {
+        "status": "passed",
+        "fails": 0,
+        "warns": 0
+      },
+      "notes": "Same HotpotQA documents and IDs as the 0.8B anchor, one source-selected layer. Frozen transfer and target-trained readout are separate; Jev scores the same eligible held-out candidate answers.",
+      "evaluation": {
+        "kind": "hotpotqa_frozen_transfer",
+        "source_run": "main_gemma4e4b_bos_master",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      },
+      "transfer": {
+        "source_probe": {
+          "path": "D:/VScode_pr/confidenceResearch/pipeline/out/main_gemma4e4b_bos_master/probe_model.npz",
+          "sha256": "5de75b280c437fb1cabe57092d95f355eb5870680f475ae9164a831e735bdf1b",
+          "bytes": 64636
+        },
+        "protocol": {
+          "path": "D:/VScode_pr/confidenceResearch/pipeline/data/hotpotqa_series_v1/gemmae4b/protocol.json",
+          "sha256": "f9ee981ee4e1665aff46f0bdff3b45067ec0f001584962a1bbbbfce1f3bc4afa",
+          "bytes": 65654
+        },
+        "frozen_feature": {
+          "point": "C",
+          "layer_id": 20,
+          "target_array_index": 0,
+          "lambda": 3000.0,
+          "standardization": "unchanged saved train mu/sd",
+          "fit_on_target": false,
+          "calibration": false
+        },
+        "accuracy_all_attempts": {
+          "n": 500,
+          "correct": 257,
+          "em": 0.514,
+          "em_ci": [
+            0.47195,
+            0.558
+          ],
+          "f1": 0.6715837671430537,
+          "f1_ci": [
+            0.6349257490468132,
+            0.7078330886596229
+          ]
+        },
+        "coverage": {
+          "attempted": 500,
+          "primary": 500,
+          "primary_fraction": 1.0,
+          "completed": 500,
+          "completion_reasons": {
+            "completed": 500
+          },
+          "analysis_reasons": {
+            "included": 500
+          },
+          "truncated": 0,
+          "empty_answers": 0
+        },
+        "primary": {
+          "n": 500,
+          "correct": 257,
+          "em": 0.514,
+          "f1": 0.6715837671430537,
+          "label_column": "hotpot_em",
+          "same_rows_for_all_methods": true
+        },
+        "metrics": {
+          "probe": {
+            "n": 500,
+            "pos": 257,
+            "base_rate": 0.514,
+            "auroc": 0.6039454932667211,
+            "auprc": 0.6120426456648387,
+            "auroc_ci": [
+              0.5532734157339116,
+              0.6528064143961863
+            ],
+            "auprc_ci": [
+              0.5487811658178279,
+              0.6818619199345667
+            ]
+          },
+          "logprob": {
+            "n": 500,
+            "pos": 257,
+            "base_rate": 0.514,
+            "auroc": 0.648140141871227,
+            "auprc": 0.6165692099490347,
+            "auroc_ci": [
+              0.5989504702346751,
+              0.6966677325930575
+            ],
+            "auprc_ci": [
+              0.5572391296847172,
+              0.6822452116461489
+            ]
+          },
+          "negative_entropy": {
+            "n": 500,
+            "pos": 257,
+            "base_rate": 0.514,
+            "auroc": 0.650926326239772,
+            "auprc": 0.6164681785344955,
+            "auroc_ci": [
+              0.6022118445256278,
+              0.6987324607727706
+            ],
+            "auprc_ci": [
+              0.5567879539624045,
+              0.684072251803711
+            ]
+          }
+        },
+        "paired_deltas": {
+          "probe_vs_logprob": {
+            "auroc": {
+              "delta": -0.04419464860450595,
+              "ci": [
+                -0.10020738717905982,
+                0.011818562050593272
+              ]
+            },
+            "auprc": {
+              "delta": -0.004526564284196066,
+              "ci": [
+                -0.06554413620320688,
+                0.05529971626196847
+              ]
+            }
+          },
+          "probe_vs_negative_entropy": {
+            "auroc": {
+              "delta": -0.04698083297305089,
+              "ci": [
+                -0.10059557791853116,
+                0.008056789239909178
+              ]
+            },
+            "auprc": {
+              "delta": -0.004425532869656856,
+              "ci": [
+                -0.06437476850847533,
+                0.05464331784519557
+              ]
+            }
+          }
+        },
+        "retained_accuracy_50": {
+          "probe": {
+            "retained": 250,
+            "correct": 147,
+            "accuracy": 0.588,
+            "coverage": 0.5
+          },
+          "logprob": {
+            "retained": 250,
+            "correct": 154,
+            "accuracy": 0.616,
+            "coverage": 0.5
+          },
+          "negative_entropy": {
+            "retained": 250,
+            "correct": 154,
+            "accuracy": 0.616,
+            "coverage": 0.5
+          }
+        },
+        "binary_caveat": "Source 785322d17/12033, default_bos; HotpotQA 785322d17/12033, stock template with tokenizer BOS policy."
+      },
+      "holdout_readout": {
+        "directory": "hotpotqa_readouts_v1/gemmae4b",
+        "train_n": 300,
+        "lambda": 1000.0,
+        "planned_test": 199,
+        "test_n": 199,
+        "test_correct": 109,
+        "methods": {
+          "adapted": {
+            "auroc": 0.7117227319062182,
+            "retained": 100,
+            "wrong": 31
+          },
+          "frozen": {
+            "auroc": 0.5885830784913354,
+            "retained": 100,
+            "wrong": 37
+          }
+        }
+      },
+      "jev_comparison": {
+        "directory": "jev_hotpot_series_v1/gemmae4b",
+        "requested_model": "jev-1.13-free",
+        "n": 199,
+        "em_correct": 109,
+        "jev": {
+          "accepted": 100,
+          "wrong": 35,
+          "risk": 0.35,
+          "auroc": 0.6398063200815495
+        },
+        "paired": {
+          "risk_jev_minus_adapted": 0.03999999999999998,
+          "risk_delta_ci95": [
+            -0.07,
+            0.12
+          ],
+          "auroc_adapted_minus_jev": 0.07191641182466868,
+          "auroc_delta_ci95": [
+            -0.03055045871559637,
+            0.17986915491118072
+          ]
+        },
+        "reused": 165,
+        "new_successful_requests": 34,
+        "new_input_tokens": 67906
+      }
     }
   },
   "pilots": {
@@ -1839,9 +2851,158 @@
       },
       "probe_status": "not_run",
       "notes": "Yandex pilot, 1 truncated."
+    },
+    "pilot_qwen2b_hotpotqa_series_v1": {
+      "kind": "pilot",
+      "status": "valid",
+      "citable": false,
+      "prompt_regime": "default_bos",
+      "meta_rows": 200,
+      "shape": [
+        200,
+        1,
+        2048
+      ],
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "truncated": 0,
+      "labels": {
+        "rows": 200,
+        "labeled": 200,
+        "null": 0,
+        "truncated": 0,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.46
+      },
+      "probe_status": "not_run",
+      "notes": "Disjoint 200-question technical pilot; labels, gate and full state verification passed.",
+      "evaluation": {
+        "kind": "hotpotqa_frozen_transfer",
+        "source_run": "main_qwen35_2b_q4",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      }
+    },
+    "pilot_qwen4b_hotpotqa_series_v1": {
+      "kind": "pilot",
+      "status": "valid",
+      "citable": false,
+      "prompt_regime": "default_bos",
+      "meta_rows": 200,
+      "shape": [
+        200,
+        1,
+        2560
+      ],
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "truncated": 0,
+      "labels": {
+        "rows": 200,
+        "labeled": 200,
+        "null": 0,
+        "truncated": 0,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.615
+      },
+      "probe_status": "not_run",
+      "notes": "Disjoint 200-question technical pilot; labels, gate and full state verification passed.",
+      "evaluation": {
+        "kind": "hotpotqa_frozen_transfer",
+        "source_run": "main_qwen35_4b_q4",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      }
+    },
+    "pilot_gemmae2b_hotpotqa_series_v1": {
+      "kind": "pilot",
+      "status": "valid",
+      "citable": false,
+      "prompt_regime": "default_bos",
+      "meta_rows": 200,
+      "shape": [
+        200,
+        1,
+        1536
+      ],
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "truncated": 0,
+      "labels": {
+        "rows": 200,
+        "labeled": 200,
+        "null": 0,
+        "truncated": 0,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.44
+      },
+      "probe_status": "not_run",
+      "notes": "Disjoint 200-question technical pilot; labels, gate and full state verification passed.",
+      "evaluation": {
+        "kind": "hotpotqa_frozen_transfer",
+        "source_run": "main_gemma4e2b",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      }
+    },
+    "pilot_gemmae4b_hotpotqa_series_v1": {
+      "kind": "pilot",
+      "status": "valid",
+      "citable": false,
+      "prompt_regime": "default_bos",
+      "meta_rows": 200,
+      "shape": [
+        200,
+        1,
+        2560
+      ],
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "truncated": 0,
+      "labels": {
+        "rows": 200,
+        "labeled": 200,
+        "null": 0,
+        "truncated": 0,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.545
+      },
+      "probe_status": "not_run",
+      "notes": "Disjoint 200-question technical pilot; labels, gate and full state verification passed.",
+      "evaluation": {
+        "kind": "hotpotqa_frozen_transfer",
+        "source_run": "main_gemma4e4b_bos_master",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      }
     }
   },
   "ad_hoc": {
+    "pilot_qwen9b_hotpotqa_series_v1": {
+      "citable": false,
+      "rows": null,
+      "notes": "HotpotQA pre-generation CUDA allocation failure. The runner record, GPU error excerpt and pilot budget decision are retained; no config, meta, hidden states or measured throughput. Main skipped."
+    },
     "equiv": {
       "citable": false,
       "rows": null,

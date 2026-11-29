@@ -1,0 +1,228 @@
+{
+  "kind": "hotpotqa_frozen_transfer",
+  "protocol": {
+    "path": "D:/VScode_pr/confidenceResearch/pipeline/data/hotpotqa_series_v1/qwen2b/protocol.json",
+    "sha256": "f22232207f4ad3624d5c9526395763f922111c53a9a1f5990ca18be1cdc2996b",
+    "bytes": 65602
+  },
+  "source_probe": {
+    "path": "D:/VScode_pr/confidenceResearch/pipeline/out/main_qwen35_2b_q4/probe_model.npz",
+    "sha256": "7cb3253f1e28ef8c478f7e542bc059e2efadf5384945648979b014ac07c85c47",
+    "bytes": 52248
+  },
+  "frozen_feature": {
+    "point": "C",
+    "layer_id": 12,
+    "target_array_index": 0,
+    "lambda": 3000.0,
+    "standardization": "unchanged saved train mu/sd",
+    "fit_on_target": false,
+    "calibration": false
+  },
+  "dataset": {
+    "repo": "hotpotqa/hotpot_qa",
+    "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+    "config": "distractor",
+    "split": "validation",
+    "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/1908d6afbbead072334abe2965f91bd2709910ab/distractor/validation-00000-of-00001.parquet",
+    "rows": 7405,
+    "source": {
+      "path": "D:/VScode_pr/confidenceResearch/pipeline/data/hotpotqa_raw/validation-00000-of-00001.parquet",
+      "sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
+      "bytes": 27452575
+    },
+    "license": "CC BY-SA 4.0"
+  },
+  "binary_caveat": "Source 3ad2230/37, default_bos; HotpotQA 785322d17/12033, stock template with tokenizer BOS policy.",
+  "accuracy_all_attempts": {
+    "n": 500,
+    "correct": 246,
+    "em": 0.492,
+    "em_ci": [
+      0.45195,
+      0.536
+    ],
+    "f1": 0.6526897385912914,
+    "f1_ci": [
+      0.6187464187598115,
+      0.6885263832897606
+    ]
+  },
+  "coverage": {
+    "attempted": 500,
+    "primary": 499,
+    "primary_fraction": 0.998,
+    "completed": 499,
+    "completion_reasons": {
+      "completed": 499,
+      "truncated": 1
+    },
+    "analysis_reasons": {
+      "included": 499,
+      "truncated": 1
+    },
+    "truncated": 1,
+    "empty_answers": 0
+  },
+  "primary": {
+    "n": 499,
+    "correct": 246,
+    "em": 0.49298597194388777,
+    "f1": 0.6526889941305729,
+    "label_column": "hotpot_em",
+    "same_rows_for_all_methods": true
+  },
+  "metrics": {
+    "probe": {
+      "n": 499,
+      "pos": 246,
+      "base_rate": 0.49298597194388777,
+      "auroc": 0.6026221922298275,
+      "auprc": 0.5885592492217776,
+      "auroc_ci": [
+        0.5541309465816452,
+        0.6507967088419324
+      ],
+      "auprc_ci": [
+        0.5315981531000742,
+        0.6584965750344778
+      ]
+    },
+    "logprob": {
+      "n": 499,
+      "pos": 246,
+      "base_rate": 0.49298597194388777,
+      "auroc": 0.6634049937337319,
+      "auprc": 0.6122845454283631,
+      "auroc_ci": [
+        0.6118781033551194,
+        0.710710216807724
+      ],
+      "auprc_ci": [
+        0.5546505391131477,
+        0.6836619313604444
+      ]
+    },
+    "negative_entropy": {
+      "n": 499,
+      "pos": 246,
+      "base_rate": 0.49298597194388777,
+      "auroc": 0.666827340210161,
+      "auprc": 0.6192598047888833,
+      "auroc_ci": [
+        0.6181798473756882,
+        0.7127408683892726
+      ],
+      "auprc_ci": [
+        0.5614156408327037,
+        0.6919379550920257
+      ]
+    }
+  },
+  "paired_deltas": {
+    "probe_vs_logprob": {
+      "auroc": {
+        "delta": -0.06078280150390436,
+        "ci": [
+          -0.12051597653369701,
+          0.0007159488289193831
+        ]
+      },
+      "auprc": {
+        "delta": -0.023725296206585478,
+        "ci": [
+          -0.08871557566420575,
+          0.04281978432838248
+        ]
+      }
+    },
+    "probe_vs_negative_entropy": {
+      "auroc": {
+        "delta": -0.0642051479803335,
+        "ci": [
+          -0.1263329954628663,
+          -0.0012294143255430175
+        ]
+      },
+      "auprc": {
+        "delta": -0.030700555567105714,
+        "ci": [
+          -0.09504132586504442,
+          0.03567967012701667
+        ]
+      }
+    }
+  },
+  "retained_accuracy_50": {
+    "probe": {
+      "retained": 250,
+      "correct": 139,
+      "accuracy": 0.556,
+      "coverage": 0.501002004008016
+    },
+    "logprob": {
+      "retained": 250,
+      "correct": 154,
+      "accuracy": 0.616,
+      "coverage": 0.501002004008016
+    },
+    "negative_entropy": {
+      "retained": 250,
+      "correct": 156,
+      "accuracy": 0.624,
+      "coverage": 0.501002004008016
+    }
+  },
+  "bootstrap": {
+    "n": 1000,
+    "seed": 42,
+    "interval": "percentile 95%, resample questions; paired deltas"
+  },
+  "artifacts": {
+    "runner.json": {
+      "path": "D:/VScode_pr/confidenceResearch/pipeline/out/main_qwen2b_hotpotqa_series_v1/runner.json",
+      "sha256": "8cdbbcb9165cb6a02305a002667484c86cd4e6b4c024ac71546aedf5f4815ff9",
+      "bytes": 1739
+    },
+    "config.json": {
+      "path": "D:/VScode_pr/confidenceResearch/pipeline/out/main_qwen2b_hotpotqa_series_v1/config.json",
+      "sha256": "c37f7cfb35d5cfc21fb3eec890f03b31d96451918aa235c9c1684a64822e4a95",
+      "bytes": 896
+    },
+    "meta.jsonl": {
+      "path": "D:/VScode_pr/confidenceResearch/pipeline/out/main_qwen2b_hotpotqa_series_v1/meta.jsonl",
+      "sha256": "147a36913c5a12fd37337d081f8bb9dc318b0df023577e908eee16523dca0950",
+      "bytes": 213001
+    },
+    "labels.csv": {
+      "path": "D:/VScode_pr/confidenceResearch/pipeline/out/main_qwen2b_hotpotqa_series_v1/labels.csv",
+      "sha256": "5914d8ec15d9899142254fede1c24589bc0f2d9005142da2a6f64a921cc3cd3b",
+      "bytes": 32752
+    },
+    "hidden_c.npy": {
+      "path": "D:/VScode_pr/confidenceResearch/pipeline/out/main_qwen2b_hotpotqa_series_v1/hidden_c.npy",
+      "sha256": "14d07111bd521234c4fd7ed888d271542b52913e78547455b0d51d5209aa25ca",
+      "bytes": 2048128
+    },
+    "verify.json": {
+      "path": "D:/VScode_pr/confidenceResearch/pipeline/out/main_qwen2b_hotpotqa_series_v1/verify.json",
+      "sha256": "5a93903aad0eb67067fe7892daeb9058b86493af6dbd5ecf9bec9fdf3c4ab1f7",
+      "bytes": 3791
+    },
+    "gate.json": {
+      "path": "D:/VScode_pr/confidenceResearch/pipeline/out/main_qwen2b_hotpotqa_series_v1/gate.json",
+      "sha256": "4eb873cc36ab87bab7177fed67c1ca1869654e010d7c9c93ca41dcbe9bb24135",
+      "bytes": 5041
+    }
+  },
+  "implementation": {
+    "path": "D:/VScode_pr/confidenceResearch/pipeline/hotpotqa.py",
+    "sha256": "c059eae1a2cb3ca322fed5fdaf7d8730c07a9b6d6aab9d33ee72fa9eb42b70a4",
+    "bytes": 31340
+  },
+  "scores": {
+    "path": "D:/VScode_pr/confidenceResearch/pipeline/out/main_qwen2b_hotpotqa_series_v1/transfer_scores.csv",
+    "sha256": "a025c969dc3495ca419fa8dd289614f2968b47ce8ab74c2f10d9f561ff4cec00",
+    "bytes": 69262
+  }
+}

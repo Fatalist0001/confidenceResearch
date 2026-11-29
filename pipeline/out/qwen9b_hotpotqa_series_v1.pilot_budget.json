@@ -1,0 +1,16 @@
+{
+  "profile": "hotpot-qwen9b",
+  "tag": "qwen9b_hotpotqa_series_v1",
+  "max_main_minutes": 30.0,
+  "min_ex_per_s": 0.2777777777777778,
+  "checks": [
+    {
+      "elapsed_s": 53.0,
+      "rows": 0,
+      "ex_per_s": 0.0,
+      "projected_main_minutes": null
+    }
+  ],
+  "decision": "runner_failure",
+  "main_allowed": false
+}

@@ -207,9 +207,31 @@ PILOTS = {
 }
 
 
-# These directories are intentionally ignored by git. Row counts are provenance, not
-# analysis metrics, so keep them with the notes; a clean clone cannot inspect them.
+# Completed local series runs with a verified pilot, both readouts and the paired judge.
+# Model identity and layer selection come from the canonical TriviaQA sources.
+for short, source in {
+    "qwen2b": "main_qwen35_2b_q4",
+    "qwen4b": "main_qwen35_4b_q4",
+    "gemmae2b": "main_gemma4e2b",
+    "gemmae4b": "main_gemma4e4b_bos_master",
+}.items():
+    tag = short + "_hotpotqa_series_v1"
+    evaluation = {"kind": "hotpotqa_frozen_transfer", "source_run": source,
+                  "label_column": "hotpot_em", "required_splits": ["test"]}
+    PILOTS["pilot_" + tag] = dict(status="valid", prompt_regime="default_bos", evaluation=evaluation,
+                                notes="Disjoint 200-question technical pilot; labels, gate and full state verification passed.")
+    MAIN["main_" + tag] = dict(family=MAIN[source]["family"], model=MAIN[source]["model"],
+                               status="valid", canonical=False, usable=True, probe_status="frozen_transfer",
+                               evaluation=evaluation, prompt_regime="default_bos",
+                               holdout_readout="hotpotqa_readouts_v1/" + short,
+                               jev_comparison="jev_hotpot_series_v1/" + short,
+                               notes="Same HotpotQA documents and IDs as the 0.8B anchor, one source-selected layer. Frozen transfer and target-trained readout are separate; Jev scores the same eligible held-out candidate answers.")
+
+
+# Diagnostics with no citable run metrics. Most are intentionally ignored by git.
+# Keep their provenance here because a clean clone cannot inspect the original logs.
 AD_HOC = {
+    "pilot_qwen9b_hotpotqa_series_v1": (None, "HotpotQA pre-generation CUDA allocation failure. The runner record, GPU error excerpt and pilot budget decision are retained; no config, meta, hidden states or measured throughput. Main skipped."),
     "equiv": (None, "Pin-vs-master comparison logs and JSON files. No meta.jsonl; not a run directory."),
     "lfm_trials_2p6": (7, "7-row LFM2.5-2.6B prompt trial, no template, 1 truncated."),
     "lfm_trials_think": (7, "7-row LFM2.5-1.2B-Thinking trial at 64 tokens: 7/7 truncated."),
@@ -394,6 +416,24 @@ def main_entry(name, curated):
             "source_probe", "protocol", "frozen_feature", "accuracy_all_attempts", "coverage", "primary",
             "metrics", "paired_deltas", "retained_accuracy_50", "binary_caveat",
         )} if transfer is not None else None)
+    if curated.get("holdout_readout"):
+        rel = curated["holdout_readout"]
+        data = read_json(os.path.join(OUT, rel, "result.json"))
+        if data["run"] != name:
+            raise ValueError(f"{name}: {rel} belongs to {data['run']}")
+        entry["holdout_readout"] = {
+            "directory": rel, "train_n": data["fit"]["train_n"], "lambda": data["fit"]["lambda"],
+            "planned_test": data["planned_test"], "test_n": data["test_n"], "test_correct": data["test_correct"],
+            "methods": {k: {m: v[m] for m in ("auroc", "retained", "wrong")} for k, v in data["methods"].items()},
+        }
+    if curated.get("jev_comparison"):
+        rel = curated["jev_comparison"]
+        report = read_json(os.path.join(OUT, rel, "result.json"))
+        protocol = read_json(os.path.join(OUT, rel, "protocol.json"))
+        if protocol["run"] != name or report["n"] != entry["holdout_readout"]["test_n"]:
+            raise ValueError(f"{name}: {rel} does not match its held-out readout")
+        entry["jev_comparison"] = {"directory": rel, **{k: report[k] for k in (
+            "requested_model", "n", "em_correct", "jev", "paired", "reused", "new_successful_requests", "new_input_tokens")}}
     return entry
 
 
@@ -423,7 +463,7 @@ def pilot_entry(name, curated):
 def build_document():
     return {
         "schema_version": 1,
-        "updated": "2026-11-09",
+        "updated": "2026-11-29",
         "generator": "scripts/build_runs.py",
         "generated_from": "pipeline/out/*/{config.json,meta.jsonl,labels.csv,baseline.json,probe.json,verify.json,transfer.json}",
         "read_this_first": "docs/START-HERE.md",

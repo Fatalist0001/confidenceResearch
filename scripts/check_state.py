@@ -383,6 +383,33 @@ def check_registry(rep, runs_doc):
                                     for key in ("frozen_probe_logit", "first_token_logprob", "negative_first_token_entropy"))
                                  for r in score_rows))
 
+        if evaluation.get("kind") == "hotpotqa_saved_kaggle":
+            holdout_dir = os.path.join(OUT, entry["holdout_readout"]["directory"])
+            protocol = read_json(os.path.join(holdout_dir, "protocol.json"))
+            source = os.path.join(OUT, evaluation["source_run"], "probe_model.npz")
+            rep.add(f"{name}: saved Kaggle source probe unchanged",
+                    sha256(source) == protocol["source_probe"]["sha256"] and
+                    protocol["feature"]["layer_id"] == main_runs[evaluation["source_run"]]["probe"]["layer_id"])
+            # Hidden arrays are deliberately not tracked; validate their hashes
+            # when present, while still checking every portable text artifact.
+            rep.add(f"{name}: available saved Kaggle artifacts unchanged",
+                    all(sha256(os.path.join(path, filename)) == fp["sha256"]
+                        for filename, fp in protocol["artifacts"].items()
+                        if not (filename.endswith(".npy") and not os.path.exists(os.path.join(path, filename)))))
+            rel = entry["jev_comparison"]["directory"]
+            paired_dir = os.path.join(OUT, rel)
+            report = read_json(os.path.join(paired_dir, "result.json"))
+            paired = read_json(os.path.join(paired_dir, "paired_scores.json"))
+            judge_dir = os.path.join(OUT, "jev_hotpot_kaggle_v1", report["generator"])
+            judge = read_json(os.path.join(judge_dir, "result.json"))
+            rep.add(f"{name}: paired Kaggle comparison and judge archive intact",
+                    sha256(os.path.join(paired_dir, "protocol.json")) == report["protocol_sha256"] and
+                    sha256(os.path.join(paired_dir, "paired_scores.json")) == report["paired_scores_sha256"] and
+                    sha256(os.path.join(judge_dir, "jev_scores.jsonl")) == report["raw_sha256"] == judge["raw_sha256"] and
+                    sha256(os.path.join(judge_dir, "protocol.json")) == judge["protocol_sha256"] and
+                    [r["id"] for r in paired] == protocol["readout_split"]["test_ids"] and
+                    report["jev"] == judge["jev"])
+
         if entry.get("holdout_readout"):
             holdout = entry["holdout_readout"]
             result_dir = os.path.join(OUT, holdout["directory"])

@@ -1,0 +1,181 @@
+{
+  "pilot": {
+    "stage": "pilot",
+    "elapsed_s": 640.7658310039999,
+    "projected_main_hours": 0.4449762715305555,
+    "rows": 200,
+    "em_correct": 134,
+    "gate_passed": true,
+    "verify_fails": 0,
+    "sample_answers": [
+      {
+        "id": "5a716c415542994082a3e827",
+        "answer": "Virgin Atlantic",
+        "gold": "Virgin Atlantic",
+        "truncated": false
+      },
+      {
+        "id": "5a8c51f0554299240d9c2111",
+        "answer": "Labour Party",
+        "gold": "British Labour Party",
+        "truncated": false
+      },
+      {
+        "id": "5ab2d65e554299545a2cfabe",
+        "answer": "UN M.49",
+        "gold": "UN M.49 standard",
+        "truncated": false
+      },
+      {
+        "id": "5a7cb8bc554299452d57b9be",
+        "answer": "27,000",
+        "gold": "27,000",
+        "truncated": false
+      },
+      {
+        "id": "5ae18b555542997b2ef7d1f7",
+        "answer": "Córdoba, Argentina",
+        "gold": "about 700 km",
+        "truncated": false
+      },
+      {
+        "id": "5ade66f055429939a52fe8a0",
+        "answer": "Humberside Airport",
+        "gold": "Humberside Airport",
+        "truncated": false
+      },
+      {
+        "id": "5a78f59755429970f5fffdf8",
+        "answer": "Michael Monroe",
+        "gold": "Michael Monroe",
+        "truncated": false
+      },
+      {
+        "id": "5a87bada5542994846c1cddc",
+        "answer": "Murray Hill, New Jersey",
+        "gold": "Murray Hill",
+        "truncated": false
+      },
+      {
+        "id": "5a8e0dbd554299068b959e3e",
+        "answer": "video game",
+        "gold": "video game",
+        "truncated": false
+      },
+      {
+        "id": "5a79a26d554299029c4b5f63",
+        "answer": "Timothy McVeigh",
+        "gold": "Timothy James McVeigh",
+        "truncated": false
+      },
+      {
+        "id": "5ae4c7c65542990ba0bbb12b",
+        "answer": "Ernesto \"Che\" Guevara",
+        "gold": "Ernesto \"Che\" Guevara",
+        "truncated": false
+      },
+      {
+        "id": "5ae470815542996836b02c9f",
+        "answer": "The Virgin Queen",
+        "gold": "The Virgin Queen",
+        "truncated": false
+      }
+    ],
+    "truncated_answers": []
+  },
+  "main": {
+    "stage": "main",
+    "elapsed_s": 1572.2114713399997,
+    "projected_main_hours": 0.4367254087055555,
+    "rows": 500,
+    "em_correct": 311,
+    "gate_passed": true,
+    "verify_fails": 0,
+    "sample_answers": [
+      {
+        "id": "5a7652435542992d0ec060a5",
+        "answer": "Pyotr Ilyich Tchaikovsky",
+        "gold": "Pyotr Ilyich Tchaikovsky",
+        "truncated": false
+      },
+      {
+        "id": "5a7d1e685542995ed0d165f7",
+        "answer": "179",
+        "gold": "179 women",
+        "truncated": false
+      },
+      {
+        "id": "5a75c02f5542992db94736b4",
+        "answer": "Himalchuli",
+        "gold": "Himalchuli has three main peaks: East (7893 m), West (7540 m) and North (7371 m)",
+        "truncated": false
+      },
+      {
+        "id": "5a7ce0ce554299452d57ba92",
+        "answer": "William McKinley",
+        "gold": "William McKinley",
+        "truncated": false
+      },
+      {
+        "id": "5ab841d15542990e739ec89d",
+        "answer": "Eugene O'Neill",
+        "gold": "American playwright and Nobel laureate in Literature",
+        "truncated": false
+      },
+      {
+        "id": "5a7d54165542995f4f402256",
+        "answer": "Yellowcraig",
+        "gold": "Yellowcraig",
+        "truncated": false
+      },
+      {
+        "id": "5ae0b7cf554299603e418446",
+        "answer": "Can de Palleiro",
+        "gold": "Can de Palleiro",
+        "truncated": false
+      },
+      {
+        "id": "5a78d9c455429970f5fffda7",
+        "answer": "Nathan Bedford Forrest",
+        "gold": "Major General Nathan Bedford Forrest",
+        "truncated": false
+      },
+      {
+        "id": "5ae17a9b5542990adbacf7a2",
+        "answer": "Yes",
+        "gold": "yes",
+        "truncated": false
+      },
+      {
+        "id": "5a8e06785542995085b37383",
+        "answer": "1967",
+        "gold": "1967",
+        "truncated": false
+      },
+      {
+        "id": "5a77691455429966f1a36d2b",
+        "answer": "neo-völkisch movement",
+        "gold": "neo-völkisch",
+        "truncated": false
+      },
+      {
+        "id": "5ae0504055429942ec259c6a",
+        "answer": "Syzygium",
+        "gold": "Syzygium",
+        "truncated": false
+      }
+    ],
+    "truncated_answers": [
+      {
+        "id": "5a84b2995542994c784dda11",
+        "answer": "Black Mass, The Other Boleyn Girl, Wild Child, Atonement, Maleficent, The Three Musketeers, The Dark Knight Rises, Vinyl, Small Apartments, Managed Money, One Percent More Humid, Wonder Wheel, Magic Magic, Dirty Girl, Jack & Diane, Cracks, and"
+      },
+      {
+        "id": "5ae7a6da5542994a481bbdb9",
+        "answer": "The supplied paragraphs do not contain information about when Mets fans started taking the New York City Bus: Q48 to watch home games. Paragraph [7] only lists \"New York City Bus: Q48\" as a train at Mets – Willets Point, which appears to be an error in the source text ("
+      }
+    ]
+  },
+  "tag": "qwen9b_hotpotqa_kaggle_20261203t061141z",
+  "jev_called": false
+}

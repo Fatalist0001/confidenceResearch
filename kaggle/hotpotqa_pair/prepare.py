@@ -1,0 +1,164 @@
+"""Build isolated private Kaggle inputs and two selected autonomous HotpotQA kernels.
+
+No API mutation here. Submit with remote.py only after reviewing the payload.
+"""
+
+import argparse
+import hashlib
+import json
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+BUILD = HERE / '_build'
+MODELS = {
+    'qwen9b': {
+        'repo': 'unsloth/Qwen3.5-9B-GGUF',
+        'file': 'Qwen3.5-9B-Q4_K_M.gguf',
+        'revision': '3885219b6810b007914f3a7950a8d1b469d598a5',
+        'sha256': '03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8',
+        'bytes': 5680522464, 'source_run': 'main_qwen35_9b_q4',
+        'layer': 16, 'width': 4096, 'n_layers': 32, 'add_bos': False, 'first_token': 248045,
+    },
+    'nemotron4b': {
+        'repo': 'lmstudio-community/NVIDIA-Nemotron-3-Nano-4B-GGUF',
+        'file': 'NVIDIA-Nemotron-3-Nano-4B-Q4_K_M.gguf',
+        'revision': 'f4732c3cd1c961777138b226030e6c17f6f7db84',
+        'sha256': '083af225449463dd7c38bebc888f9dcad187b834d8b15e08c297dda37c968b50',
+        'bytes': 2837072896, 'source_run': 'main_nemotron3nano4b_v2',
+        'layer': 20, 'width': 3136, 'n_layers': 42, 'add_bos': True, 'first_token': 1,
+    },
+    'gemma12b': {
+        'repo': 'unsloth/gemma-4-12b-it-GGUF',
+        'file': 'gemma-4-12b-it-Q4_K_M.gguf',
+        'revision': 'fc034cfff751157913579611efad8462ac1be606',
+        'sha256': '0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42',
+        'bytes': 7121861440, 'source_run': 'main_gemma4_12b_v3',
+        'layer': 28, 'width': 3840, 'n_layers': 48, 'add_bos': True, 'first_token': 2,
+        'model_provenance': 'Historical Kaggle model was not retained locally or hash-pinned; same repository/filename, pinned here to its latest revision, dated 2026-07-17, preceding the source run. Target download is hash-verified. Source llama.cpp differs.',
+    },
+    'gemma26b': {
+        'repo': 'unsloth/gemma-4-26B-A4B-it-GGUF',
+        'file': 'gemma-4-26B-A4B-it-UD-Q4_K_M.gguf',
+        'revision': 'c099eb48e663fd284577b04978a94ffccb261841',
+        'sha256': 'f2c28b3dc4776931ac6f879e11f203dec637ea0f14267a86ec8f6165f63f293f',
+        'bytes': 16947541728, 'source_run': 'main_gemma4_26b_a4b_udq4km',
+        'layer': 16, 'width': 2816, 'n_layers': 30, 'add_bos': True, 'first_token': 2,
+        'model_provenance': 'Exact HF revision, size and SHA-256 inherited from the canonical Kaggle 26B-A4B source run.',
+    },
+}
+
+
+def sha(path):
+    with Path(path).open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def write(path, value):
+    with Path(path).open('x', encoding='utf-8', newline='\n') as f:
+        json.dump(value, f, ensure_ascii=False, indent=2, allow_nan=False)
+        f.write('\n')
+
+
+def prepare(names=('qwen9b', 'nemotron4b'), quota_hours=30.0):
+    if len(names) != 2 or len(set(names)) != 2 or not set(names) <= set(MODELS):
+        raise ValueError('choose exactly two distinct supported models')
+    if quota_hours < 16.0:
+        raise ValueError('quota must cover the conservative 16 GPU-hour session envelope')
+    selected = {name: MODELS[name] for name in names}
+    stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+    out = BUILD / stamp
+    out.mkdir(parents=True, exist_ok=False)
+    ds = out / 'dataset'
+    ds.mkdir()
+    anchor = json.loads((ROOT / 'pipeline/data/hotpotqa_qwen08_v2/protocol.json').read_bytes())
+    assert sha(ROOT / 'pipeline/data/hotpotqa_qwen08_v2/protocol.json') == 'f0f1f88cfc277247d97c37f2acf8ec8c0728a7b85a9121e8c9fcbf5d830d0657'
+    sources = {
+        'hidden-states.cpp': ROOT / 'llama.cpp-hiddenstates-new/examples/hidden-states/hidden-states.cpp',
+        'hidden-states-CMakeLists.txt': ROOT / 'llama.cpp-hiddenstates-new/examples/hidden-states/CMakeLists.txt',
+        'prompt_dump.cpp': ROOT / 'llama.cpp-hiddenstates-new/examples/hidden-states/prompt_dump.cpp',
+        'examples-CMakeLists.txt': ROOT / 'llama.cpp-hiddenstates-new/examples/CMakeLists.txt',
+        'anchor-protocol.json': ROOT / 'pipeline/data/hotpotqa_qwen08_v2/protocol.json',
+        'split-reference.json': ROOT / 'pipeline/out/jev_hotpot_pilot_v1/protocol.json',
+        'series-protocol.json': ROOT / 'pipeline/data/hotpotqa_series_v1/qwen2b/protocol.json',
+    }
+    for kind in ('pilot', 'main'):
+        for suffix, key in (('.jsonl', 'input'), ('.questions.jsonl', 'questions')):
+            f = ROOT / 'pipeline/data/hotpotqa_qwen08_v2' / (kind + suffix)
+            assert sha(f) == anchor['stages'][kind][key]['sha256']
+            sources[kind + suffix] = f
+    for name in ('hotpotqa.py', 'apply_probe_model.py', 'baseline.py', 'preflight.py', 'verify_run.py', 'gate_report.py'):
+        sources[name] = ROOT / 'pipeline' / name
+    registry = json.loads((ROOT / 'RUNS.json').read_bytes())
+    for name, m in selected.items():
+        src = ROOT / 'pipeline/out' / m['source_run']
+        c = json.loads((src / 'config.json').read_bytes())
+        p = registry['main_runs'][m['source_run']]['probe']
+        assert p['point'] == 'C' and p['layer_id'] == m['layer'] and c['n_embd'] == m['width']
+        if name in ('qwen9b', 'nemotron4b'):
+            assert Path(c['model']).stat().st_size == m['bytes'] and sha(c['model']) == m['sha256']
+        else:
+            # Historical Kaggle models live in their expired /tmp, not on this PC.
+            # Independently verify the immutable HF revision and LFS object hash.
+            import requests
+            response = requests.get('https://huggingface.co/api/models/' + m['repo'] + '/revision/' + m['revision'],
+                                    params={'blobs': 'true'}, timeout=60)
+            response.raise_for_status()
+            data = response.json()
+            remote = next(r for r in data['siblings'] if r['rfilename'] == m['file'])
+            assert data['sha'] == m['revision'] and remote['size'] == m['bytes']
+            assert remote['lfs']['sha256'] == m['sha256']
+        sources[name + '-source-config.json'] = src / 'config.json'
+        sources[name + '-source-probe.npz'] = src / 'probe_model.npz'
+    manifest = {}
+    for name, source in sources.items():
+        shutil.copyfile(source, ds / name)
+        manifest[name] = {'bytes': (ds / name).stat().st_size, 'sha256': sha(ds / name)}
+    write(ds / 'source-manifest.json', {'schema_version': 1, 'files': manifest})
+    dataset_id = 'odinodinodin/hs-hotpot-pair-' + stamp.lower()
+    write(ds / 'dataset-metadata.json', {
+        'id': dataset_id, 'title': 'Hidden states HotpotQA pair ' + stamp,
+        'licenses': [{'name': 'other'}],
+    })
+    plans = []
+    runtime = (HERE / 'runtime.py').read_text(encoding='utf-8')
+    for name, model in selected.items():
+        folder = out / name
+        folder.mkdir()
+        config = {
+            'name': name, 'tag': name + '_hotpotqa_kaggle_' + stamp.lower(), 'model': model,
+            'llama_commit': '785322d17f2d51e5185cf996a1f4e46d87640841',
+            'llama_short': '785322d17', 'llama_build': 12033,
+            'manifest': {'schema_version': 1, 'files': manifest},
+            'authorization': 'User requested parallel pilots and conditional full HotpotQA runs; no Jev.',
+            'budget': {'quota_before_hours': quota_hours, 'max_main_hours': 2.0,
+                       'pilot_timeout_s': 3600, 'main_timeout_s': 7200,
+                       'kernel_timeout_s': 14400, 'two_kernels_worst_case_gpu_hours': 16.0},
+        }
+        script = 'CONFIG = ' + repr(config) + '\n' + runtime
+        (folder / 'run.py').write_text(script, encoding='utf-8', newline='\n')
+        compile(script, str(folder / 'run.py'), 'exec')
+        kernel_id = 'odinodinodin/hotpotqa-' + name + '-' + stamp.lower()
+        write(folder / 'kernel-metadata.json', {
+            'id': kernel_id, 'title': 'HotpotQA ' + name + ' ' + stamp,
+            'code_file': 'run.py', 'language': 'python', 'kernel_type': 'script',
+            'is_private': True, 'enable_gpu': True, 'enable_tpu': False,
+            'enable_internet': True, 'machine_shape': 'NvidiaTeslaT4',
+            'dataset_sources': [dataset_id], 'competition_sources': [], 'kernel_sources': [],
+        })
+        plans.append({'name': name, 'kernel': kernel_id, 'folder': str(folder), 'config': config})
+    write(out / 'submission-plan.json', {'stamp': stamp, 'dataset': dataset_id,
+                                       'dataset_folder': str(ds), 'kernels': plans})
+    print(out)
+    return out
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('models', nargs=2, choices=tuple(MODELS))
+    parser.add_argument('--quota-hours', type=float, required=True,
+                        help='remaining GPU quota just checked through the authenticated API')
+    args = parser.parse_args()
+    prepare(args.models, args.quota_hours)

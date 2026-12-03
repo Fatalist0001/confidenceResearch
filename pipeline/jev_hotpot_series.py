@@ -92,10 +92,11 @@ def indexed(directory):
     return result
 
 
-def seed_cache(rows, dest):
+def seed_cache(rows, dest, additional_sources=()):
     existing = indexed(dest)
     missing = {(r['id'], r['request_sha256']) for r in rows} - set(existing)
     sources = [j.OUT] + sorted(d for d in SERIES.iterdir() if d != dest and d.is_dir() and (d / 'result.json').is_file())
+    sources += [d for d in additional_sources if d != dest]
     for source in sources:
         if not missing:
             break

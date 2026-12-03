@@ -1,0 +1,8 @@
+{
+  "pilot_passed": true,
+  "projected_main_hours": 0.4449762715305555,
+  "max_main_hours": 2.0,
+  "quota_before_hours": 30.0,
+  "user_authorized_conditional_main": true,
+  "jev_called": false
+}

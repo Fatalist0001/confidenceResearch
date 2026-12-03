@@ -1,0 +1,16 @@
+[
+  {
+    "name": "qwen9b",
+    "kernel": "odinodinodin/hs-hotpot-qwen9b-20261203t061141z",
+    "returncode": 0,
+    "stdout": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\nKernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/odinodinodin/hotpotqa-qwen9b-20261203t061141z\n",
+    "stderr": ""
+  },
+  {
+    "name": "nemotron4b",
+    "kernel": "odinodinodin/hs-hotpot-nemotron4b-20261203t061141z",
+    "returncode": 0,
+    "stdout": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\nKernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/odinodinodin/hotpotqa-nemotron4b-20261203t061141z\n",
+    "stderr": ""
+  }
+]

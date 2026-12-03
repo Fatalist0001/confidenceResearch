@@ -1,0 +1,14 @@
+[
+  {
+    "ref": "odinodinodin/hotpotqa-gemma12b-20261203t121026z/1",
+    "returncode": 0,
+    "status": "odinodinodin/hotpotqa-gemma12b-20261203t121026z/1 has status \"KernelWorkerStatus.QUEUED\"",
+    "error": ""
+  },
+  {
+    "ref": "odinodinodin/hotpotqa-gemma26b-20261203t121026z/1",
+    "returncode": 0,
+    "status": "odinodinodin/hotpotqa-gemma26b-20261203t121026z/1 has status \"KernelWorkerStatus.QUEUED\"",
+    "error": ""
+  }
+]

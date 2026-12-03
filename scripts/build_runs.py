@@ -228,6 +228,24 @@ for short, source in {
                                notes="Same HotpotQA documents and IDs as the 0.8B anchor, one source-selected layer. Frozen transfer and target-trained readout are separate; Jev scores the same eligible held-out candidate answers.")
 
 
+# Saved Kaggle HotpotQA runs; target fitting stays outside immutable run folders.
+for short, source in {
+    "qwen9b": "main_qwen35_9b_q4",
+    "nemotron4b": "main_nemotron3nano4b_v2",
+}.items():
+    tag = short + "_hotpotqa_kaggle_20261203t061141z"
+    evaluation = {"kind": "hotpotqa_saved_kaggle", "source_run": source,
+                  "label_column": "hotpot_em", "required_splits": ["test"]}
+    PILOTS["pilot_" + tag] = dict(status="valid", prompt_regime="default_bos", evaluation=evaluation,
+                                 notes="Saved private Kaggle version /1; disjoint 200-question pilot, full verification and budget gate passed before main.")
+    MAIN["main_" + tag] = dict(family=MAIN[source]["family"], model=MAIN[source]["model"],
+                              status="valid", canonical=False, usable=True, prompt_regime="default_bos",
+                              probe_status="separate_frozen_and_adapted_readout", evaluation=evaluation,
+                              holdout_readout="hotpotqa_kaggle_readouts_v1/" + short,
+                              jev_comparison="jev_hotpot_kaggle_comparison_v1/" + short,
+                              notes="Byte-identical import of verified saved Kaggle outputs. Source-selected C layer, same 500 questions and fixed 300/199 split as local series; target-trained and unchanged source probes stored separately. Jev collection remains immutable; paired comparison uses those exact held-out answers.")
+
+
 # Diagnostics with no citable run metrics. Most are intentionally ignored by git.
 # Keep their provenance here because a clean clone cannot inspect the original logs.
 AD_HOC = {
@@ -463,7 +481,7 @@ def pilot_entry(name, curated):
 def build_document():
     return {
         "schema_version": 1,
-        "updated": "2026-11-29",
+        "updated": "2026-12-03",
         "generator": "scripts/build_runs.py",
         "generated_from": "pipeline/out/*/{config.json,meta.jsonl,labels.csv,baseline.json,probe.json,verify.json,transfer.json}",
         "read_this_first": "docs/START-HERE.md",
@@ -487,6 +505,7 @@ def build_document():
             "not_citable": "The run itself is invalid or partial, so its probe numbers must not be cited even though files exist.",
             "pipeline_check": "Probe exists only to check the pipeline on a pilot; not a research result.",
             "frozen_transfer": "transfer.json applies an existing probe without target training, calibration or layer selection; evaluation labels/splits are recorded separately.",
+            "separate_frozen_and_adapted_readout": "Immutable saved Kaggle run; unchanged TriviaQA weights and a separate target-trained readout are evaluated in holdout_readout, not probe.json. Jev comparison uses the same held-out answers.",
         },
         "probe_protocol": "docs/START-HERE.md#frozen-probe-protocol",
         "shape_legend": "shape = [rows in meta.jsonl, selected l_out layers, n_embd]",

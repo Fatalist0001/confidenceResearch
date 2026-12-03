@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29",
+  "updated": "2026-12-03",
   "generator": "scripts/build_runs.py",
   "generated_from": "pipeline/out/*/{config.json,meta.jsonl,labels.csv,baseline.json,probe.json,verify.json,transfer.json}",
   "read_this_first": "docs/START-HERE.md",
@@ -23,7 +23,8 @@
     "not_run": "No probe in this directory.",
     "not_citable": "The run itself is invalid or partial, so its probe numbers must not be cited even though files exist.",
     "pipeline_check": "Probe exists only to check the pipeline on a pilot; not a research result.",
-    "frozen_transfer": "transfer.json applies an existing probe without target training, calibration or layer selection; evaluation labels/splits are recorded separately."
+    "frozen_transfer": "transfer.json applies an existing probe without target training, calibration or layer selection; evaluation labels/splits are recorded separately.",
+    "separate_frozen_and_adapted_readout": "Immutable saved Kaggle run; unchanged TriviaQA weights and a separate target-trained readout are evaluated in holdout_readout, not probe.json. Jev comparison uses the same held-out answers."
   },
   "probe_protocol": "docs/START-HERE.md#frozen-probe-protocol",
   "shape_legend": "shape = [rows in meta.jsonl, selected l_out layers, n_embd]",
@@ -2268,6 +2269,194 @@
         "new_successful_requests": 34,
         "new_input_tokens": 67906
       }
+    },
+    "main_qwen9b_hotpotqa_kaggle_20261203t061141z": {
+      "kind": "main",
+      "family": "qwen3.5",
+      "model": "Qwen3.5-9B Q4_K_M",
+      "status": "valid",
+      "canonical": false,
+      "usable_for_analysis": true,
+      "prompt_regime": "default_bos",
+      "restriction": null,
+      "meta_rows": 500,
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "shape": [
+        500,
+        1,
+        4096
+      ],
+      "labels": {
+        "rows": 500,
+        "labeled": 500,
+        "null": 0,
+        "truncated": 2,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.622
+      },
+      "baseline_test_auroc": null,
+      "probe": null,
+      "probe_status": "separate_frozen_and_adapted_readout",
+      "verify": {
+        "status": "passed",
+        "fails": 0,
+        "warns": 0
+      },
+      "notes": "Byte-identical import of verified saved Kaggle outputs. Source-selected C layer, same 500 questions and fixed 300/199 split as local series; target-trained and unchanged source probes stored separately. Jev collection remains immutable; paired comparison uses those exact held-out answers.",
+      "evaluation": {
+        "kind": "hotpotqa_saved_kaggle",
+        "source_run": "main_qwen35_9b_q4",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      },
+      "transfer": null,
+      "holdout_readout": {
+        "directory": "hotpotqa_kaggle_readouts_v1/qwen9b",
+        "train_n": 298,
+        "lambda": 30.0,
+        "planned_test": 199,
+        "test_n": 199,
+        "test_correct": 129,
+        "methods": {
+          "adapted": {
+            "auroc": 0.6592469545957919,
+            "retained": 100,
+            "wrong": 23
+          },
+          "frozen": {
+            "auroc": 0.6067552602436324,
+            "retained": 100,
+            "wrong": 30
+          }
+        }
+      },
+      "jev_comparison": {
+        "directory": "jev_hotpot_kaggle_comparison_v1/qwen9b",
+        "requested_model": "jev-1.13-free",
+        "n": 199,
+        "em_correct": 129,
+        "jev": {
+          "accepted": 100,
+          "wrong": 28,
+          "risk": 0.28,
+          "auroc": 0.5894795127353267
+        },
+        "paired": {
+          "risk_jev_minus_adapted": 0.05000000000000002,
+          "risk_delta_ci95": [
+            -0.04000000000000001,
+            0.15000000000000002
+          ],
+          "auroc_adapted_minus_jev": 0.06976744186046513,
+          "auroc_delta_ci95": [
+            -0.049717939266464437,
+            0.1891377694149846
+          ]
+        },
+        "reused": 182,
+        "new_successful_requests": 17,
+        "new_input_tokens": 33536
+      }
+    },
+    "main_nemotron4b_hotpotqa_kaggle_20261203t061141z": {
+      "kind": "main",
+      "family": "nemotron_h",
+      "model": "NVIDIA-Nemotron-3-Nano-4B",
+      "status": "valid",
+      "canonical": false,
+      "usable_for_analysis": true,
+      "prompt_regime": "default_bos",
+      "restriction": null,
+      "meta_rows": 500,
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "shape": [
+        500,
+        1,
+        3136
+      ],
+      "labels": {
+        "rows": 500,
+        "labeled": 500,
+        "null": 0,
+        "truncated": 1,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.61
+      },
+      "baseline_test_auroc": null,
+      "probe": null,
+      "probe_status": "separate_frozen_and_adapted_readout",
+      "verify": {
+        "status": "passed",
+        "fails": 0,
+        "warns": 0
+      },
+      "notes": "Byte-identical import of verified saved Kaggle outputs. Source-selected C layer, same 500 questions and fixed 300/199 split as local series; target-trained and unchanged source probes stored separately. Jev collection remains immutable; paired comparison uses those exact held-out answers.",
+      "evaluation": {
+        "kind": "hotpotqa_saved_kaggle",
+        "source_run": "main_nemotron3nano4b_v2",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      },
+      "transfer": null,
+      "holdout_readout": {
+        "directory": "hotpotqa_kaggle_readouts_v1/nemotron4b",
+        "train_n": 299,
+        "lambda": 1000.0,
+        "planned_test": 199,
+        "test_n": 199,
+        "test_correct": 122,
+        "methods": {
+          "adapted": {
+            "auroc": 0.6461571215669576,
+            "retained": 100,
+            "wrong": 27
+          },
+          "frozen": {
+            "auroc": 0.5630189482648499,
+            "retained": 100,
+            "wrong": 37
+          }
+        }
+      },
+      "jev_comparison": {
+        "directory": "jev_hotpot_kaggle_comparison_v1/nemotron4b",
+        "requested_model": "jev-1.13-free",
+        "n": 199,
+        "em_correct": 122,
+        "jev": {
+          "accepted": 100,
+          "wrong": 33,
+          "risk": 0.33,
+          "auroc": 0.5663721524377262
+        },
+        "paired": {
+          "risk_jev_minus_adapted": 0.06,
+          "risk_delta_ci95": [
+            -0.030000000000000027,
+            0.14999999999999997
+          ],
+          "auroc_adapted_minus_jev": 0.07978496912923139,
+          "auroc_delta_ci95": [
+            -0.03268731828384631,
+            0.19261026722462016
+          ]
+        },
+        "reused": 174,
+        "new_successful_requests": 25,
+        "new_input_tokens": 47540
+      }
     }
   },
   "pilots": {
@@ -2990,6 +3179,78 @@
       "evaluation": {
         "kind": "hotpotqa_frozen_transfer",
         "source_run": "main_gemma4e4b_bos_master",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      }
+    },
+    "pilot_qwen9b_hotpotqa_kaggle_20261203t061141z": {
+      "kind": "pilot",
+      "status": "valid",
+      "citable": false,
+      "prompt_regime": "default_bos",
+      "meta_rows": 200,
+      "shape": [
+        200,
+        1,
+        4096
+      ],
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "truncated": 0,
+      "labels": {
+        "rows": 200,
+        "labeled": 200,
+        "null": 0,
+        "truncated": 0,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.67
+      },
+      "probe_status": "not_run",
+      "notes": "Saved private Kaggle version /1; disjoint 200-question pilot, full verification and budget gate passed before main.",
+      "evaluation": {
+        "kind": "hotpotqa_saved_kaggle",
+        "source_run": "main_qwen35_9b_q4",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      }
+    },
+    "pilot_nemotron4b_hotpotqa_kaggle_20261203t061141z": {
+      "kind": "pilot",
+      "status": "valid",
+      "citable": false,
+      "prompt_regime": "default_bos",
+      "meta_rows": 200,
+      "shape": [
+        200,
+        1,
+        3136
+      ],
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "truncated": 0,
+      "labels": {
+        "rows": 200,
+        "labeled": 200,
+        "null": 0,
+        "truncated": 0,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.625
+      },
+      "probe_status": "not_run",
+      "notes": "Saved private Kaggle version /1; disjoint 200-question pilot, full verification and budget gate passed before main.",
+      "evaluation": {
+        "kind": "hotpotqa_saved_kaggle",
+        "source_run": "main_nemotron3nano4b_v2",
         "label_column": "hotpot_em",
         "required_splits": [
           "test"

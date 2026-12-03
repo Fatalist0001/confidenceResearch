@@ -1,0 +1,14 @@
+[
+  {
+    "ref": "odinodinodin/hotpotqa-qwen9b-20261203t061141z/1",
+    "returncode": 0,
+    "status": "odinodinodin/hotpotqa-qwen9b-20261203t061141z/1 has status \"KernelWorkerStatus.RUNNING\"",
+    "error": ""
+  },
+  {
+    "ref": "odinodinodin/hotpotqa-nemotron4b-20261203t061141z/1",
+    "returncode": 0,
+    "status": "odinodinodin/hotpotqa-nemotron4b-20261203t061141z/1 has status \"KernelWorkerStatus.RUNNING\"",
+    "error": ""
+  }
+]

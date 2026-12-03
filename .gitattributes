@@ -16,12 +16,19 @@ pipeline/out/answer_token_baselines.json -text
 pipeline/out/answer_token_baselines.csv -text
 pipeline/out/jev_hotpot_pilot_v1/* -text
 pipeline/out/jev_hotpot_series_v1/** -text
+pipeline/out/jev_hotpot_kaggle_v1/** -text
+pipeline/out/hotpotqa_kaggle_readouts_v1/** -text
+pipeline/out/jev_hotpot_kaggle_comparison_v1/** -text
+pipeline/out/kaggle_hotpotqa_provenance_v1/** -text
+pipeline/out/*_hotpotqa_kaggle_20261203t061141z/** -text
+kaggle/hotpotqa_pair/submissions/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
 pipeline/out/latency/*.json -text
 pipeline/out/*_hotpotqa_series_v*/** -text
 pipeline/out/hotpotqa_readouts_v*/** -text
 pipeline/data/hotpotqa_series_v*/*/protocol.json -text
 pipeline/hotpotqa_series.py text eol=lf
 pipeline/hotpotqa_readout.py text eol=lf
+pipeline/hotpotqa_kaggle_readout.py text eol=lf
 pipeline/probe_refit.py text eol=lf
 
 # Generated answer artifacts can contain trailing spaces inside quoted strings.
@@ -34,6 +41,7 @@ pipeline/out/**/gate*.json whitespace=-blank-at-eol
 pipeline/out/**/transfer*.csv whitespace=-blank-at-eol
 # The byte-frozen readout tables use CSV's CRLF record terminator.
 pipeline/out/hotpotqa_readouts_v*/*/test_scores.csv whitespace=trailing-space,space-before-tab,cr-at-eol
+pipeline/out/hotpotqa_kaggle_readouts_v*/*/test_scores.csv whitespace=trailing-space,space-before-tab,cr-at-eol
 
 # Match the line endings of implementations hashed by HotpotQA.
 pipeline/hotpotqa.py text eol=lf

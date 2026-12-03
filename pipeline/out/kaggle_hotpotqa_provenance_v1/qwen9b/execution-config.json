@@ -1,0 +1,118 @@
+{
+  "name": "qwen9b",
+  "tag": "qwen9b_hotpotqa_kaggle_20261203t061141z",
+  "model": {
+    "repo": "unsloth/Qwen3.5-9B-GGUF",
+    "file": "Qwen3.5-9B-Q4_K_M.gguf",
+    "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+    "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+    "bytes": 5680522464,
+    "source_run": "main_qwen35_9b_q4",
+    "layer": 16,
+    "width": 4096,
+    "n_layers": 32,
+    "add_bos": false,
+    "first_token": 248045
+  },
+  "llama_commit": "785322d17f2d51e5185cf996a1f4e46d87640841",
+  "llama_short": "785322d17",
+  "llama_build": 12033,
+  "manifest": {
+    "schema_version": 1,
+    "files": {
+      "hidden-states.cpp": {
+        "bytes": 70675,
+        "sha256": "035929fdd98ec8fcf9075529ac89691807a404c073a4010d50e3bf67b0a4103f"
+      },
+      "hidden-states-CMakeLists.txt": {
+        "bytes": 724,
+        "sha256": "9494e66b6346f383e3e56643e8718cc50e4dd816767c9c9c2a4c9190884f1e8b"
+      },
+      "prompt_dump.cpp": {
+        "bytes": 6268,
+        "sha256": "d02f439373b3bd82d74b896c9308d74c2d68aec419ec20a1f39c2ae1256c0e39"
+      },
+      "examples-CMakeLists.txt": {
+        "bytes": 1086,
+        "sha256": "d5fc71bf0fb6cec550f9d84f4708203be54ec840aea56c50855f5821f5d0e8d1"
+      },
+      "anchor-protocol.json": {
+        "bytes": 37067,
+        "sha256": "f0f1f88cfc277247d97c37f2acf8ec8c0728a7b85a9121e8c9fcbf5d830d0657"
+      },
+      "split-reference.json": {
+        "bytes": 44773,
+        "sha256": "f7a7e1baf11caaccd4c34f12b0842720580dd53d16633372e7d5f6adfda6a948"
+      },
+      "series-protocol.json": {
+        "bytes": 65602,
+        "sha256": "f22232207f4ad3624d5c9526395763f922111c53a9a1f5990ca18be1cdc2996b"
+      },
+      "pilot.jsonl": {
+        "bytes": 1265509,
+        "sha256": "fca3b9290ea3a8811fe6c129c680b9fb754afd604a16de38828f7a22dfa2edcb"
+      },
+      "pilot.questions.jsonl": {
+        "bytes": 36744,
+        "sha256": "2d330103191039f328923e8f8a48eb3b598d0703433923c3a1f950f8348fd82f"
+      },
+      "main.jsonl": {
+        "bytes": 3028553,
+        "sha256": "b0c129dfbc42983189b1f9bf8112142bc32fc2f9757e1914ef2e5a41fd639af5"
+      },
+      "main.questions.jsonl": {
+        "bytes": 91617,
+        "sha256": "0d8c8928b34e6d31fdd2c92344e198e4d127dbba3e993d401a6a25e69ffac5aa"
+      },
+      "hotpotqa.py": {
+        "bytes": 31340,
+        "sha256": "c059eae1a2cb3ca322fed5fdaf7d8730c07a9b6d6aab9d33ee72fa9eb42b70a4"
+      },
+      "apply_probe_model.py": {
+        "bytes": 5551,
+        "sha256": "15e7d7ab8169242da11b58f80579e0c7e90a7444ef0a589e97873f178f7421ed"
+      },
+      "baseline.py": {
+        "bytes": 11071,
+        "sha256": "24d6039c2ea558ab229e54e880bd43cefc244edb7ee403613562a71e6776c74f"
+      },
+      "preflight.py": {
+        "bytes": 7180,
+        "sha256": "5f328be4c8a9ced4129eca92130e4f15a3383a6081054d43f12571d64eb07a31"
+      },
+      "verify_run.py": {
+        "bytes": 16105,
+        "sha256": "a87edb9822b99d629ca76456cbbb3b8de648bd0b225557899bd9488e476a606c"
+      },
+      "gate_report.py": {
+        "bytes": 19822,
+        "sha256": "982447d43eca918b3c3ca7abdd6bb6493337767a8c5af435b6353a4035b0c90d"
+      },
+      "qwen9b-source-config.json": {
+        "bytes": 1048,
+        "sha256": "b1de0cc2626a7f8d18b33b4e8612b2bc0eef04d2d8cfa12598e4a9d79a6952c7"
+      },
+      "qwen9b-source-probe.npz": {
+        "bytes": 101404,
+        "sha256": "4d860483a5157013b637978955d1b402370cca41c2f9e650b44f4f2b933b18eb"
+      },
+      "nemotron4b-source-config.json": {
+        "bytes": 1369,
+        "sha256": "ae53c5e91c61fd1515cade537a03ecca0061f464dea9963c818bee689eb2e62d"
+      },
+      "nemotron4b-source-probe.npz": {
+        "bytes": 78432,
+        "sha256": "d9a43b62b45c5f7e51f46ea201b9dfbd8f2c785db4942abe39c5cd4561e7cebd"
+      }
+    }
+  },
+  "authorization": "User requested parallel pilots and conditional full HotpotQA runs; no Jev.",
+  "budget": {
+    "quota_before_hours": 30.0,
+    "max_main_hours": 2.0,
+    "pilot_timeout_s": 3600,
+    "main_timeout_s": 7200,
+    "kernel_timeout_s": 14400,
+    "two_kernels_worst_case_gpu_hours": 16.0
+  }
+}

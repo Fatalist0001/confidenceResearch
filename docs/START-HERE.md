@@ -18,6 +18,7 @@
 | `docs/HOTPOTQA-TRANSFER.md` | замороженный перенос C/13 Qwen 0.8B на HotpotQA без обучения |
 | `docs/HOTPOTQA-REFIT.md` | переобучение Qwen 0.8B-пробы на 50–300 строках HotpotQA |
 | `docs/HOTPOTQA-LOCAL-SERIES.md` | локальная серия Qwen/Gemma: те же вопросы, один слой, замороженная и адаптированная пробы |
+| `docs/HOTPOTQA-KAGGLE-JEV.md` | сохранённые Qwen 9B/Nemotron с Kaggle: импорт, адаптированная/замороженная проба, парное сравнение с Jev |
 | `docs/HOTPOTQA-SOURCE-AUDIT.md` | побайтовая проверка источника и коротких контекстов HotpotQA |
 | `docs/ANSWER-TOKEN-BASELINES.md` | exploratory score уверенности по всем токенам TriviaQA-ответа |
 | `docs/history/AGENTS-full-2026-11-02.md` | старый подробный `AGENTS.md` (история) |
@@ -55,6 +56,7 @@
 | | `no_template_lfm_final` | `--no-template`, cue `Final answer:` |
 | | `no_template_lfm_reasoning_final` | replay после 32 reasoning-токенов и принудительного `Final answer:` |
 | `probe_status` | `complete` | `probe.json` — результат замороженного протокола |
+| | `separate_frozen_and_adapted_readout` | сохранённый Kaggle-прогон; исходная и адаптированная пробы в отдельных holdout-каталогах |
 | | `deferred` | проба отложена намеренно, без новой просьбы не запускать |
 | | `not_citable` | прогон невалиден, числа пробы цитировать нельзя |
 
@@ -414,6 +416,13 @@ powershell -File kaggle\watch.ps1 -Kernel odinodinodin/hs-gemma4-26b-a4b -Interv
 ---
 
 ## 10. Где лежат числа
+
+Расширение HotpotQA от 2026-12-03: Qwen 9B и Nemotron завершены на Kaggle,
+импортированы побайтово и зарегистрированы. На тех же 199 test ID обученные
+пробы дали 23/27 ошибок из 100, Jev — 28/33; все парные интервалы включают ноль.
+Сравнения — `pipeline/out/jev_hotpot_kaggle_comparison_v1/`, веса и test scores —
+`pipeline/out/hotpotqa_kaggle_readouts_v1/`. Это отдельная target-trained серия,
+она не меняет замороженный TriviaQA-протокол или старые transfer-артефакты.
 
 | файл | что читать |
 |---|---|

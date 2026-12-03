@@ -1,0 +1,16 @@
+[
+  {
+    "name": "gemma12b",
+    "kernel": "odinodinodin/hotpotqa-gemma12b-20261203t121026z",
+    "returncode": 0,
+    "stdout": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/odinodinodin/hotpotqa-gemma12b-20261203t121026z\n",
+    "stderr": ""
+  },
+  {
+    "name": "gemma26b",
+    "kernel": "odinodinodin/hotpotqa-gemma26b-20261203t121026z",
+    "returncode": 0,
+    "stdout": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/odinodinodin/hotpotqa-gemma26b-20261203t121026z\n",
+    "stderr": ""
+  }
+]

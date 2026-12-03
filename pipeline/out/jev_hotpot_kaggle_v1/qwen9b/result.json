@@ -1,0 +1,20 @@
+{
+  "generator": "qwen9b",
+  "n": 199,
+  "em_correct": 129,
+  "jev": {
+    "accepted": 100,
+    "wrong": 28,
+    "risk": 0.28,
+    "auroc": 0.5894795127353267
+  },
+  "requested_model": "jev-1.13-free",
+  "reported_models": [
+    "jev-1.13-free"
+  ],
+  "new_successful_requests": 17,
+  "reused": 182,
+  "new_input_tokens": 33536,
+  "raw_sha256": "2da937227fac2bb7ceb1401000059696f6d96e10304514f9b231b13c8fa7cc78",
+  "protocol_sha256": "376091b6ea6e9bc6b932c9045e3c016256e82c108262094164aa69637225e793"
+}

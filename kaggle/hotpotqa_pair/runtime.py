@@ -1,0 +1,251 @@
+"""Autonomous Kaggle script body; CONFIG is prepended by prepare.py.
+
+All durable outputs live under /kaggle/working. Model/build caches stay in /tmp.
+Failures are recorded and terminate normally so a committed version saves evidence.
+"""
+
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import traceback
+import zipfile
+from pathlib import Path
+
+START = time.monotonic()
+WORK = Path('/kaggle/working')
+BUILD = Path('/tmp/hs-llama')
+MODEL_DIR = Path('/tmp/hs-model')
+MODEL = MODEL_DIR / CONFIG['model']['file']
+BIN = BUILD / 'build/bin/llama-hidden-states'
+DUMP = BUILD / 'build/bin/hs-prompt-dump'
+os.environ['OPENBLAS_NUM_THREADS'] = '1'
+os.environ['HF_HUB_DISABLE_XET'] = '1'
+os.environ['HF_HOME'] = '/tmp/hs-hf'
+
+
+def write(path, value):
+    with Path(path).open('x', encoding='utf-8', newline='\n') as f:
+        json.dump(value, f, ensure_ascii=False, indent=2, allow_nan=False)
+        f.write('\n')
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with Path(path).open('rb') as f:
+        for block in iter(lambda: f.read(8 << 20), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def require(ok, message):
+    if not ok:
+        raise RuntimeError(message)
+
+
+def command(args, log, timeout=900, env=None):
+    """Bound child processes and retain diagnostics even on timeout/failure."""
+    log = Path(log)
+    require(not log.exists(), 'refuse to overwrite log: ' + str(log))
+    t0 = time.monotonic()
+    print('RUN', [str(v) for v in args], flush=True)
+    with log.open('x', encoding='utf-8') as f:
+        try:
+            p = subprocess.run([str(v) for v in args], stdout=f, stderr=subprocess.STDOUT,
+                               timeout=timeout, env=env)
+            code = p.returncode
+        except subprocess.TimeoutExpired:
+            code = -999
+    elapsed = time.monotonic() - t0
+    text = log.read_text(encoding='utf-8', errors='replace')
+    print(log.name, 'rc', code, 'seconds', round(elapsed, 1), text[-1800:], flush=True)
+    require(code == 0, 'command failed or timed out: ' + log.name)
+    return elapsed, text
+
+
+def archive(stage):
+    """Never includes weights, build caches, credentials or previous archives."""
+    files = [p for p in sorted(WORK.rglob('*')) if p.is_file()
+             and p.suffix not in ('.zip', '.tmp') and p.name != 'output-manifest.json']
+    manifest = {p.relative_to(WORK).as_posix(): {'bytes': p.stat().st_size, 'sha256': sha(p)} for p in files}
+    write(WORK / ('output-manifest-' + stage + '.json'), manifest)
+    with zipfile.ZipFile(WORK / ('hotpotqa-' + CONFIG['tag'] + '-' + stage + '.zip'),
+                         'x', compression=zipfile.ZIP_DEFLATED, compresslevel=1) as z:
+        for p in files:
+            z.write(p, p.relative_to(WORK).as_posix())
+        z.write(WORK / ('output-manifest-' + stage + '.json'), 'output-manifest-' + stage + '.json')
+    print('ARCHIVE READY', stage, len(files), 'files', flush=True)
+
+
+def setup():
+    write(WORK / 'execution-config.json', CONFIG)
+    candidates = list(Path('/kaggle/input').rglob('source-manifest.json'))
+    require(len(candidates) == 1, 'need exactly one isolated source dataset')
+    src = candidates[0].parent
+    require(json.loads(candidates[0].read_bytes()) == CONFIG['manifest'], 'wrong mounted dataset version')
+    for name, rec in CONFIG['manifest']['files'].items():
+        p = src / name
+        require(p.stat().st_size == rec['bytes'] and sha(p) == rec['sha256'], 'dataset fingerprint mismatch: ' + name)
+    shutil.copyfile(candidates[0], WORK / 'source-manifest.json')
+    sys.path.insert(0, str(src))
+    gpu = subprocess.run(['nvidia-smi', '--query-gpu=index,name,memory.total', '--format=csv,noheader,nounits'],
+                         capture_output=True, text=True, check=True).stdout
+    write(WORK / 'gpu-info.json', {'gpu': gpu})
+    require(len(gpu.strip().splitlines()) >= 2, 'two T4 GPUs required by the frozen budget/split')
+    require(min(int(v.rsplit(',', 1)[1]) for v in gpu.strip().splitlines()[:2]) >= 14000, 'insufficient VRAM')
+    print('GPU', gpu, flush=True)
+    require(shutil.disk_usage('/tmp').free > CONFIG['model']['bytes'] + 8 * 2**30
+            and shutil.disk_usage(WORK).free > 2 * 2**30,
+            'insufficient temporary/output storage')
+    BUILD.mkdir(exist_ok=False)
+    # Archive download is reliable even when GitHub refuses fetch by arbitrary SHA.
+    command(['curl', '-L', '--fail', '--retry', '3', '-o', '/tmp/hs-upstream.tar.gz',
+             'https://codeload.github.com/ggml-org/llama.cpp/tar.gz/' + CONFIG['llama_commit']],
+            WORK / 'download-source.log', 300)
+    command(['tar', '-xzf', '/tmp/hs-upstream.tar.gz', '--strip-components=1', '-C', BUILD], WORK / 'unpack.log', 120)
+    custom = BUILD / 'examples/hidden-states'
+    custom.mkdir(exist_ok=True)
+    for source, dest in [('hidden-states.cpp', custom / 'hidden-states.cpp'),
+                         ('hidden-states-CMakeLists.txt', custom / 'CMakeLists.txt'),
+                         ('prompt_dump.cpp', custom / 'prompt_dump.cpp'),
+                         ('examples-CMakeLists.txt', BUILD / 'examples/CMakeLists.txt')]:
+        shutil.copyfile(src / source, dest)
+    stubs = Path('/tmp/hs-cuda-stubs')
+    stubs.mkdir()
+    driver = next((p for p in [Path('/usr/lib/x86_64-linux-gnu/libcuda.so.1'),
+                              Path('/usr/local/cuda/lib64/stubs/libcuda.so'),
+                              Path('/usr/local/cuda/compat/libcuda.so.1')] if p.exists()), None)
+    require(driver is not None, 'CUDA driver/stub missing')
+    (stubs / 'libcuda.so').symlink_to(driver)
+    configure = ['cmake', '-S', BUILD, '-B', BUILD / 'build', '-DCMAKE_BUILD_TYPE=Release',
+                 '-DGGML_CUDA=ON', '-DCMAKE_CUDA_ARCHITECTURES=75', '-DGGML_NATIVE=OFF',
+                 '-DLLAMA_CURL=OFF', '-DLLAMA_BUILD_TESTS=OFF', '-DLLAMA_BUILD_SERVER=OFF',
+                 '-DLLAMA_BUILD_TOOLS=OFF', '-DLLAMA_BUILD_EXAMPLES=ON',
+                 '-DLLAMA_BUILD_COMMIT=' + CONFIG['llama_short'],
+                 '-DLLAMA_BUILD_NUMBER=' + str(CONFIG['llama_build']),
+                 '-DCMAKE_LIBRARY_PATH=' + str(stubs), '-DCUDAToolkit_ROOT=/usr/local/cuda']
+    command(configure, WORK / 'configure.log', 300)
+    command(['cmake', '--build', BUILD / 'build', '-j', str(min(4, os.cpu_count() or 2)),
+             '--target', 'llama-hidden-states', 'hs-prompt-dump'], WORK / 'build.log', 2400)
+    _, version = command([BIN, '--version'], WORK / 'version.log', 60)
+    require('build 12033' in version and CONFIG['llama_short'] in version, 'wrong binary build/commit')
+    # Public immutable HF revisions; historical hash-comparison limits are recorded
+    # in CONFIG['model']['model_provenance'] when a source model was not retained.
+    MODEL_DIR.mkdir()
+    url = 'https://huggingface.co/' + CONFIG['model']['repo'] + '/resolve/' + CONFIG['model']['revision'] + '/' + MODEL.name
+    command(['curl', '-L', '--fail', '--retry', '3', '-o', MODEL, url], WORK / 'download-model.log', 1200)
+    require(MODEL.stat().st_size == CONFIG['model']['bytes'] and sha(MODEL) == CONFIG['model']['sha256'],
+            'model size/SHA differs from canonical local source')
+    return src
+
+
+def prompts(src):
+    import hotpotqa as hp
+    results = {}
+    # Keep exact input bytes and preserve every supplied paragraph and question ID.
+    for kind, n in [('pilot', 200), ('main', 500)]:
+        inp = src / (kind + '.jsonl')
+        rows = hp.read_jsonl(inp)
+        require(len(rows) == n and all(r['question'].count(hp.INSTRUCTION) == 1 for r in rows), 'wrong inputs')
+        output = WORK / (kind + '.tokens.jsonl')
+        with output.open('x', encoding='utf-8') as out, (WORK / (kind + '.tokens.stderr.log')).open('x') as err:
+            p = subprocess.run([str(DUMP), str(MODEL), '--batch', str(inp)], stdout=out, stderr=err, timeout=600)
+        require(p.returncode == 0, 'prompt dump failed')
+        tokens = hp.read_jsonl(output)
+        m = CONFIG['model']
+        results[kind] = hp.check_token_counts(tokens, rows, add_bos=m['add_bos'], first_token=m['first_token'])
+    require(set(r['id'] for r in hp.read_jsonl(src / 'pilot.jsonl')).isdisjoint(
+        r['id'] for r in hp.read_jsonl(src / 'main.jsonl')), 'pilot/main overlap')
+    write(WORK / 'prompt-check.json', {'passed': True, 'stages': results})
+
+
+def stage(src, kind):
+    import hotpotqa as hp
+    import numpy as np
+    n = 200 if kind == 'pilot' else 500
+    target = WORK / 'out' / (kind + '_' + CONFIG['tag'])
+    require(not target.exists(), 'refuse resume/overwrite of existing run')
+    target.parent.mkdir(exist_ok=True)
+    args = [BIN, '-m', MODEL, '--batch', src / (kind + '.jsonl'), '--out', target,
+            '--generate', '--max-new-tokens', '64', '--max-len', '8192',
+            '--layers', str(CONFIG['model']['layer']), '-ngl', '99', '-sm', 'layer', '-ts', '1,1']
+    elapsed, _ = command(args, WORK / (kind + '.log'), CONFIG['budget'][kind + '_timeout_s'])
+    cfg = hp.read_json(target / 'config.json')
+    meta = hp.read_jsonl(target / 'meta.jsonl')
+    questions = hp.read_jsonl(src / (kind + '.questions.jsonl'))
+    require(len(meta) == n and [r['id'] for r in meta] == [r['id'] for r in questions], 'wrong row/ID count')
+    require(cfg['layers'] == [CONFIG['model']['layer']] and cfg['n_embd'] == CONFIG['model']['width']
+            and cfg['n_layers'] == CONFIG['model']['n_layers'] and cfg['n_examples'] == n,
+            'wrong selected layer or config dimensions')
+    require(cfg['llama_cpp_commit'].startswith(CONFIG['llama_short']) and cfg['llama_cpp_build'] == 12033
+            and cfg['max_len'] == 8192 and cfg['max_new_tokens'] == 64
+            and cfg['generate'] and cfg['template'] and not cfg['thinking'], 'execution config drift')
+    for point in ('a', 'c'):
+        array = np.load(target / ('hidden_' + point + '.npy'), mmap_mode='r')
+        require(array.shape == (n, 1, CONFIG['model']['width']) and array.dtype == np.float16
+                and np.isfinite(array).all() and np.all(np.any(array != 0, axis=2)), 'invalid hidden states')
+    labels = hp.label_rows(meta, questions)
+    hp.write_csv(target / 'labels.csv', labels)
+    command([sys.executable, src / 'verify_run.py', '--dir', target, '--full',
+             '--label-column', 'hotpot_em', '--required-splits', 'test',
+             '--input', src / (kind + '.jsonl'), '--json', target / 'verify.json'],
+            WORK / (kind + '-verify.log'), 180)
+    require(hp.read_json(target / 'verify.json')['fails'] == 0, 'full verification failed')
+    command([sys.executable, src / 'gate_report.py', '--dir', target,
+             '--input', src / (kind + '.jsonl'), '--log', WORK / (kind + '.log'),
+             '--stage', kind, '--profile', CONFIG['name'], '--profiles-file', WORK / 'profiles.json',
+             '--label-column', 'hotpot_em', '--json', target / 'gate.json'],
+            WORK / (kind + '-gate.log'), 180)
+    gate = hp.read_json(target / 'gate.json')
+    require(gate['passed'], 'answer/structure/class balance gate failed')
+    # Budget uses wall time including load; deliberately conservative.
+    estimated = elapsed * 500 / n / 3600
+    report = {'stage': kind, 'elapsed_s': elapsed, 'projected_main_hours': estimated,
+              'rows': n, 'em_correct': sum(r['hotpot_em'] for r in labels),
+              'gate_passed': True, 'verify_fails': 0,
+              'sample_answers': [{'id': r['id'], 'answer': r.get('answer'), 'gold': q['answer'],
+                                  'truncated': r.get('truncated')} for r, q in zip(meta[:12], questions[:12])],
+              'truncated_answers': [{'id': r['id'], 'answer': r.get('answer')} for r in meta if r.get('truncated')]}
+    write(WORK / (kind + '-summary.json'), report)
+    print(json.dumps(report, ensure_ascii=False), flush=True)
+    return report
+
+
+def run():
+    src = setup()
+    prompts(src)
+    write(WORK / 'profiles.json', {'defaults': {}, 'profiles': {CONFIG['name']: {
+        'pilot_gate': {'max_estimated_hours': CONFIG['budget']['max_main_hours']},
+        'evaluation': {'label_column': 'hotpot_em', 'expected_rows': {'pilot': 200, 'main': 500}},
+    }}})
+    shutil.copyfile(src / 'series-protocol.json', WORK / 'reference-series-protocol.json')
+    for name in ('anchor-protocol.json', 'split-reference.json'):
+        shutil.copyfile(src / name, WORK / name)
+    pilot = stage(src, 'pilot')
+    archive('pilot')
+    require(pilot['projected_main_hours'] <= CONFIG['budget']['max_main_hours'], 'pilot too slow; full run not authorized by budget')
+    require(time.monotonic() - START + pilot['projected_main_hours'] * 3600 + 300 < CONFIG['budget']['kernel_timeout_s'],
+            'not enough session time for main and final save')
+    write(WORK / 'main-authorization.json', {'pilot_passed': True, 'projected_main_hours': pilot['projected_main_hours'],
+          'max_main_hours': CONFIG['budget']['max_main_hours'], 'quota_before_hours': CONFIG['budget']['quota_before_hours'],
+          'user_authorized_conditional_main': True, 'jev_called': False})
+    main = stage(src, 'main')
+    write(WORK / 'SUCCESS.json', {'pilot': pilot, 'main': main, 'tag': CONFIG['tag'], 'jev_called': False})
+
+
+if __name__ == '__main__':
+    try:
+        run()
+    except Exception as exc:
+        traceback.print_exc()
+        write(WORK / 'FAILURE.json', {'error': str(exc), 'traceback': traceback.format_exc(),
+                                     'tag': CONFIG['tag'], 'elapsed_s': time.monotonic() - START})
+    finally:
+        try:
+            archive('final')
+        except Exception:
+            traceback.print_exc()
+        print('FINISHED. Download this saved kernel version outputs; local PC is not required.', flush=True)

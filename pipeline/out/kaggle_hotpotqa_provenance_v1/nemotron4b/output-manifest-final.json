@@ -1,0 +1,174 @@
+{
+  "SUCCESS.json": {
+    "bytes": 4767,
+    "sha256": "57fbfd2a64dc7528888c611ce6a96aa59c4fe1c546e2ff1095ce7b47c91ee0c5"
+  },
+  "anchor-protocol.json": {
+    "bytes": 37067,
+    "sha256": "f0f1f88cfc277247d97c37f2acf8ec8c0728a7b85a9121e8c9fcbf5d830d0657"
+  },
+  "build.log": {
+    "bytes": 27089,
+    "sha256": "b4920e5aa7c3f9e9638e0a4843e0b243cfd50e94faae97fb458665a4f0801209"
+  },
+  "configure.log": {
+    "bytes": 2819,
+    "sha256": "e9577f499c412d0e692cd83bba4dced0cf8731d6e436168367d41976f0db6533"
+  },
+  "download-model.log": {
+    "bytes": 1740,
+    "sha256": "dc0fe70796d1c8bc8f11fbd381b58e0214639f1e908986eae138b37423fcf8a9"
+  },
+  "download-source.log": {
+    "bytes": 712,
+    "sha256": "6c74fae2cbd056ea0fe01a3436ba16c237c4371623248e28c7773ac709a7519f"
+  },
+  "execution-config.json": {
+    "bytes": 4136,
+    "sha256": "1c1991420e92d8adf9a971c076f9850bba19c27d3c5d4c9356de260db27aa2ae"
+  },
+  "gpu-info.json": {
+    "bytes": 56,
+    "sha256": "79b91ad7bf764b84412c9433bafebea4537e8470fd92ec5756678e5a24ca30c7"
+  },
+  "main-authorization.json": {
+    "bytes": 196,
+    "sha256": "84fa6df21437472993b44e2064a1808e44f5b0e525c2d225cdb70ef864ee3d6d"
+  },
+  "main-gate.log": {
+    "bytes": 1731,
+    "sha256": "89f650307d6b08350ed852ae1669d780da864e5b5da17ccac46416df6724a428"
+  },
+  "main-summary.json": {
+    "bytes": 2367,
+    "sha256": "e97314ea2f8104bc86d9ce074cf63f9dd12a15841092391c5d0d80533fdaa3e8"
+  },
+  "main-verify.log": {
+    "bytes": 1961,
+    "sha256": "29c419c1877938dc8c28b110577b5131a209904f0a4e3749510d49725ea3f4c1"
+  },
+  "main.log": {
+    "bytes": 83482,
+    "sha256": "230f660ba4470c2d362638a939254f10927a1f9a60b0c5d51d680a94ab338c58"
+  },
+  "main.tokens.jsonl": {
+    "bytes": 64802,
+    "sha256": "e969523065e03b782ba8e20fddff97addc984c5af77a83b9ccf3aa14935f84a5"
+  },
+  "main.tokens.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "out/main_nemotron4b_hotpotqa_kaggle_20261203t061141z/config.json": {
+    "bytes": 845,
+    "sha256": "bd8d3d41420451ef593fe98d238577964dcba33ddd214b35c1b5b9000176d3aa"
+  },
+  "out/main_nemotron4b_hotpotqa_kaggle_20261203t061141z/gate.json": {
+    "bytes": 5486,
+    "sha256": "ac88bd4c4f1d297ad91f564f4ed051b37e7dab69b83634bc06f9b5ed31c551fc"
+  },
+  "out/main_nemotron4b_hotpotqa_kaggle_20261203t061141z/hidden_a.npy": {
+    "bytes": 3136128,
+    "sha256": "2957e5eaa627d655617178beb7cf89d922b3f4a028882feb2b2a0c2fbee6960d"
+  },
+  "out/main_nemotron4b_hotpotqa_kaggle_20261203t061141z/hidden_c.npy": {
+    "bytes": 3136128,
+    "sha256": "dd3c6a0c58f7a045fd4cf6d8cd0b438fa076fe8b36d35e00f244b210068d1258"
+  },
+  "out/main_nemotron4b_hotpotqa_kaggle_20261203t061141z/labels.csv": {
+    "bytes": 32640,
+    "sha256": "7f466d4438ec8f13c4d4e98b10fa10ce89b4c1f431dbc57fae90f53a8bc51caf"
+  },
+  "out/main_nemotron4b_hotpotqa_kaggle_20261203t061141z/meta.jsonl": {
+    "bytes": 198982,
+    "sha256": "11b0e5bc4b42c8c83e6fb4b5e1713f51b4956f9b3485d397ca366838cb0ef5ea"
+  },
+  "out/main_nemotron4b_hotpotqa_kaggle_20261203t061141z/verify.json": {
+    "bytes": 3580,
+    "sha256": "19860a11348e27f7b8b62e97d05d2c3bf9c3460827e9b07860dba548f27b6fb1"
+  },
+  "out/pilot_nemotron4b_hotpotqa_kaggle_20261203t061141z/config.json": {
+    "bytes": 846,
+    "sha256": "1d9257e34de26fcd00bb9635ec7c6b67ba12e8d3c615c7a24baf5f3d9314ca25"
+  },
+  "out/pilot_nemotron4b_hotpotqa_kaggle_20261203t061141z/gate.json": {
+    "bytes": 5551,
+    "sha256": "52048e0719fca7d974038d696f4f6122a0f802cbd0674f5794185929f334489c"
+  },
+  "out/pilot_nemotron4b_hotpotqa_kaggle_20261203t061141z/hidden_a.npy": {
+    "bytes": 1254528,
+    "sha256": "1bf9b6260d89cd60437be052f4772cd06a597d0592d95a309225140e308a36c2"
+  },
+  "out/pilot_nemotron4b_hotpotqa_kaggle_20261203t061141z/hidden_c.npy": {
+    "bytes": 1254528,
+    "sha256": "e02c0183ec30efc7e07368d371157cd178e292e18c9c08804acfc58325fcafba"
+  },
+  "out/pilot_nemotron4b_hotpotqa_kaggle_20261203t061141z/labels.csv": {
+    "bytes": 13011,
+    "sha256": "1097977e9da646c3d9ff479648fd260967d0ec229b5b8b4f8f476231b0ad5c03"
+  },
+  "out/pilot_nemotron4b_hotpotqa_kaggle_20261203t061141z/meta.jsonl": {
+    "bytes": 76354,
+    "sha256": "b4d2fc5672939eba4d046c47397d201c3bc3597d8a334cd457719bac29b89659"
+  },
+  "out/pilot_nemotron4b_hotpotqa_kaggle_20261203t061141z/verify.json": {
+    "bytes": 3585,
+    "sha256": "5606182dddd431e6adaf951f224ea24f3bb9ac36bdacd0637c61f3afa2fe797c"
+  },
+  "output-manifest-pilot.json": {
+    "bytes": 4102,
+    "sha256": "52941abaf59cd51afac98e6d15f021d90f54a94d00baa1cb1eac24c62e7d7852"
+  },
+  "pilot-gate.log": {
+    "bytes": 1779,
+    "sha256": "50b99fd1c96a3bc7aa3421cecdbd18c210c6b5771c6cc0e5c488ee5d539445f1"
+  },
+  "pilot-summary.json": {
+    "bytes": 1953,
+    "sha256": "162b2bda9137108a96a076628eccba338b8a4d42dd4aebc2e2f8a19b99b7c8c9"
+  },
+  "pilot-verify.log": {
+    "bytes": 1966,
+    "sha256": "8b8b6aec10f7f6a2fc3d0e30023168945beefdb4246631b3ac2c08ed56dabb34"
+  },
+  "pilot.log": {
+    "bytes": 37349,
+    "sha256": "45ea326088cc57a840147282a24a8eb21651fb867c36291ae1ade0633de3fd69"
+  },
+  "pilot.tokens.jsonl": {
+    "bytes": 29687,
+    "sha256": "fbe5deee52476a4679071af9e924137f8aa78d360431a18cd145b65606b0f79e"
+  },
+  "pilot.tokens.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "profiles.json": {
+    "bytes": 284,
+    "sha256": "950e13a37196da36393745f6bb0dcc111e0c3432ebec2c83db9da8aa51a777b8"
+  },
+  "prompt-check.json": {
+    "bytes": 586,
+    "sha256": "9a2e86ac75e190ecb52b2d699bdd84d78d9db4708aecd4f83afd9dfa37d89a30"
+  },
+  "reference-series-protocol.json": {
+    "bytes": 65602,
+    "sha256": "f22232207f4ad3624d5c9526395763f922111c53a9a1f5990ca18be1cdc2996b"
+  },
+  "source-manifest.json": {
+    "bytes": 2992,
+    "sha256": "f2ae43190ca2d546527c429635d80ef7c08caf1a4cbb004f970c10a510eca21f"
+  },
+  "split-reference.json": {
+    "bytes": 44773,
+    "sha256": "f7a7e1baf11caaccd4c34f12b0842720580dd53d16633372e7d5f6adfda6a948"
+  },
+  "unpack.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "version.log": {
+    "bytes": 90,
+    "sha256": "1492b9a596626d95cd89cddd7b14f7de962c3b0a4cf4fc465d7cc49068bc78e0"
+  }
+}

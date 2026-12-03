@@ -1,0 +1,20 @@
+{
+  "generator": "nemotron4b",
+  "n": 199,
+  "em_correct": 122,
+  "jev": {
+    "accepted": 100,
+    "wrong": 33,
+    "risk": 0.33,
+    "auroc": 0.5663721524377262
+  },
+  "requested_model": "jev-1.13-free",
+  "reported_models": [
+    "jev-1.13-free"
+  ],
+  "new_successful_requests": 25,
+  "reused": 174,
+  "new_input_tokens": 47540,
+  "raw_sha256": "0d15d4b8bc217bf8a1b82d217e41f5d5dee947a06ba48929d0e9921283863802",
+  "protocol_sha256": "6e9bd280b7d2846bc859ba193a0cdc3e2a7ed86c62575cc7913fb4607cab0470"
+}

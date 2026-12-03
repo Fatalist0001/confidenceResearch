@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "repeated_fit_matches": true,
+  "weights_mu_sd_array_equal": true,
+  "lambda": 1000.0,
+  "test_n": 199,
+  "model_sha256": "ebdbcbb412b57c3e585dd49ddf01e31d058b9932e815a6fd7c6be5f9bc03a38d",
+  "scores_sha256": "a1c84a8b83fa795a8ec2ade000a00d88552c580b4743e918e3e0c3faa789f3dd",
+  "note": "Independent offline repeated fit with the same frozen recipe; original outputs untouched."
+}

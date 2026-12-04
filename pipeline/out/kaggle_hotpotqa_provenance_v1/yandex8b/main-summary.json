@@ -1,0 +1,89 @@
+{
+  "stage": "main",
+  "elapsed_s": 1533.1310762960002,
+  "projected_main_hours": 0.4258697434155556,
+  "rows": 500,
+  "em_correct": 254,
+  "gate_passed": true,
+  "verify_fails": 0,
+  "sample_answers": [
+    {
+      "id": "5a7652435542992d0ec060a5",
+      "answer": " Pyotr Ilyich Tchaikovsky",
+      "gold": "Pyotr Ilyich Tchaikovsky",
+      "truncated": false
+    },
+    {
+      "id": "5a7d1e685542995ed0d165f7",
+      "answer": " 179",
+      "gold": "179 women",
+      "truncated": false
+    },
+    {
+      "id": "5a75c02f5542992db94736b4",
+      "answer": " Tongshanjiabu",
+      "gold": "Himalchuli has three main peaks: East (7893 m), West (7540 m) and North (7371 m)",
+      "truncated": false
+    },
+    {
+      "id": "5a7ce0ce554299452d57ba92",
+      "answer": " William McKinley",
+      "gold": "William McKinley",
+      "truncated": false
+    },
+    {
+      "id": "5ab841d15542990e739ec89d",
+      "answer": " Eugene O'Neill",
+      "gold": "American playwright and Nobel laureate in Literature",
+      "truncated": false
+    },
+    {
+      "id": "5a7d54165542995f4f402256",
+      "answer": " Dirleton Castle is bordered to the south by the village of Dirleton and Dirleton Castle.",
+      "gold": "Yellowcraig",
+      "truncated": false
+    },
+    {
+      "id": "5ae0b7cf554299603e418446",
+      "answer": " Can de Palleiro",
+      "gold": "Can de Palleiro",
+      "truncated": false
+    },
+    {
+      "id": "5a78d9c455429970f5fffda7",
+      "answer": " Major General Nathan Bedford Forrest",
+      "gold": "Major General Nathan Bedford Forrest",
+      "truncated": false
+    },
+    {
+      "id": "5ae17a9b5542990adbacf7a2",
+      "answer": " Yes",
+      "gold": "yes",
+      "truncated": false
+    },
+    {
+      "id": "5a8e06785542995085b37383",
+      "answer": " 1967",
+      "gold": "1967",
+      "truncated": false
+    },
+    {
+      "id": "5a77691455429966f1a36d2b",
+      "answer": " National Socialist black metal",
+      "gold": "neo-völkisch",
+      "truncated": false
+    },
+    {
+      "id": "5ae0504055429942ec259c6a",
+      "answer": " Syzygium",
+      "gold": "Syzygium",
+      "truncated": false
+    }
+  ],
+  "truncated_answers": [
+    {
+      "id": "5a84b2995542994c784dda11",
+      "answer": " \"Black Mass\", \"The Other Boleyn Girl\", \"Wild Child\", \"Atonement\", \"Maleficent\", \"The Three Musketeers\", \"The Dark Knight Rises\", \"Vinyl\", \"Small Apartments\", \"One Percent More Humid\", \"Wonder Wheel\", \"Magic Magic\","
+    }
+  ]
+}

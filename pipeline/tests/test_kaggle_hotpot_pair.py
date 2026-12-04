@@ -2,12 +2,14 @@
 
 import json
 import runpy
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'pipeline'))
 
 
 class KaggleHotpotPairTests(unittest.TestCase):
@@ -107,6 +109,25 @@ class KaggleHotpotPairTests(unittest.TestCase):
         prepare = runpy.run_path(str(ROOT / 'kaggle/hotpotqa_pair/prepare.py'))['prepare']
         with self.assertRaisesRegex(ValueError, '24 GPU-hour'):
             prepare(('gemma26b', 'yandex8b'), quota_hours=23.99)
+
+    def test_existing_session_reserve_is_required_for_single_kernel(self):
+        prepare = runpy.run_path(str(ROOT / 'kaggle/hotpotqa_pair/prepare.py'))['prepare']
+        with self.assertRaisesRegex(ValueError, '23 GPU-hour'):
+            prepare(('gptoss20b',), quota_hours=22.99, reserved_gpu_hours=18)
+
+    def test_harmony_uses_raw_input_and_required_generation_flags(self):
+        with tempfile.TemporaryDirectory() as d:
+            g = self.runtime(d)
+            g['CONFIG']['model'].update(layer=16, gpu_layers=11, no_template=True, batch_rows=8)
+            g['CONFIG']['budget'].update(pilot_timeout_s=3000, kernel_timeout_s=9000)
+            g['command'] = Mock(side_effect=RuntimeError('captured command'))
+            with self.assertRaisesRegex(RuntimeError, 'captured command'):
+                g['stage'](Path(d) / 'input', 'pilot')
+            args = g['command'].call_args.args[0]
+            self.assertEqual(args[args.index('--batch') + 1], Path(d) / 'pilot.harmony.jsonl')
+            self.assertIn('--no-template', args)
+            self.assertEqual(args[args.index('--batch-rows') + 1], '8')
+            self.assertEqual(args[args.index('-ngl') + 1], '11')
 
     def test_archive_contains_arrays_and_hashes_but_no_recursive_zip(self):
         with tempfile.TemporaryDirectory() as d:

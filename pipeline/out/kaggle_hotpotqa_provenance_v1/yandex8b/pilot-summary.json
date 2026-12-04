@@ -1,0 +1,84 @@
+{
+  "stage": "pilot",
+  "elapsed_s": 613.5610075119998,
+  "projected_main_hours": 0.4260840329944443,
+  "rows": 200,
+  "em_correct": 110,
+  "gate_passed": true,
+  "verify_fails": 0,
+  "sample_answers": [
+    {
+      "id": "5a716c415542994082a3e827",
+      "answer": " Virgin Atlantic",
+      "gold": "Virgin Atlantic",
+      "truncated": false
+    },
+    {
+      "id": "5a8c51f0554299240d9c2111",
+      "answer": " Labour Party",
+      "gold": "British Labour Party",
+      "truncated": false
+    },
+    {
+      "id": "5ab2d65e554299545a2cfabe",
+      "answer": " ISO 3166-1 numeric",
+      "gold": "UN M.49 standard",
+      "truncated": false
+    },
+    {
+      "id": "5a7cb8bc554299452d57b9be",
+      "answer": " 27,000",
+      "gold": "27,000",
+      "truncated": false
+    },
+    {
+      "id": "5ae18b555542997b2ef7d1f7",
+      "answer": " 700 km northwest",
+      "gold": "about 700 km",
+      "truncated": false
+    },
+    {
+      "id": "5ade66f055429939a52fe8a0",
+      "answer": " Humberside Airport",
+      "gold": "Humberside Airport",
+      "truncated": false
+    },
+    {
+      "id": "5a78f59755429970f5fffdf8",
+      "answer": " Michael Monroe",
+      "gold": "Michael Monroe",
+      "truncated": false
+    },
+    {
+      "id": "5a87bada5542994846c1cddc",
+      "answer": " Murray Hill, New Jersey",
+      "gold": "Murray Hill",
+      "truncated": false
+    },
+    {
+      "id": "5a8e0dbd554299068b959e3e",
+      "answer": " video game",
+      "gold": "video game",
+      "truncated": false
+    },
+    {
+      "id": "5a79a26d554299029c4b5f63",
+      "answer": " Timothy McVeigh",
+      "gold": "Timothy James McVeigh",
+      "truncated": false
+    },
+    {
+      "id": "5ae4c7c65542990ba0bbb12b",
+      "answer": " Ernesto \"Che\" Guevara",
+      "gold": "Ernesto \"Che\" Guevara",
+      "truncated": false
+    },
+    {
+      "id": "5ae470815542996836b02c9f",
+      "answer": " Good Queen Bess",
+      "gold": "The Virgin Queen",
+      "truncated": false
+    }
+  ],
+  "truncated_answers": []
+}

@@ -23,7 +23,7 @@ j = series.j
 OUT = hp.PIPELINE / 'out/jev_hotpot_kaggle_v1'
 STAMP = '20261203t061141z'
 SOURCES = {'qwen9b': 'main_qwen35_9b_q4', 'nemotron4b': 'main_nemotron3nano4b_v2',
-           'gemma12b': 'main_gemma4_12b_v3'}
+           'gemma12b': 'main_gemma4_12b_v3', 'yandex8b': 'main_yandexgpt5lite8b_q4'}
 
 
 def digest(data):
@@ -55,6 +55,9 @@ def archive_paths(name):
     if name == 'gemma12b':
         stamp = '20261203t121026z'
         directory = hp.ROOT / 'kaggle/hotpotqa_pair/out/recovery-gemma12b-v1-20261204t053221z'
+    elif name == 'yandex8b':
+        stamp = '20261204t053221z'
+        directory = hp.ROOT / 'kaggle/hotpotqa_pair/out/check-yandex8b-20261204T065855Z'
     archive = directory / ('hotpotqa-' + name + '_hotpotqa_kaggle_' + stamp + '-final.zip')
     return archive, directory / 'output-manifest-final.json', stamp
 

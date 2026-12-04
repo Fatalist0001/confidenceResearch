@@ -1,0 +1,20 @@
+{
+  "generator": "yandex8b",
+  "n": 199,
+  "em_correct": 101,
+  "jev": {
+    "accepted": 100,
+    "wrong": 40,
+    "risk": 0.4,
+    "auroc": 0.636340674883815
+  },
+  "requested_model": "jev-1.13-free",
+  "reported_models": [
+    "jev-1.13-free"
+  ],
+  "new_successful_requests": 199,
+  "reused": 0,
+  "new_input_tokens": 382821,
+  "raw_sha256": "6a6f4a4a5f91c313277ad6014680e4916773143f3c51c5cc706ea7f42d367033",
+  "protocol_sha256": "5f10f95199d32b316aa33e7fc281b33dbeb159313c99158a2f2a7018b202364c"
+}

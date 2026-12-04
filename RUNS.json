@@ -2551,6 +2551,100 @@
         "new_successful_requests": 29,
         "new_input_tokens": 54262
       }
+    },
+    "main_yandex8b_hotpotqa_kaggle_20261204t053221z": {
+      "kind": "main",
+      "family": "yandexgpt",
+      "model": "YandexGPT 5 Lite 8B Instruct Q4",
+      "status": "valid",
+      "canonical": false,
+      "usable_for_analysis": true,
+      "prompt_regime": "default_bos",
+      "restriction": null,
+      "meta_rows": 500,
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "shape": [
+        500,
+        1,
+        4096
+      ],
+      "labels": {
+        "rows": 500,
+        "labeled": 500,
+        "null": 0,
+        "truncated": 1,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.508
+      },
+      "baseline_test_auroc": null,
+      "probe": null,
+      "probe_status": "separate_frozen_and_adapted_readout",
+      "verify": {
+        "status": "passed",
+        "fails": 0,
+        "warns": 0
+      },
+      "notes": "Byte-identical import of verified saved Kaggle outputs. Source-selected C layer, same 500 questions and fixed 300/199 split as local series; target-trained and unchanged source probes stored separately. Jev collection remains immutable; paired comparison uses those exact held-out answers.",
+      "evaluation": {
+        "kind": "hotpotqa_saved_kaggle",
+        "source_run": "main_yandexgpt5lite8b_q4",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      },
+      "transfer": null,
+      "holdout_readout": {
+        "directory": "hotpotqa_kaggle_readouts_v1/yandex8b",
+        "train_n": 299,
+        "lambda": 30.0,
+        "planned_test": 199,
+        "test_n": 199,
+        "test_correct": 101,
+        "methods": {
+          "adapted": {
+            "auroc": 0.7346938775510204,
+            "retained": 100,
+            "wrong": 33
+          },
+          "frozen": {
+            "auroc": 0.6246716508385532,
+            "retained": 100,
+            "wrong": 41
+          }
+        }
+      },
+      "jev_comparison": {
+        "directory": "jev_hotpot_kaggle_comparison_v1/yandex8b",
+        "requested_model": "jev-1.13-free",
+        "n": 199,
+        "em_correct": 101,
+        "jev": {
+          "accepted": 100,
+          "wrong": 40,
+          "risk": 0.4,
+          "auroc": 0.636340674883815
+        },
+        "paired": {
+          "risk_jev_minus_adapted": 0.07,
+          "risk_delta_ci95": [
+            -0.04025000000000002,
+            0.15999999999999998
+          ],
+          "auroc_adapted_minus_jev": 0.09835320266720549,
+          "auroc_delta_ci95": [
+            -0.0015110375833501588,
+            0.21079774720893138
+          ]
+        },
+        "reused": 0,
+        "new_successful_requests": 199,
+        "new_input_tokens": 382821
+      }
     }
   },
   "pilots": {
@@ -3381,6 +3475,42 @@
       "evaluation": {
         "kind": "hotpotqa_saved_kaggle",
         "source_run": "main_gemma4_12b_v3",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      }
+    },
+    "pilot_yandex8b_hotpotqa_kaggle_20261204t053221z": {
+      "kind": "pilot",
+      "status": "valid",
+      "citable": false,
+      "prompt_regime": "default_bos",
+      "meta_rows": 200,
+      "shape": [
+        200,
+        1,
+        4096
+      ],
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "truncated": 0,
+      "labels": {
+        "rows": 200,
+        "labeled": 200,
+        "null": 0,
+        "truncated": 0,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.55
+      },
+      "probe_status": "not_run",
+      "notes": "Saved private Kaggle version /1; disjoint 200-question pilot, full verification and budget gate passed before main.",
+      "evaluation": {
+        "kind": "hotpotqa_saved_kaggle",
+        "source_run": "main_yandexgpt5lite8b_q4",
         "label_column": "hotpot_em",
         "required_splits": [
           "test"

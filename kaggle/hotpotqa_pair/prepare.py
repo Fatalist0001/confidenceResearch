@@ -1,4 +1,4 @@
-"""Build isolated private Kaggle inputs and two selected autonomous HotpotQA kernels.
+"""Build isolated private Kaggle inputs and one or two autonomous HotpotQA kernels.
 
 No API mutation here. Submit with remote.py only after reviewing the payload.
 """
@@ -14,6 +14,17 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 BUILD = HERE / '_build'
 MODELS = {
+    'gptoss20b': {
+        'repo': 'lmstudio-community/gpt-oss-20b-GGUF',
+        'file': 'gpt-oss-20b-MXFP4.gguf',
+        'revision': '21f8a86825e36be34d24601e6d5ab45e2d366f4b',
+        'sha256': '65d06d31a3977d553cb3af137b5c26b5f1e9297a6aaa29ae7caa98788cde53ab',
+        'bytes': 12109565632, 'source_run': 'main_gptoss20b_v2',
+        'layer': 16, 'width': 2880, 'n_layers': 24, 'add_bos': False, 'first_token': 200006,
+        'gpu_layers': 11, 'session_hours': 2.5, 'no_template': True, 'batch_rows': 8,
+        'prompt_date': '2026-10-21',
+        'model_provenance': 'Размер и SHA-256 совпали с локальным GGUF исходного прогона; среда llama.cpp отличается.',
+    },
     'qwen9b': {
         'repo': 'unsloth/Qwen3.5-9B-GGUF',
         'file': 'Qwen3.5-9B-Q4_K_M.gguf',
@@ -73,13 +84,13 @@ def write(path, value):
         f.write('\n')
 
 
-def prepare(names=('qwen9b', 'nemotron4b'), quota_hours=30.0):
-    if len(names) != 2 or len(set(names)) != 2 or not set(names) <= set(MODELS):
-        raise ValueError('choose exactly two distinct supported models')
+def prepare(names=('qwen9b', 'nemotron4b'), quota_hours=30.0, reserved_gpu_hours=0.0):
+    if not 1 <= len(names) <= 2 or len(set(names)) != len(names) or not set(names) <= set(MODELS):
+        raise ValueError('choose one or two distinct supported models')
     selected = {name: MODELS[name] for name in names}
     gpu_hours = 2 * sum(m.get('session_hours', 4) for m in selected.values())
-    if quota_hours < gpu_hours:
-        raise ValueError(f'quota must cover the conservative {gpu_hours:g} GPU-hour session envelope')
+    if reserved_gpu_hours < 0 or quota_hours < gpu_hours + reserved_gpu_hours:
+        raise ValueError(f'quota must cover the conservative {gpu_hours + reserved_gpu_hours:g} GPU-hour session envelope')
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     out = BUILD / stamp
     out.mkdir(parents=True, exist_ok=False)
@@ -103,13 +114,15 @@ def prepare(names=('qwen9b', 'nemotron4b'), quota_hours=30.0):
             sources[kind + suffix] = f
     for name in ('hotpotqa.py', 'apply_probe_model.py', 'baseline.py', 'preflight.py', 'verify_run.py', 'gate_report.py'):
         sources[name] = ROOT / 'pipeline' / name
+    if 'gptoss20b' in selected:
+        sources['make_gptoss_prompt.py'] = ROOT / 'pipeline/make_gptoss_prompt.py'
     registry = json.loads((ROOT / 'RUNS.json').read_bytes())
     for name, m in selected.items():
         src = ROOT / 'pipeline/out' / m['source_run']
         c = json.loads((src / 'config.json').read_bytes())
         p = registry['main_runs'][m['source_run']]['probe']
         assert p['point'] == 'C' and p['layer_id'] == m['layer'] and c['n_embd'] == m['width']
-        if name in ('qwen9b', 'nemotron4b', 'yandex8b'):
+        if name in ('qwen9b', 'nemotron4b', 'yandex8b', 'gptoss20b'):
             assert Path(c['model']).stat().st_size == m['bytes'] and sha(c['model']) == m['sha256']
         else:
             # Historical Kaggle models live in their expired /tmp, not on this PC.
@@ -151,6 +164,7 @@ def prepare(names=('qwen9b', 'nemotron4b'), quota_hours=30.0):
                        'main_timeout_s': int(model['session_hours'] * 3600) if 'session_hours' in model else 7200,
                        'kernel_timeout_s': int(model.get('session_hours', 4) * 3600),
                        'two_kernels_worst_case_gpu_hours': gpu_hours,
+                       'reserved_existing_gpu_hours': reserved_gpu_hours,
                        'archive_reserve_s': 300},
         }
         script = 'CONFIG = ' + repr(config) + '\n' + runtime
@@ -173,8 +187,9 @@ def prepare(names=('qwen9b', 'nemotron4b'), quota_hours=30.0):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('models', nargs=2, choices=tuple(MODELS))
+    parser.add_argument('models', nargs='+', choices=tuple(MODELS))
     parser.add_argument('--quota-hours', type=float, required=True,
                         help='remaining GPU quota just checked through the authenticated API')
+    parser.add_argument('--reserved-gpu-hours', type=float, default=0., help='conservative reserve for existing sessions')
     args = parser.parse_args()
-    prepare(args.models, args.quota_hours)
+    prepare(args.models, args.quota_hours, args.reserved_gpu_hours)

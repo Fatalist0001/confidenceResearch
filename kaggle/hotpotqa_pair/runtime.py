@@ -113,6 +113,16 @@ def setup():
                          ('prompt_dump.cpp', custom / 'prompt_dump.cpp'),
                          ('examples-CMakeLists.txt', BUILD / 'examples/CMakeLists.txt')]:
         shutil.copyfile(src / source, dest)
+    if CONFIG['model'].get('no_template'):
+        # This diagnostic copy tokenizes the already rendered Harmony text.
+        dump_source = custom / 'prompt_dump.cpp'
+        text = dump_source.read_text(encoding='utf-8')
+        old = 'const std::string prompt = render(tmpls, input["question"].get<std::string>(), false);'
+        require(text.count(old) == 1, 'unexpected prompt dump source')
+        text = text.replace(old, 'const std::string prompt = input["question"].get<std::string>();')
+        dump_source.write_text(text, encoding='utf-8')
+        write(WORK / 'prompt-dump-adaptation.json', {'purpose': 'raw token counts for pre-rendered Harmony',
+              'original_sha256': sha(src / 'prompt_dump.cpp'), 'compiled_sha256': sha(dump_source)})
     stubs = Path('/tmp/hs-cuda-stubs')
     stubs.mkdir()
     driver = next((p for p in [Path('/usr/lib/x86_64-linux-gnu/libcuda.so.1'),
@@ -142,12 +152,24 @@ def setup():
     return src
 
 
+def stage_input(src, kind):
+    return WORK / (kind + '.harmony.jsonl') if CONFIG['model'].get('no_template') else src / (kind + '.jsonl')
+
+
 def prompts(src):
     import hotpotqa as hp
     results = {}
     # Keep exact input bytes and preserve every supplied paragraph and question ID.
     for kind, n in [('pilot', 200), ('main', 500)]:
-        inp = src / (kind + '.jsonl')
+        inp = stage_input(src, kind)
+        if CONFIG['model'].get('no_template'):
+            import make_gptoss_prompt as builder
+            original = hp.read_jsonl(src / (kind + '.jsonl'))
+            prefix = builder.PREFIX.format(system=builder.SYSTEM_TEMPLATE.format(date=CONFIG['model']['prompt_date']))
+            rows = [dict(r, question=prefix + builder.strip_instruction(r['question']) + builder.SUFFIX) for r in original]
+            require(all(builder.strip_instruction(r['question']) == builder.strip_instruction(builder.strip_instruction(r['question']))
+                        for r in original), 'prompt builder not idempotent')
+            hp.write_jsonl(inp, rows)
         rows = hp.read_jsonl(inp)
         require(len(rows) == n and all(r['question'].count(hp.INSTRUCTION) == 1 for r in rows), 'wrong inputs')
         output = WORK / (kind + '.tokens.jsonl')
@@ -169,10 +191,12 @@ def stage(src, kind):
     target = WORK / 'out' / (kind + '_' + CONFIG['tag'])
     require(not target.exists(), 'refuse resume/overwrite of existing run')
     target.parent.mkdir(exist_ok=True)
-    args = [BIN, '-m', MODEL, '--batch', src / (kind + '.jsonl'), '--out', target,
+    args = [BIN, '-m', MODEL, '--batch', stage_input(src, kind), '--out', target,
              '--generate', '--max-new-tokens', '64', '--max-len', '8192',
              '--layers', str(CONFIG['model']['layer']), '-ngl', str(CONFIG['model'].get('gpu_layers', 99)),
              '-sm', 'layer', '-ts', '1,1']
+    if CONFIG['model'].get('no_template'):
+        args += ['--no-template', '--batch-rows', str(CONFIG['model']['batch_rows'])]
     remaining = CONFIG['budget']['kernel_timeout_s'] - (time.monotonic() - START)
     timeout = min(CONFIG['budget'][kind + '_timeout_s'],
                   remaining - CONFIG['budget'].get('archive_reserve_s', 300))
@@ -187,7 +211,8 @@ def stage(src, kind):
             'wrong selected layer or config dimensions')
     require(cfg['llama_cpp_commit'].startswith(CONFIG['llama_short']) and cfg['llama_cpp_build'] == 12033
             and cfg['max_len'] == 8192 and cfg['max_new_tokens'] == 64
-            and cfg['generate'] and cfg['template'] and not cfg['thinking'], 'execution config drift')
+            and cfg['generate'] and cfg['template'] == (not CONFIG['model'].get('no_template', False))
+            and not cfg['thinking'], 'execution config drift')
     for point in ('a', 'c'):
         array = np.load(target / ('hidden_' + point + '.npy'), mmap_mode='r')
         require(array.shape == (n, 1, CONFIG['model']['width']) and array.dtype == np.float16
@@ -196,11 +221,11 @@ def stage(src, kind):
     hp.write_csv(target / 'labels.csv', labels)
     command([sys.executable, src / 'verify_run.py', '--dir', target, '--full',
              '--label-column', 'hotpot_em', '--required-splits', 'test',
-             '--input', src / (kind + '.jsonl'), '--json', target / 'verify.json'],
+              '--input', stage_input(src, kind), '--json', target / 'verify.json'],
             WORK / (kind + '-verify.log'), 180)
     require(hp.read_json(target / 'verify.json')['fails'] == 0, 'full verification failed')
     command([sys.executable, src / 'gate_report.py', '--dir', target,
-             '--input', src / (kind + '.jsonl'), '--log', WORK / (kind + '.log'),
+              '--input', stage_input(src, kind), '--log', WORK / (kind + '.log'),
              '--stage', kind, '--profile', CONFIG['name'], '--profiles-file', WORK / 'profiles.json',
              '--label-column', 'hotpot_em', '--json', target / 'gate.json'],
             WORK / (kind + '-gate.log'), 180)

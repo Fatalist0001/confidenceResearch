@@ -58,6 +58,36 @@ def import_files(files, manifest, tag, provenance):
                 f.write(blob)
 
 
+def validate_determinism(name):
+    """Repeat fitting without changing saved weights, scores or the test cohort."""
+    dest = READOUTS / name
+    result = hp.read_json(dest / 'result.json')
+    proto = hp.read_json(dest / 'protocol.json')
+    directory = OUT / result['run']
+    meta = hp.read_jsonl(directory / 'meta.jsonl')
+    with (directory / 'labels.csv').open(encoding='utf-8', newline='') as f:
+        labels = list(csv.DictReader(f))
+    hidden = np.load(directory / 'hidden_c.npy', mmap_mode='r', allow_pickle=False)
+    eligible, _ = hp.primary_indices(meta, hidden, 0)
+    ids = [meta[i]['id'] for i in eligible]
+    y = np.asarray([int(labels[i]['hotpot_em']) for i in eligible])
+    x = np.asarray(hidden[eligible, 0, :], dtype=np.float64)
+    fit, test, logits, arrays = readout.fit_readout(x, y, ids, proto['readout_split'])
+    hp.require(fit == result['fit'], 'repeated fit differs')
+    with np.load(dest / 'adapted_model.npz', allow_pickle=False) as model:
+        hp.require(all(np.array_equal(value, model[key]) for key, value in zip(('w', 'mu', 'sd'), arrays)),
+                   'repeated weights or standardization differ')
+    with (dest / 'test_scores.csv').open(encoding='utf-8', newline='') as f:
+        records = [r for r in csv.DictReader(f) if r['analysis_included'] == '1']
+    hp.require(test == [r['id'] for r in records] and
+               np.array_equal(logits, [float(r['adapted_probe_logit']) for r in records]), 'repeated test scores differ')
+    hp.write_json(dest / 'determinism_validation.json', {
+        'passed': True, 'repeated_fit_matches': True, 'weights_mu_sd_array_equal': True,
+        'lambda': fit['lambda'], 'test_n': len(test), 'model_sha256': hp.sha256(dest / 'adapted_model.npz'),
+        'scores_sha256': hp.sha256(dest / 'test_scores.csv'),
+        'note': 'Повторное обучение точно воспроизвело веса, стандартизацию и тестовые оценки; исходные артефакты сохранены.'})
+
+
 def run(name):
     dest, comparison = READOUTS / name, COMPARISONS / name
     hp.assert_absent(dest, comparison)
@@ -167,6 +197,7 @@ def run(name):
               'protocol_sha256': hp.sha256(comparison / 'protocol.json'),
               'paired_scores_sha256': hp.sha256(comparison / 'paired_scores.json')}
     hp.write_json(comparison / 'result.json', report)
+    validate_determinism(name)
     print(json.dumps({'name': name, 'train_n': fit['train_n'], 'lambda': fit['lambda'], **report}, indent=2))
 
 

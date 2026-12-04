@@ -233,6 +233,7 @@ for short, (source, stamp) in {
     "qwen9b": ("main_qwen35_9b_q4", "20261203t061141z"),
     "nemotron4b": ("main_nemotron3nano4b_v2", "20261203t061141z"),
     "gemma12b": ("main_gemma4_12b_v3", "20261203t121026z"),
+    "yandex8b": ("main_yandexgpt5lite8b_q4", "20261204t053221z"),
 }.items():
     tag = short + "_hotpotqa_kaggle_" + stamp
     evaluation = {"kind": "hotpotqa_saved_kaggle", "source_run": source,

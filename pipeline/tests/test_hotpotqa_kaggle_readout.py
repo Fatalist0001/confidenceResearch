@@ -47,7 +47,7 @@ class KaggleReadoutTests(unittest.TestCase):
             target.validate_split(split, copy.deepcopy(split), anchor)
 
     def test_committed_pairing_reproduces_all_methods_and_bootstrap(self):
-        for name in ('qwen9b', 'nemotron4b', 'gemma12b'):
+        for name in ('qwen9b', 'nemotron4b', 'gemma12b', 'yandex8b'):
             with self.subTest(generator=name):
                 directory = target.COMPARISONS / name
                 report = target.hp.read_json(directory / 'result.json')

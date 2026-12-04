@@ -22,7 +22,8 @@ import jev_hotpot_series as series
 j = series.j
 OUT = hp.PIPELINE / 'out/jev_hotpot_kaggle_v1'
 STAMP = '20261203t061141z'
-SOURCES = {'qwen9b': 'main_qwen35_9b_q4', 'nemotron4b': 'main_nemotron3nano4b_v2'}
+SOURCES = {'qwen9b': 'main_qwen35_9b_q4', 'nemotron4b': 'main_nemotron3nano4b_v2',
+           'gemma12b': 'main_gemma4_12b_v3'}
 
 
 def digest(data):
@@ -46,18 +47,29 @@ def verify_archive(archive, external_manifest):
     return files, manifest
 
 
-def prepare(name):
+def archive_paths(name):
+    """Locate the immutable saved version shared by judge and readout checks."""
     hp.require(name in SOURCES, 'unsupported saved Kaggle model')
     directory = hp.ROOT / 'kaggle/hotpotqa_pair/out' / ('jev-import-' + name + '-v1')
-    archive = directory / ('hotpotqa-' + name + '_hotpotqa_kaggle_' + STAMP + '-final.zip')
+    stamp = STAMP
+    if name == 'gemma12b':
+        stamp = '20261203t121026z'
+        directory = hp.ROOT / 'kaggle/hotpotqa_pair/out/recovery-gemma12b-v1-20261204t053221z'
+    archive = directory / ('hotpotqa-' + name + '_hotpotqa_kaggle_' + stamp + '-final.zip')
+    return archive, directory / 'output-manifest-final.json', stamp
+
+
+def prepare(name):
+    archive, external_manifest, stamp = archive_paths(name)
+    directory = archive.parent
     files, manifest = verify_archive(archive, directory / 'output-manifest-final.json')
     read = lambda path: json.loads(files[path])
     lines = lambda path: [json.loads(v) for v in files[path].splitlines() if v.strip()]
     config = read('execution-config.json')
     hp.require('FAILURE.json' not in files and 'SUCCESS.json' in files and config['name'] == name, 'not a successful matching run')
-    plan_path = hp.ROOT / 'kaggle/hotpotqa_pair/submissions/20261203T061141Z/submission-plan.json'
+    plan_path = hp.ROOT / 'kaggle/hotpotqa_pair/submissions' / stamp.upper() / 'submission-plan.json'
     if not plan_path.exists():
-        plan_path = hp.ROOT / 'kaggle/hotpotqa_pair/_build/20261203T061141Z/submission-plan.json'
+        plan_path = hp.ROOT / 'kaggle/hotpotqa_pair/_build' / stamp.upper() / 'submission-plan.json'
     plan = hp.read_json(plan_path)
     planned = next(k['config'] for k in plan['kernels'] if k['name'] == name)
     hp.require(config == planned and read('source-manifest.json') == config['manifest'], 'runtime differs from submitted frozen configuration')
@@ -129,7 +141,7 @@ def prepare(name):
         candidates.append({k: v for k, v in row.items() if k != 'body'} | {'answer': rec['answer']})
     proto = {k: reference[k] for k in ('endpoint', 'model', 'questions', 'recipe', 'jev_accept_score', 'primary', 'secondary', 'intervals')}
     proto.update(study='jev_hotpot_kaggle_v1', generator=name,
-                 kernel='odinodinodin/hotpotqa-' + name + '-' + STAMP + '/1',
+                 kernel='odinodinodin/hotpotqa-' + name + '-' + stamp + '/1',
                  archive_sha256=hp.sha256(archive), output_manifest_sha256=hp.sha256(directory / 'output-manifest-final.json'),
                  source_manifest=config['manifest'], source_layer=model['layer'], summaries=summaries,
                  heldout_reference_sha256=hp.sha256(j.OUT / 'protocol.json'),

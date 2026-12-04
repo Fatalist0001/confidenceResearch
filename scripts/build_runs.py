@@ -229,11 +229,12 @@ for short, source in {
 
 
 # Saved Kaggle HotpotQA runs; target fitting stays outside immutable run folders.
-for short, source in {
-    "qwen9b": "main_qwen35_9b_q4",
-    "nemotron4b": "main_nemotron3nano4b_v2",
+for short, (source, stamp) in {
+    "qwen9b": ("main_qwen35_9b_q4", "20261203t061141z"),
+    "nemotron4b": ("main_nemotron3nano4b_v2", "20261203t061141z"),
+    "gemma12b": ("main_gemma4_12b_v3", "20261203t121026z"),
 }.items():
-    tag = short + "_hotpotqa_kaggle_20261203t061141z"
+    tag = short + "_hotpotqa_kaggle_" + stamp
     evaluation = {"kind": "hotpotqa_saved_kaggle", "source_run": source,
                   "label_column": "hotpot_em", "required_splits": ["test"]}
     PILOTS["pilot_" + tag] = dict(status="valid", prompt_regime="default_bos", evaluation=evaluation,

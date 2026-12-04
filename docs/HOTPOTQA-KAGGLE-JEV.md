@@ -1,136 +1,219 @@
-# Jev on the saved Kaggle Qwen 9B / Nemotron answers
+# Jev: оценка сохранённых ответов моделей с Kaggle
 
-Collection explicitly authorized on 2026-12-03 after both generation versions
-finished successfully. The collection contacted Jev only. On the same date the
-user separately authorized offline readout fitting, paired comparison, documentation,
-commit and push. Gemma Kaggle sessions and existing judge scores remain intact.
+## Gemma 4 12B: сбор разрешён 2026-12-04
 
-## Inputs and checks
+По явной просьбе пользователя начат сбор Jev для готовых ответов успешной версии
+`odinodinodin/hotpotqa-gemma12b-20261203t121026z/1`. Используется проверенный архив
+из `kaggle/hotpotqa_pair/out/recovery-gemma12b-v1-20261204t053221z/`;
+SHA-256 ZIP — `86c48c678e01d62205ae5933c8f216ae094814a25072dbaba850917d9a05872a`.
+Проверены все файлы манифеста, сохранённый план отправки, исходная проба C/28,
+200+500 ID, официальные метки, массивы A/C, токенизация, позиции и гейты.
+Пригодны все **199 тестовых ответов** исходной фиксированной выборки.
+
+Рецепт Jev и правило точного совпадения с кэшем сохранены. До сетевого сбора
+найдено 170 совпадений по ID и SHA-256 полного тела запроса; отсутствовали
+29 оценок. Запущен один последовательный клиент с немедленным сохранением
+ответов. Протокол, ответы-кандидаты и оценки находятся в
+`pipeline/out/jev_hotpot_kaggle_v1/gemma12b/`; итоговый отчёт после завершения —
+`result.json`. На этапе сбора оценивался только Jev; обучение проб и парное
+сравнение выполнены позже по отдельному разрешению. Новые сессии Gemma 26B и
+YandexGPT на Kaggle не изменяются.
+
+Сбор завершён: **199/199 оценок**, 29 новых успешных запросов, 170 точных
+совпадений с кэшем, 54 262 новых входных токена. После HTTP 502 сбор продолжен
+с сохранённых оценок. Повторная проверка в режиме `offline` воспроизвела отчёт
+и подтвердила контрольные суммы протокола и оценок без сетевых обращений.
+На тесте 132/199 ответов правильны по EM. Среди 100 ответов с наибольшей
+уверенностью Jev — **28 ошибок** (риск 28%); AUROC — **0.56835**.
+После отдельного разрешения пользователя выполнены адаптация пробы, замороженный
+контроль и парное сравнение пяти методов. Слой **C/28, D=3840** выбран исходной
+TriviaQA-пробой, без поиска на HotpotQA. Все 500 основных ответов пригодны:
+300 обучающих и 199 тестовых ID совпадают с прежней серией; один оставшийся
+основной ID не входит в это фиксированное разбиение. Использованы прежние
+внутренние 240/60 ID, λ=30/300/1000, выбор по val AUROC и повторное обучение
+на всех 300 train ID. Стандартизация включает внутреннюю валидацию, как в
+исходной реализации серии; test не участвует в выборе или обучении.
+Выбрано **λ=1000**, val AUROC=0.70743. Повторное обучение точно воспроизвело
+`w`, `mu`, `sd` и все тестовые оценки. Исторический GGUF исходной 12B не сохранился:
+точное совпадение его хеша с закреплённым целевым GGUF не доказано; это ограничение
+интерпретации замороженного переноса сохраняется.
+
+| Метод | Ошибок среди 100 выбранных ответов ↓ | AUROC ↑ |
+|---|---:|---:|
+| Адаптированная проба | **20** | **0.72942** |
+| Замороженная TriviaQA-проба | 28 | 0.57734 |
+| Jev | 28 | 0.56835 |
+| Logprob первого токена | **19** | 0.66621 |
+| Отрицательная энтропия первого токена | **19** | 0.66599 |
+
+Разность риска **Jev − адаптированная проба: +8 п. п. [95% ДИ +1; +18]**;
+разность AUROC **адаптированная проба − Jev: +0.16107 [+0.05897; +0.27390]**.
+Парный бутстрэп по вопросам: 1000 повторов, seed 42, без переобучения и поправки
+на множественность. Оба интервала исключают ноль в этом отдельном сравнении;
+проба обучена на целевых метках, Jev — нет. Это не подтверждает универсальное
+превосходство: сигналы первого токена дали на одну ошибку меньше при выдаче 100
+ответов. Парные интервалы для сравнения пробы с этими сигналами не вычислялись.
+
+Архивные артефакты импортированы побайтово в
+`pipeline/out/{pilot,main}_gemma12b_hotpotqa_kaggle_20261203t121026z/` и
+зарегистрированы через `scripts/build_runs.py`. Веса, протокол, test scores и
+подтверждение детерминизма — в `pipeline/out/hotpotqa_kaggle_readouts_v1/gemma12b/`;
+парные оценки и отчёт — в `pipeline/out/jev_hotpot_kaggle_comparison_v1/gemma12b/`.
+Исходный Jev-only отчёт и исходная TriviaQA-проба не изменены.
+Проверки после расширения: 141 модульный тест прошёл, включая воспроизведение
+пяти метрик и парного бутстрэпа для Gemma 12B без API и массивов; реестр актуален,
+проверки состояния и окружения дали 0 ошибок и 0 предупреждений.
+
+```powershell
+# Проверка сохранённых результатов без запросов:
+.\pipeline\.venv\Scripts\python.exe pipeline\jev_hotpot_kaggle.py gemma12b --mode offline
+# Продолжение сбора: запускать только после завершения действующего клиента.
+.\pipeline\.venv\Scripts\python.exe -u pipeline\jev_hotpot_kaggle.py gemma12b --mode run
+```
+
+## Qwen 9B / Nemotron: завершённая серия
+
+Сбор оценок явно разрешён 2026-12-03 после успешного завершения обеих версий
+генерации. На этом этапе выполнялись только обращения к Jev. В тот же день
+пользователь отдельно разрешил локальное обучение проб, парное сравнение,
+обновление документации, коммит и отправку в репозиторий. Сессии Gemma на Kaggle
+и существующие оценки проверяющей модели сохранены без изменений.
+
+## Входные данные и проверки
 
 - Qwen: `odinodinodin/hotpotqa-qwen9b-20261203t061141z/1`.
 - Nemotron: `odinodinodin/hotpotqa-nemotron4b-20261203t061141z/1`.
-- Downloaded immutable final ZIPs and their external SHA-256 manifests are under
-  ignored `kaggle/hotpotqa_pair/out/jev-import-<name>-v1/`. Saved Kaggle copies
-  remain intact. No regeneration or array rewriting is performed.
-- `pipeline/jev_hotpot_kaggle.py` verifies every archived file, the inner/outer
-  manifests, the actual pre-generation submission config, the canonical source
-  layer/probe fingerprint, all 200+500 IDs, official EM/F1 labels, full A/C arrays,
-  BOS/prompt lengths, state positions, runtime flags, and passed gates/verify.
-- Each checker receives the same eligible question IDs from the original Qwen
-  0.8B fixed **199-question test**, never train IDs. The full original paragraphs
-  are used in their original order. Incomplete candidates are excluded without
-  replacement. Both downloaded runs have all 199 test candidates eligible.
+- Скачанные неизменяемые итоговые ZIP и внешние SHA-256-манифесты находятся в
+  игнорируемом каталоге `kaggle/hotpotqa_pair/out/jev-import-<name>-v1/`.
+  Сохранённые копии Kaggle не изменены. Повторная генерация и перезапись массивов
+  не выполняются.
+- `pipeline/jev_hotpot_kaggle.py` проверяет каждый файл архива, внутренний и внешний
+  манифесты, фактически отправленную до генерации конфигурацию, контрольные суммы
+  канонической исходной пробы и выбранный слой, все 200+500 ID, официальные метки
+  EM/F1, полные массивы A/C, BOS, длины промптов, позиции состояний, флаги среды
+  исполнения и успешное прохождение гейтов и проверки `verify`.
+- Все методы получают одни и те же пригодные ID из исходной фиксированной
+  **тестовой выборки Qwen 0.8B из 199 вопросов**; обучающие ID не используются.
+  Полные исходные абзацы передаются в исходном порядке. Незавершённые ответы
+  исключаются без замены. В обоих скачанных прогонах пригодны все 199 тестовых ответов.
 
-## Unchanged judge recipe and exact cache
+## Неизменный рецепт проверяющей модели и точное совпадение с кэшем
 
-Same endpoint, `jev-1.13-free`, three checks and acceptance score as
-`pipeline/jev_hotpot_pilot.py`. No gold answer, label, source model name or probe
-score goes to the API. `candidate_answers.json` and `protocol.json` are saved
-before requesting new judgments.
+Используются тот же адрес API, модель `jev-1.13-free`, три проверки и оценка допуска,
+что и в `pipeline/jev_hotpot_pilot.py`. Эталонный ответ, метка, имя модели-генератора
+и оценка пробы в API не передаются. `candidate_answers.json` и `protocol.json`
+сохраняются до запроса новых оценок.
 
-The existing archive cache is used only for a matching **question ID and SHA-256
-of the full request body** under the same endpoint/model/questions. Completed
-judgments from this pair can also supply exact matches for the second model.
-`reused_from` records the exact source file and its SHA-256. Only one sequential
-worker calls the gateway; every response is flushed to disk immediately.
+Существующий архивный кэш используется только при совпадении **ID вопроса и SHA-256
+полного тела запроса** с теми же адресом API, моделью и вопросами проверяющему.
+Завершённые оценки этой пары также могут дать точные совпадения для второй модели.
+`reused_from` фиксирует конкретный исходный файл и его SHA-256. К шлюзу обращается
+только один последовательный процесс; каждый ответ сразу записывается на диск.
 
-At initial preparation, 182/199 Qwen requests and 168/199 Nemotron requests
-matched the old cache: at most 48 new calls for 398 judgments. Cross-matches from
-newly completed Qwen judgments may reduce this further. One uncached Qwen
-request succeeded in the smoke test, then both full collections were started.
+При первоначальной подготовке со старым кэшем совпали 182/199 запросов Qwen и
+168/199 запросов Nemotron: не более 48 новых обращений на 398 оценок. Совпадения
+с новыми оценками Qwen могли дополнительно уменьшить это число. Один отсутствующий
+в кэше запрос Qwen успешно прошёл пробную проверку, затем начат полный сбор для обеих моделей.
 
 ```powershell
 $env:OPENBLAS_NUM_THREADS='1'
-# Validate/replay without contacting the API:
+# Проверка и воспроизведение оценок без обращения к API:
 .\pipeline\.venv\Scripts\python.exe pipeline\jev_hotpot_kaggle.py qwen9b nemotron4b --mode offline
-# Resume only missing judgments with the same .env configuration:
+# Дозапрос только отсутствующих оценок с той же конфигурацией .env:
 .\pipeline\.venv\Scripts\python.exe -u pipeline\jev_hotpot_kaggle.py qwen9b nemotron4b --mode run
 ```
 
-Do not run a second worker while the first is active. This client runs on the
-local PC; if it is shut down, saved judgments remain and the same command resumes
-them. This differs from autonomous generation on Kaggle.
+Не запускайте второй процесс, пока активен первый. Этот клиент работает на
+локальном ПК; после выключения сохранённые оценки остаются, а та же команда
+продолжает сбор. Генерация на Kaggle, в отличие от клиента, автономна.
 
-Collection completed: **199/199 per generator**, 42 new successful requests,
-356 exact-cache results, 81,076 new input tokens. Qwen: 17 new / 182 cached;
-Nemotron: 25 new / 174 cached (including six matches from the completed Qwen set).
-The 120-second shell timeout interrupted an earlier worker; resume retained the
-saved responses. The final sequential worker completed successfully.
+Сбор завершён: **199/199 для каждого генератора**, 42 новых успешных запроса,
+356 точных совпадений с кэшем, 81 076 новых входных токенов. Qwen: 17 новых /
+182 из кэша; Nemotron: 25 новых / 174 из кэша, включая шесть совпадений с уже
+завершённым набором Qwen. Ранний процесс прервался по 120-секундному лимиту
+оболочки; возобновление сохранило полученные ответы. Итоговый последовательный
+процесс завершился успешно.
 
-Outputs: `pipeline/out/jev_hotpot_kaggle_v1/{qwen9b,nemotron4b}/` with the frozen
-request protocol, candidate answers, raw/cache judgments and completed Jev-only
-metrics in `result.json`. These immutable reports remain Jev-only. The paired
-readout comparison below uses new directories and does not overwrite them.
+Выходы: `pipeline/out/jev_hotpot_kaggle_v1/{qwen9b,nemotron4b}/` с зафиксированным
+протоколом запросов, ответами-кандидатами, исходными и кэшированными оценками и
+итоговыми метриками только Jev в `result.json`. Эти отчёты неизменяемы. Парное
+сравнение с пробой ниже записано в новые каталоги и не перезаписывает их.
 
-## Offline readout and paired comparison, 2026-12-03
+## Локальное обучение пробы и парное сравнение, 2026-12-03
 
-`pipeline/hotpotqa_kaggle_readout.py` revalidates the saved ZIPs and completed judge
-protocols, imports run artifacts byte-for-byte using exclusive creation, and checks
-the split against the pre-generation archived series protocol and original 0.8B
-reference. Identical existing import files may be read; different ones are rejected.
-No model generation or API call occurs. A completed readout directory cannot be reused.
+`pipeline/hotpotqa_kaggle_readout.py` повторно проверяет сохранённые ZIP и протоколы
+завершённого сбора оценок, побайтово импортирует артефакты с запретом перезаписи и
+сверяет разбиение с архивным протоколом серии, сохранённым до генерации, и исходным
+эталоном 0.8B. Идентичные существующие файлы импорта можно читать; отличающиеся
+файлы отклоняются. Генерации и обращений к API нет. Готовый каталог пробы повторно
+использовать для записи нельзя.
 
-Same fixed 300/199 ID split, inner 240/60 split, target-train scaling, scratch
-Newton/IRLS, validation AUROC and lambda grid **30/300/1000** as the local series.
-Scaling uses all eligible target train rows, including inner validation, exactly
-as the existing implementation; test rows never affect scaling or fitting. Feature
-C/16 for Qwen and C/20 for Nemotron was selected by the original TriviaQA probe.
-Frozen source weights/standardization remain unchanged. Truncated or otherwise
-ineligible responses are excluded without replacing IDs. The adapted probe uses
-target labels; the frozen probe and zero-shot Jev do not.
+Применены те же фиксированные 300/199 обучающих/тестовых ID, внутреннее разбиение
+240/60, стандартизация по целевой обучающей выборке, обучение с нуля методом
+Ньютона/IRLS, выбор по валидационному AUROC и сетка λ **30/300/1000**, что и в
+локальной серии. Для стандартизации используются все пригодные обучающие строки,
+включая внутреннюю валидацию, в точности как в существующей реализации. Тестовые
+строки не влияют на стандартизацию или обучение. Признаки C/16 для Qwen и C/20 для
+Nemotron выбраны исходной пробой на TriviaQA. Веса и стандартизация замороженной
+пробы не изменены. Обрезанные и другие непригодные ответы исключаются без замены
+ID. Адаптированная проба использует целевые метки; замороженная проба и Jev без
+обучения на целевой выборке — нет.
 
-| Generator | Eligible main / train / test | Lambda | Test EM correct | Adapted errors/100; AUROC | Frozen errors/100; AUROC | Jev errors/100; AUROC |
+| Генератор | Пригодно: основной прогон / обучение / тест | λ | Правильных по EM на тесте | Адаптированная: ошибок/100; AUROC | Замороженная: ошибок/100; AUROC | Jev: ошибок/100; AUROC |
 |---|---:|---:|---:|---:|---:|---:|
 | Qwen3.5-9B | 498 / 298 / 199 | 30 | 129 | 23; 0.6592 | 30; 0.6068 | 28; 0.5895 |
 | Nemotron 3 Nano 4B | 499 / 299 / 199 | 1000 | 122 | 27; 0.6462 | 37; 0.5630 | 33; 0.5664 |
 
-Qwen validation AUROC ties at 30/300 (0.6464); first-in-grid tie rule chooses 30.
-Nemotron validation AUROC is highest at 1000 (0.7227). Test data did not choose lambda.
+У Qwen валидационный AUROC совпал при λ=30/300 (0.6464); по правилу первого
+значения сетки выбрано 30. У Nemotron максимум при λ=1000 (0.7227).
+Тестовые данные в выборе λ не участвовали.
 
-| Generator | Risk Jev minus adapted, pp [95% CI] | AUROC adapted minus Jev [95% CI] | First-token logprob errors/100 | Negative entropy errors/100 |
+| Генератор | Риск Jev − адаптированная проба, п. п. [95% ДИ] | AUROC адаптированной пробы − Jev [95% ДИ] | Logprob первого токена: ошибок/100 | Отрицательная энтропия: ошибок/100 |
 |---|---:|---:|---:|---:|
 | Qwen3.5-9B | +5 [−4, +15] | +0.0698 [−0.0497, +0.1891] | 27 | 27 |
 | Nemotron 3 Nano 4B | +6 [−3, +15] | +0.0798 [−0.0327, +0.1926] | 28 | 26 |
 
-Paired question bootstrap: 1000 draws, seed 42, percentile intervals, conditional
-on the fitted model; no multiplicity correction. Both risk and AUROC intervals
-include zero. Point estimates favor adaptation over Jev, but superiority or
-noninferiority is not established. Nemotron entropy is slightly better than the
-adapted probe (AUROC 0.6601 vs 0.6462). No universal advantage over first-token
-signals is established. All methods use the same candidate answers, 199 IDs,
-official `hotpot_em`, top 100 and original-row tie rule. The questions are shared
-across generators; do not treat the resulting model/question pairs as independent.
+Парный бутстрэп по вопросам: 1000 повторов, seed 42, процентильные интервалы,
+условно на обученной модели, без поправки на множественность. Интервалы разностей
+риска и AUROC включают ноль. Точечные оценки в пользу адаптации против Jev, но
+превосходство или не меньшая эффективность не установлены. У Nemotron энтропия
+немного лучше адаптированной пробы (AUROC 0.6601 против 0.6462). Универсальное
+преимущество над сигналами первого токена не установлено. Все методы используют
+одни и те же ответы-кандидаты, 199 ID, официальную метку `hotpot_em`, отбор 100
+наиболее уверенных ответов и исходный порядок строк при равенстве оценок. Вопросы
+общие для генераторов; полученные пары «модель/вопрос» нельзя считать независимыми.
 
-Outputs:
+Выходы:
 
-- `pipeline/out/{pilot,main}_<model>_hotpotqa_kaggle_20261203t061141z/`: exact archived
-  configs, A/C arrays, labels, meta, gates and full verification. No target fit is
-  stored inside these immutable run folders.
-- `pipeline/out/kaggle_hotpotqa_provenance_v1/<model>/`: saved execution configuration,
-  original split and series protocol, manifests, summaries and authorization.
-- `pipeline/out/hotpotqa_kaggle_readouts_v1/<model>/`: protocol, adapted weights,
-  all 199 test scores, frozen/adapted metrics and fit provenance.
-- `pipeline/out/jev_hotpot_kaggle_comparison_v1/<model>/`: separate protocol,
-  paired scores for five methods, metrics and paired bootstrap intervals.
+- `pipeline/out/{pilot,main}_<model>_hotpotqa_kaggle_20261203t061141z/`: точные архивные
+  конфигурации, массивы A/C, метки, метаданные, гейты и полная проверка. Результаты
+  обучения на целевой выборке в эти неизменяемые каталоги не записываются.
+- `pipeline/out/kaggle_hotpotqa_provenance_v1/<model>/`: сохранённая конфигурация
+  исполнения, исходные разбиение и протокол серии, манифесты, сводки и разрешение запуска.
+- `pipeline/out/hotpotqa_kaggle_readouts_v1/<model>/`: протокол, адаптированные веса,
+  все 199 тестовых оценок, метрики замороженной/адаптированной проб и сведения об обучении.
+- `pipeline/out/jev_hotpot_kaggle_comparison_v1/<model>/`: отдельный протокол,
+  парные оценки пяти методов, метрики и интервалы парного бутстрэпа.
 
-Both pilots and mains are registered by provenance entries in `scripts/build_runs.py`.
-`RUNS.json` is generated from artifacts. `probe_status=separate_frozen_and_adapted_readout`
-distinguishes these analyses from the frozen TriviaQA protocol and old transfer format.
-Pinned submission plans/results, actual submitted scripts and kernel metadata
-are versioned in `kaggle/hotpotqa_pair/submissions/`;
-the ignored build payload is not required to revalidate the plan on a fresh clone.
-Heavy `.npy` files and logs stay out of git; saved private Kaggle `/1` outputs and
-their checksummed ZIPs remain the recovery source.
+Оба пилота и оба основных прогона зарегистрированы записями об их происхождении
+в `scripts/build_runs.py`. `RUNS.json` генерируется из артефактов.
+`probe_status=separate_frozen_and_adapted_readout` отличает этот анализ от
+замороженного протокола TriviaQA и старого формата переноса.
+Зафиксированные планы и результаты отправки, фактически отправленные скрипты
+и метаданные сессий версионируются в `kaggle/hotpotqa_pair/submissions/`;
+игнорируемый комплект сборки не нужен для повторной проверки плана на чистом клоне.
+Тяжёлые `.npy` и логи не входят в git; сохранённые приватные выходы Kaggle `/1`
+и их ZIP с контрольными суммами остаются источником восстановления.
 
-Validation: 137 unit tests passed; registry reproducibility and state checks passed;
-doctor reported zero failures/warnings. A separate repeated fit reproduced `w`,
-`mu` and `sd` exactly for both generators; `determinism_validation.json` records
-this without overwriting the fitted model or scores. Primary judge reports and
-source weights retained their original hashes.
+Проверки: 137 модульных тестов прошли; воспроизводимость реестра и проверка
+состояния подтверждены; `doctor` сообщил об отсутствии ошибок и предупреждений.
+Отдельное повторное обучение точно воспроизвело `w`, `mu` и `sd` обоих генераторов;
+`determinism_validation.json` фиксирует это без перезаписи модели и оценок.
+Первичные отчёты проверяющей модели и исходные веса сохранили прежние хеши.
 
 ```powershell
-# New create-only fit, only when outputs do not already exist and ZIPs are restored:
+# Новое обучение без перезаписи: только если выходов ещё нет, а ZIP восстановлены:
 .\pipeline\.venv\Scripts\python.exe pipeline\hotpotqa_kaggle_readout.py qwen9b nemotron4b
-# Reproduce committed comparisons without API credentials or hidden arrays:
+# Воспроизведение сохранённых сравнений без ключей API и массивов состояний:
 .\pipeline\.venv\Scripts\python.exe -m unittest discover -s pipeline\tests -p test_hotpotqa_kaggle_readout.py -v
 ```

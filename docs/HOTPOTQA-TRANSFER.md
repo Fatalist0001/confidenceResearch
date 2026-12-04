@@ -112,14 +112,14 @@ reasoning-токены не генерируются. `add_bos=false`, перв�
 ## Артефакты и порядок стадий
 
 - `pipeline/data/hotpotqa_qwen08_v2/protocol.json`: ID, входы/эталоны, длины,
-  model/probe/runtime/implementation fingerprints. SHA-256:
+  контрольные суммы модели, пробы, среды исполнения и реализации. SHA-256:
   `f0f1f88cfc277247d97c37f2acf8ec8c0728a7b85a9121e8c9fcbf5d830d0657`.
 - `pipeline/data/hotpotqa_qwen08_v2/{pilot,main}.jsonl`: только генерационный вход;
   `*.questions.jsonl` — отдельные оригинальные вопросы и эталоны для разметки.
-- `pipeline/out/pilot_qwen08_q4_hotpotqa_v2`: pilot 200, official labels, state
-  verification и final class-balance gate.
-- `pipeline/out/main_qwen08_q4_hotpotqa_v2`: evaluation 500, массивы `[500,1,1024]`,
-  official labels, `verify.json`, `transfer.json`, `transfer_scores.csv`.
+- `pipeline/out/pilot_qwen08_q4_hotpotqa_v2`: пилот на 200 строк, официальные метки,
+  проверка состояний и итоговый гейт баланса классов.
+- `pipeline/out/main_qwen08_q4_hotpotqa_v2`: оценка на 500 строках, массивы `[500,1,1024]`,
+  официальные метки, `verify.json`, `transfer.json`, `transfer_scores.csv`.
 
 Стадии через `scripts/run.ps1`: `doctor -> inputs -> prompt -> pilot`, затем только
 после passed gate, проверки состояний и просмотра ответов — `main -> label ->
@@ -136,17 +136,17 @@ verify -> transfer`. Для этого профиля `baseline/probe/probe2` з
 verify прошли без ошибок и предупреждений. Общая primary-выборка — 499 строк,
 161 правильный ответ по official EM; completion/primary coverage 99.8%.
 
-All-attempt EM: **32.2%** [28.4%,36.6%]; средний answer F1: **42.9%**
+EM всех попыток: **32.2%** [28.4%,36.6%]; средний F1 ответа: **42.9%**
 [39.0%,46.8%].
 
-| score | AUROC [95% CI] | AUPRC [95% CI] | EM при сохранении top 250 |
+| Оценка | AUROC [95% ДИ] | AUPRC [95% ДИ] | EM при сохранении 250 наиболее уверенных |
 |---|---:|---:|---:|
-| frozen C/13 probe | 0.6441 [0.5939,0.6975] | 0.4451 [0.3775,0.5305] | 42.4% |
-| first-token logprob | 0.6655 [0.6135,0.7115] | 0.4745 [0.4056,0.5571] | 43.6% |
-| negative first-token entropy | 0.6879 [0.6351,0.7348] | 0.4889 [0.4171,0.5753] | 44.8% |
+| Замороженная проба C/13 | 0.6441 [0.5939,0.6975] | 0.4451 [0.3775,0.5305] | 42.4% |
+| Logprob первого токена | 0.6655 [0.6135,0.7115] | 0.4745 [0.4056,0.5571] | 43.6% |
+| Отрицательная энтропия первого токена | 0.6879 [0.6351,0.7348] | 0.4889 [0.4171,0.5753] | 44.8% |
 
-Probe − logprob: ΔAUROC −0.0214 [−0.0891,+0.0525], ΔAUPRC −0.0294
-[−0.1152,+0.0627]. Probe − negative entropy: ΔAUROC −0.0438 [−0.1136,+0.0307],
+Проба − logprob: ΔAUROC −0.0214 [−0.0891,+0.0525], ΔAUPRC −0.0294
+[−0.1152,+0.0627]. Проба − отрицательная энтропия: ΔAUROC −0.0438 [−0.1136,+0.0307],
 ΔAUPRC −0.0438 [−0.1341,+0.0507]. Все парные интервалы включают ноль.
 
 **Преимущество замороженной пробы над стандартной уверенностью не подтверждено.**

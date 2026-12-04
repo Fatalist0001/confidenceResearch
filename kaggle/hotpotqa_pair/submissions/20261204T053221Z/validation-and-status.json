@@ -1,0 +1,32 @@
+[
+  {
+    "name": "tests",
+    "returncode": 0,
+    "output": "official answer labels: 4 attempts, EM=0.2500, F1=0.2500\nall 4 attempts: EM=0.2500, F1=0.2500; primary=2/4\nprobe: AUROC=1.0000 [1.0, 1.0], AUPRC=1.0000 [1.0, 1.0]\nlogprob: AUROC=1.0000 [1.0, 1.0], AUPRC=1.0000 [1.0, 1.0]\nnegative_entropy: AUROC=1.0000 [1.0, 1.0], AUPRC=1.0000 [1.0, 1.0]\nwritten: C:\\Windows\\TEMP\\tmp9eoibx7r\\run\\transfer.json, C:\\Windows\\TEMP\\tmp9eoibx7r\\run\\transfer_scores.csv\nARCHIVE READY test 4 files\n\n----------------------------------------------------------------------\nRan 141 tests in 13.657s\n\nOK\n"
+  },
+  {
+    "name": "registry",
+    "returncode": 0,
+    "output": "RUNS.json is current: 29 main, 28 pilot, 15 ad-hoc entries\n\n"
+  },
+  {
+    "name": "state",
+    "returncode": 0,
+    "output": "\ncheck_state: 0 failed, 0 warnings\n\n"
+  },
+  {
+    "name": "doctor",
+    "returncode": 0,
+    "output": "[ok] python >= 3.11: 3.11.9 at D:\\VScode_pr\\confidenceResearch\\pipeline\\.venv\\Scripts\\python.exe\n[ok] python package numpy: 2.4.6\n[ok] python package datasets: 5.1.0\n[ok] pipeline virtualenv exists: D:\\VScode_pr\\confidenceResearch\\pipeline\\.venv\\Scripts\\python.exe\n[ok] active binary exists: D:\\VScode_pr\\confidenceResearch\\llama.cpp-hiddenstates-new/build/bin/Release/llama-hidden-states.exe\n[ok] active version matches PROJECT_STATE.json: got build 12033 commit 785322d17, want build 12033 commit 785322d17\n[ok] active hs-prompt-dump exists: D:\\VScode_pr\\confidenceResearch\\llama.cpp-hiddenstates-new/build/bin/Release/hs-prompt-dump.exe\n[ok] legacy binary exists: D:\\VScode_pr\\confidenceResearch\\llama.cpp-hiddenstates/build/bin/Release/llama-hidden-states.exe\n[ok] legacy version matches PROJECT_STATE.json: got build 9869 commit d4cff114c, want build 9869 commit d4cff114c\n[ok] legacy hs-prompt-dump exists: D:\\VScode_pr\\confidenceResearch\\llama.cpp-hiddenstates/build/bin/Release/hs-prompt-dump.exe\n[ok] llama.cpp sources: llama.cpp-hiddenstates-new\n[ok] llama.cpp sources: llama.cpp-hiddenstates\n[ok] our files are identical in both llama.cpp copies: 5 files\n[ok] data/main.jsonl: 6000 rows (expected 6000)\n[ok] data/pilot.jsonl: 200 rows (expected 200)\n[ok] pipeline/out exists: D:\\VScode_pr\\confidenceResearch\\pipeline\\out\n[ok] pipeline/out is writable: D:\\VScode_pr\\confidenceResearch\\pipeline\\out\n[ok] free disk space: 38.5 GB free\n[ok] CUDA GPU visible: NVIDIA GeForce RTX 3050, 6144 MiB\n\ndoctor: 0 failed, 0 warnings\n\n"
+  },
+  {
+    "name": "status-gemma26b",
+    "returncode": 0,
+    "output": "odinodinodin/hotpotqa-gemma26b-20261204t053221z/1 has status \"KernelWorkerStatus.QUEUED\"\n\n"
+  },
+  {
+    "name": "status-yandex8b",
+    "returncode": 0,
+    "output": "odinodinodin/hotpotqa-yandex8b-20261204t053221z/1 has status \"KernelWorkerStatus.RUNNING\"\n\n"
+  }
+]

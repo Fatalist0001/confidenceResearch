@@ -46,7 +46,18 @@ MODELS = {
         'sha256': 'f2c28b3dc4776931ac6f879e11f203dec637ea0f14267a86ec8f6165f63f293f',
         'bytes': 16947541728, 'source_run': 'main_gemma4_26b_a4b_udq4km',
         'layer': 16, 'width': 2816, 'n_layers': 30, 'add_bos': True, 'first_token': 2,
+        'gpu_layers': 18, 'session_hours': 9,
         'model_provenance': 'Exact HF revision, size and SHA-256 inherited from the canonical Kaggle 26B-A4B source run.',
+    },
+    'yandex8b': {
+        'repo': 'yandex/YandexGPT-5-Lite-8B-instruct-GGUF',
+        'file': 'YandexGPT-5-Lite-8B-instruct-Q4_K_M.gguf',
+        'revision': '9fe287d2f512503046bb008aed350f2b4bbb903d',
+        'sha256': 'd9ff5b826f20fbcc2f898f9f2349ac21241579f8fbb79cd32148a333623ba228',
+        'bytes': 4920741184, 'source_run': 'main_yandexgpt5lite8b_q4',
+        'layer': 16, 'width': 4096, 'n_layers': 32, 'add_bos': True, 'first_token': 1,
+        'gpu_layers': 99, 'session_hours': 3,
+        'model_provenance': 'Ревизия HF, размер и SHA-256 сверены с локальным GGUF канонического исходного прогона.',
     },
 }
 
@@ -65,9 +76,10 @@ def write(path, value):
 def prepare(names=('qwen9b', 'nemotron4b'), quota_hours=30.0):
     if len(names) != 2 or len(set(names)) != 2 or not set(names) <= set(MODELS):
         raise ValueError('choose exactly two distinct supported models')
-    if quota_hours < 16.0:
-        raise ValueError('quota must cover the conservative 16 GPU-hour session envelope')
     selected = {name: MODELS[name] for name in names}
+    gpu_hours = 2 * sum(m.get('session_hours', 4) for m in selected.values())
+    if quota_hours < gpu_hours:
+        raise ValueError(f'quota must cover the conservative {gpu_hours:g} GPU-hour session envelope')
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     out = BUILD / stamp
     out.mkdir(parents=True, exist_ok=False)
@@ -97,7 +109,7 @@ def prepare(names=('qwen9b', 'nemotron4b'), quota_hours=30.0):
         c = json.loads((src / 'config.json').read_bytes())
         p = registry['main_runs'][m['source_run']]['probe']
         assert p['point'] == 'C' and p['layer_id'] == m['layer'] and c['n_embd'] == m['width']
-        if name in ('qwen9b', 'nemotron4b'):
+        if name in ('qwen9b', 'nemotron4b', 'yandex8b'):
             assert Path(c['model']).stat().st_size == m['bytes'] and sha(c['model']) == m['sha256']
         else:
             # Historical Kaggle models live in their expired /tmp, not on this PC.
@@ -132,10 +144,14 @@ def prepare(names=('qwen9b', 'nemotron4b'), quota_hours=30.0):
             'llama_commit': '785322d17f2d51e5185cf996a1f4e46d87640841',
             'llama_short': '785322d17', 'llama_build': 12033,
             'manifest': {'schema_version': 1, 'files': manifest},
-            'authorization': 'User requested parallel pilots and conditional full HotpotQA runs; no Jev.',
-            'budget': {'quota_before_hours': quota_hours, 'max_main_hours': 2.0,
-                       'pilot_timeout_s': 3600, 'main_timeout_s': 7200,
-                       'kernel_timeout_s': 14400, 'two_kernels_worst_case_gpu_hours': 16.0},
+            'authorization': 'Пользователь разрешил параллельные пилоты и условные основные прогоны HotpotQA; без Jev.',
+            'budget': {'quota_before_hours': quota_hours,
+                       'max_main_hours': None if 'session_hours' in model else 2.0,
+                       'pilot_timeout_s': int(model.get('session_hours', 3) * 1200),
+                       'main_timeout_s': int(model['session_hours'] * 3600) if 'session_hours' in model else 7200,
+                       'kernel_timeout_s': int(model.get('session_hours', 4) * 3600),
+                       'two_kernels_worst_case_gpu_hours': gpu_hours,
+                       'archive_reserve_s': 300},
         }
         script = 'CONFIG = ' + repr(config) + '\n' + runtime
         (folder / 'run.py').write_text(script, encoding='utf-8', newline='\n')

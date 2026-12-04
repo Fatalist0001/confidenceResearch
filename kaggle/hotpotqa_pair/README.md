@@ -1,32 +1,95 @@
-# HotpotQA: autonomous pairs on Kaggle
+# HotpotQA: автономные парные запуски на Kaggle
 
-## Second pair: Gemma 4 12B and 26B-A4B
+## Проверка результатов и новые запуски, 2026-12-04
 
-Explicitly authorized on 2026-12-03 after the first pair completed. Same autonomous
-200-pilot → full checks/budget → 500-main workflow, all original HotpotQA contexts,
-no Jev. Saved private kernel versions:
+Из второй пары успешно завершилась **Gemma 4 12B**: пилот 200/200, 127 правильных
+по EM; основной прогон 500/500, **313 правильных**, 2161.6 с. Оба гейта пройдены,
+обе полные проверки дали 0 ошибок и 0 предупреждений. Итоговый ZIP скачан из
+сохранённой `/1`, внешний и внутренний манифесты совпали, хеши всех 43 файлов
+проверены. Массивы A/C обоих этапов имеют ожидаемые формы, конечные ненулевые
+векторы и тип float16. Повторно запускать 12B не требуется. После отдельного
+разрешения пользователя выполнены импорт в реестр, обучение проб и оценка Jev:
+на тех же 199 test ID адаптированная C/28 (300 train, λ=1000) дала 20 ошибок
+из 100 и AUROC 0.7294; замороженная — 28 и 0.5773; Jev — 28 и 0.5684.
+Парные интервалы различий адаптации и Jev исключают ноль без поправки на
+множественность: риск Jev − проба +1…+18 п. п., AUROC проба − Jev
++0.0590…+0.2739. Оба сигнала первого токена дали по 19 ошибок.
+Полные условия и артефакты — в `docs/HOTPOTQA-KAGGLE-JEV.md`.
 
-| Model | Kernel | Version | First confirmed state |
+**Gemma 4 26B-A4B остановилась до первого примера пилота**: на второй T4 не
+поместился вычислительный буфер 9921.25 МиБ, затем 8544.00 МиБ при повторной
+попытке без конвейерного параллелизма. Основной прогон не начинался. Сохранённый
+Kaggle-статус `COMPLETE` здесь означает штатное завершение скрипта после записи
+`FAILURE.json`, а не успех эксперимента. Итоговый ZIP также скачан, все 20 файлов
+манифеста проверены; старая версия сохранена как свидетельство ошибки.
+
+Пользователь разрешил повторить упавший запуск и занять свободный слот
+YandexGPT, а затем явно отменил отдельное ограничение основного прогона в 2 часа.
+Для 26B установлен `-ngl 18`: остальные слои остаются в ОЗУ. `max_len=8192`,
+единственный ubatch, исходные вопросы и абзацы, 64 токена ответа, выбранный слой
+и определения A/C сохранены. Пригодность и скорость новой конфигурации проверит
+новый пилот. Для YandexGPT используется точный локальный GGUF исходного прогона:
+размер и SHA-256 совпали с закреплённой ревизией Hugging Face.
+
+| Модель | Новая сохранённая версия | Слои на GPU | Лимит всей сессии | Первый подтверждённый статус |
+|---|---|---:|---:|---|
+| Gemma 4 26B-A4B, C/16 | `odinodinodin/hotpotqa-gemma26b-20261204t053221z/1` | 18 | 9 ч | `QUEUED` |
+| YandexGPT 5 Lite 8B Q4_K_M, C/16 | `odinodinodin/hotpotqa-yandex8b-20261204t053221z/1` | 99 | 3 ч | `RUNNING` |
+
+Перед отправкой осталось **26.32 GPU-ч**. Для обеих сессий с двумя T4 зарезервирован
+консервативный максимум **24 GPU-ч**: 18 для 26B и 6 для YandexGPT. В новых
+конфигурациях `max_main_hours=null`: отдельного ограничения в 2 часа нет.
+После пилота прогноз основного прогона должен помещаться в оставшееся время
+сессии с резервом 300 с на сохранение. Лимит дочернего процесса основного прогона
+также ограничивается оставшимся временем сессии, а не прежними 7200 с.
+Пилот, проверки состояний, баланс классов и гейты качества остаются обязательными.
+
+Новый приватный датасет — `odinodinodin/hs-hotpot-pair-20261204t053221z`.
+Планы, фактически отправленные скрипты, параметры сессий, подтверждения отправки,
+манифесты прежних выходов и диагноз сохранены в
+`submissions/20261204T053221Z/`. ZIP и логи лежат в игнорируемых каталогах
+`out/recovery-{gemma12b,gemma26b}-v1-20261204t053221z/`.
+Все 141 модульный тест прошли, включая допуск прогноза более 2 часов,
+отказ при нехватке времени на сохранение, применение `-ngl 18` с прежним
+`max_len` и проверку квоты 24 GPU-ч. Новые сессии автономны; Jev не вызывается.
+
+```powershell
+$PY = '.\pipeline\.venv\Scripts\python.exe'
+& $PY kaggle\hotpotqa_pair\remote.py kernels status odinodinodin/hotpotqa-gemma26b-20261204t053221z/1
+& $PY kaggle\hotpotqa_pair\remote.py kernels status odinodinodin/hotpotqa-yandex8b-20261204t053221z/1
+# После завершения: скачать в новые каталоги и проверить SUCCESS/FAILURE и манифесты.
+& $PY kaggle\hotpotqa_pair\remote.py kernels output odinodinodin/hotpotqa-gemma26b-20261204t053221z/1 -p kaggle\hotpotqa_pair\out\gemma26b-20261204-v1
+& $PY kaggle\hotpotqa_pair\remote.py kernels output odinodinodin/hotpotqa-yandex8b-20261204t053221z/1 -p kaggle\hotpotqa_pair\out\yandex8b-20261204-v1
+```
+
+## Вторая пара: Gemma 4 12B и 26B-A4B
+
+Явно разрешена 2026-12-03 после завершения первой пары. Та же автономная схема:
+пилот 200 → полные проверки и оценка бюджета → основной прогон 500; все исходные
+контексты HotpotQA, без Jev. Сохранённые версии приватных сессий:
+
+| Модель | Сессия | Версия | Первый подтверждённый статус |
 |---|---|---:|---|
 | Gemma 4 12B Q4_K_M, C/28, D=3840 | `odinodinodin/hotpotqa-gemma12b-20261203t121026z` | 1 | `QUEUED` |
 | Gemma 4 26B-A4B UD-Q4_K_M, C/16, D=2816 | `odinodinodin/hotpotqa-gemma26b-20261203t121026z` | 1 | `QUEUED` |
 
-Input dataset: `odinodinodin/hs-hotpot-pair-20261203t121026z`, private and isolated.
-GPU quota checked before submission: **28.16 h remaining**, 1.84 h used. Same
-2-hour main estimate limit, 1-hour pilot / 2-hour main child timeouts and 4-hour
-kernel timeout. Both request T4 x2, `-ngl 99 -sm layer -ts 1,1`. The conservative
-maximum 16 GPU-hour envelope for two 4-hour, two-T4 sessions fits that quota.
+Входной датасет: `odinodinodin/hs-hotpot-pair-20261203t121026z`, приватный и изолированный.
+Перед отправкой проверена квота GPU: **осталось 28.16 ч**, использовано 1.84 ч.
+Прежние ограничения: прогноз основного прогона не более 2 ч, лимит дочернего
+процесса пилота 1 ч, основного прогона 2 ч, всей сессии 4 ч. Обе запрашивают
+T4 x2, `-ngl 99 -sm layer -ts 1,1`. Консервативный максимум 16 GPU-ч для двух
+четырёхчасовых сессий с двумя T4 укладывается в квоту.
 
-Gemma 26B uses the exact canonical HF revision/size/hash already pinned in
-`kaggle/gemma4_26b_a4b/make_nb.py`. The historical 12B run did not retain a local
-GGUF or pin its hash. Its target uses the same repository and filename, pinned
-to revision `fc034cfff751157913579611efad8462ac1be606` (2026-07-17, before the
-source run), with HF LFS SHA-256 checked before submission and file SHA-256
-checked again after download. This is not a direct byte comparison with the old
-12B source model. Source 12B llama.cpp also differs; the new run uses build
-12033/`785322d17`, like the rest of the new HotpotQA series.
+Gemma 26B использует точные канонические ревизию HF, размер и хеш, уже зафиксированные
+в `kaggle/gemma4_26b_a4b/make_nb.py`. Для исторического прогона 12B локальный GGUF
+не сохранился и хеш не был закреплён. Новый целевой прогон использует те же репозиторий
+и имя файла, ревизию `fc034cfff751157913579611efad8462ac1be606` от 2026-07-17
+(до исходного прогона). HF LFS SHA-256 проверен перед отправкой, SHA-256 файла
+проверяется повторно после скачивания. Прямого побайтового сравнения со старой
+исходной моделью 12B нет. Версия llama.cpp исходного прогона 12B также отличается;
+новый использует сборку 12033/`785322d17`, как остальная новая серия HotpotQA.
 
-Download later without restarting the jobs:
+Позднее скачивание без перезапуска заданий:
 
 ```powershell
 $PY = '.\pipeline\.venv\Scripts\python.exe'
@@ -36,95 +99,99 @@ $PY = '.\pipeline\.venv\Scripts\python.exe'
 & $PY kaggle\hotpotqa_pair\remote.py kernels output odinodinodin/hotpotqa-gemma26b-20261203t121026z/1 -p kaggle\hotpotqa_pair\out\gemma26b-v1
 ```
 
-Results are archived under `/kaggle/working` and saved with their kernel version,
-as described below. `QUEUED` only confirms acceptance; neither pilot success nor
-GPU allocation was claimed at that point.
+Результаты архивируются в `/kaggle/working` и сохраняются вместе с версией сессии,
+как описано ниже. `QUEUED` подтверждает только постановку в очередь; успешный пилот
+и выделение GPU на тот момент не подтверждены.
 
-## First pair: Qwen3.5-9B and Nemotron 3 Nano 4B
+## Первая пара: Qwen3.5-9B и Nemotron 3 Nano 4B
 
-User-authorized on 2026-12-03: two parallel GPU runs; each runs a 200-row pilot,
-checks it, estimates the cost, and conditionally runs the same 500 main questions
-as the earlier local series. **No Jev requests.** No local process is required
-for the pilot-to-main transition.
+Разрешена пользователем 2026-12-03: два параллельных GPU-запуска; каждый выполняет
+пилот на 200 строк, проверяет его, оценивает затраты и при выполнении условий
+запускает те же 500 основных вопросов, что и в прежней локальной серии.
+**Без запросов Jev.** Для перехода от пилота к основному прогону локальный процесс не нужен.
 
-## Submitted versions
+## Отправленные версии
 
-| Model | Saved Kaggle kernel | Version |
+| Модель | Сохранённая сессия Kaggle | Версия |
 |---|---|---:|
 | Qwen3.5-9B Q4_K_M | `odinodinodin/hotpotqa-qwen9b-20261203t061141z` | 1 |
 | NVIDIA-Nemotron-3-Nano-4B Q4_K_M | `odinodinodin/hotpotqa-nemotron4b-20261203t061141z` | 1 |
 
-Both were confirmed `KernelWorkerStatus.RUNNING` after submission. This is a
-submission record, not a claim that a pilot/main run has passed. Inspect
-`SUCCESS.json` or `FAILURE.json` in the saved outputs after completion.
+После отправки у обеих подтверждён статус `KernelWorkerStatus.RUNNING`. Это запись
+об отправке, а не свидетельство успешного пилота или основного прогона. После
+завершения нужно проверить `SUCCESS.json` или `FAILURE.json` в сохранённых выходах.
 
-**Completion confirmed later on 2026-12-03:** both versions are `COMPLETE` and
-their downloaded `SUCCESS.json` reports show 500 main rows, passed gates and
-zero verification failures. Qwen: 311/500 EM, 1572.2 s main wall time; Nemotron:
-305/500 EM, 902.8 s. These are generator EM counts, not probe quality measurements.
-Small summary/manifests were downloaded into ignored `out/completed-*-v1/`;
-hidden arrays remain in the saved Kaggle outputs and have now also been imported
-byte-for-byte into local `pipeline/out/{pilot,main}_<model>_hotpotqa_kaggle_20261203t061141z/`.
-The offline probe/Jev comparison is complete: Qwen adapted 23/100 errors vs Jev
-28/100; Nemotron 27/100 vs 33/100. Both paired 95% intervals include zero.
-Frozen controls and first-token baselines are included in the
-[analysis protocol](../../docs/HOTPOTQA-KAGGLE-JEV.md); weights/scores live in
-`pipeline/out/hotpotqa_kaggle_readouts_v1/`, paired reports in
-`pipeline/out/jev_hotpot_kaggle_comparison_v1/`. Existing Jev-only reports are retained.
+**Завершение подтверждено позднее 2026-12-03:** обе версии имеют статус `COMPLETE`,
+скачанные отчёты `SUCCESS.json` подтверждают 500 основных строк, пройденные гейты
+и отсутствие ошибок проверки. Qwen: 311/500 по EM, полное время основного прогона
+1572.2 с; Nemotron: 305/500 по EM, 902.8 с. Это результаты генераторов по EM,
+а не измерения качества проб. Небольшие сводки и манифесты скачаны в игнорируемый
+каталог `out/completed-*-v1/`; массивы состояний остаются в сохранённых выходах Kaggle
+и также побайтово импортированы в локальные
+`pipeline/out/{pilot,main}_<model>_hotpotqa_kaggle_20261203t061141z/`.
+Локальное сравнение проб с Jev завершено: у Qwen адаптированная проба пропустила
+23/100 ошибки против 28/100 у Jev; у Nemotron — 27/100 против 33/100. Оба парных
+95%-х интервала включают ноль. Замороженные контрольные пробы и базовые сигналы
+первого токена включены в [протокол анализа](../../docs/HOTPOTQA-KAGGLE-JEV.md);
+веса и оценки — в `pipeline/out/hotpotqa_kaggle_readouts_v1/`, парные отчёты —
+в `pipeline/out/jev_hotpot_kaggle_comparison_v1/`. Исходные отчёты только по Jev сохранены.
 
-At the documentation check on 2026-12-03 both Gemma versions still report `QUEUED`;
-their pilot/main success is not claimed and they are not included in the comparison.
+При проверке документации 2026-12-03 обе версии Gemma ещё имели статус `QUEUED`;
+успех их пилотов и основных прогонов не подтверждён, в сравнение они не включены.
 
-The isolated **private** input dataset is
-`odinodinodin/hs-hotpot-pair-20261203t061141z`. The shared older `hs-src` dataset
-and historical notebooks were not modified. Original requested IDs started with
-`hs-hotpot-`; on initial creation Kaggle normalized them from their titles to
-the `hotpotqa-` IDs above. Use the confirmed IDs in this document.
+Изолированный **приватный** входной датасет —
+`odinodinodin/hs-hotpot-pair-20261203t061141z`. Старый общий датасет `hs-src`
+и исторические ноутбуки не изменялись. Первоначально запрошенные ID начинались
+с `hs-hotpot-`; при создании Kaggle нормализовал их по заголовкам в указанные выше
+ID `hotpotqa-`. Используйте подтверждённые ID из этого документа.
 
-## Protocol and budget
+## Протокол и бюджет
 
-- Inputs are byte-identical to `pipeline/data/hotpotqa_qwen08_v2/`: 200 pilot and
-  500 main IDs, all supplied paragraphs. The existing 300/199 train/test IDs are
-  copied as provenance; there is no fitting or test-driven layer selection here.
-- Qwen C/16, D=4096; Nemotron C/20, D=3136. Save A and C of that single
-  source-selected model layer, float16 `[N,1,D]`, as in the local HotpotQA series.
-- Exact local model SHA-256 values match the pinned Hugging Face downloads.
-  llama.cpp `785322d17f2d51e5185cf996a1f4e46d87640841`, build 12033;
-  model-specific stock template and tokenizer BOS policy; max_len=8192,
-  max_new_tokens=64, raw argmax. No `-b/-ub` flags or inference core changes.
-- Each kernel requests T4 x2, layer split 1:1, `-ngl 99`. Runtime/source/model
-  hashes, GPU info, rendered-prompt token diagnostics and execution flags are saved.
-- Pilot checks input/ID alignment, BOS and answer space, structure, official EM
-  labels/class balance, repetition/protocol leak, selected layer, array shape,
-  finite/nonzero vectors, and `verify_run.py --full` before main. Nemotron source
-  TriviaQA readout used historical no-BOS; this target uses correct BOS.
-- Quota before submission: 0 used, **30 GPU-hours remaining**, refresh
-  `2026-12-05T00:00:00+00:00`. Main must project <=2 h using conservative pilot
-  wall time, including model load; pilot child timeout 1 h, main timeout 2 h,
-  committed-kernel timeout 4 h. Even if two T4s are billed separately,
-  the maximum requested session envelope for both kernels is 16 GPU-hours.
-  This is an upper bound, not a measured consumption.
+- Входы побайтово совпадают с `pipeline/data/hotpotqa_qwen08_v2/`: 200 пилотных
+  и 500 основных ID, все предоставленные абзацы. Исходные 300/199 обучающих/тестовых
+  ID скопированы для фиксации происхождения; обучения и выбора слоя по тесту здесь нет.
+- Qwen C/16, D=4096; Nemotron C/20, D=3136. Сохраняются A и C одного слоя,
+  выбранного на исходном датасете, float16 `[N,1,D]`, как в локальной серии HotpotQA.
+- SHA-256 локальных моделей точно совпадают с закреплёнными загрузками Hugging Face.
+  llama.cpp `785322d17f2d51e5185cf996a1f4e46d87640841`, сборка 12033;
+  штатный шаблон каждой модели и её правило добавления BOS токенизатором;
+  `max_len=8192`, `max_new_tokens=64`, прямой argmax. Флаги `-b/-ub` не передаются,
+  ядро инференса не меняется.
+- Каждая сессия запрашивает T4 x2, распределение слоёв 1:1, `-ngl 99`. Сохраняются
+  хеши среды исполнения, исходников и модели, сведения о GPU, токенная диагностика
+  отрендеренного промпта и флаги запуска.
+- До основного прогона пилот проверяет соответствие входов и ID, BOS и наличие
+  места для ответа, структуру, официальные метки EM и баланс классов, повторы
+  и утечки протокола, выбранный слой, формы массивов, конечность и ненулевость
+  векторов, а также проходит `verify_run.py --full`. Исходная проба Nemotron
+  на TriviaQA использовала исторический режим без BOS; целевой прогон добавляет BOS правильно.
+- Квота перед отправкой: использовано 0, **осталось 30 GPU-ч**, обновление
+  `2026-12-05T00:00:00+00:00`. Прогноз основного прогона должен быть ≤2 ч по
+  консервативному полному времени пилота, включая загрузку модели. Лимит дочернего
+  процесса пилота 1 ч, основного прогона 2 ч, сохранённой сессии 4 ч. Даже если две
+  T4 тарифицируются отдельно, максимальный запрошенный бюджет обеих сессий —
+  16 GPU-ч. Это верхняя граница, а не измеренный расход.
 
-## Surviving a local PC shutdown
+## Сохранность результатов при выключении локального ПК
 
-These are **committed batch kernel versions**, submitted through `kernels push`,
-not an unsaved interactive session. Artifacts are written under
-`/kaggle/working`; model weights, compilation and download caches stay in `/tmp`.
-At normal completion Kaggle saves working-directory outputs with that version,
-which can be retrieved later even after the runtime is gone. The old saved
-Gemma 26B-A4B outputs from 2026-11-04 were still listed by the API on 2026-12-03.
-The `SUCCESS.txt` file from that exact old version `/2` was also downloaded again
-on 2026-12-03 and read successfully, independently of the historical local copy.
+Это **сохранённые версии пакетных сессий**, отправленные через `kernels push`,
+а не несохранённый интерактивный сеанс. Артефакты записываются в `/kaggle/working`;
+веса моделей и кэши сборки и загрузок остаются в `/tmp`. При штатном завершении
+Kaggle сохраняет выходы рабочего каталога вместе с версией. Их можно получить
+позже, даже когда среда исполнения уже удалена. Старые сохранённые выходы
+Gemma 26B-A4B от 2026-11-04 всё ещё отображались в API 2026-12-03. Файл
+`SUCCESS.txt` именно старой версии `/2` также повторно скачан и успешно прочитан
+2026-12-03 независимо от исторической локальной копии.
 
-The script creates `hotpotqa-<tag>-pilot.zip` and `hotpotqa-<tag>-final.zip`, plus
-per-file SHA-256 manifests. Ordinary Python/child-process failures are caught,
-recorded in `FAILURE.json`, and the script finishes normally to let Kaggle save
-the diagnostic files. A bounded main run leaves time for archiving. This is not
-a guarantee against a Kaggle outage or abrupt platform termination before saving;
-the in-session pilot archive becomes persistent only when the version's outputs
-have been saved. Do not delete or overwrite either saved version.
+Скрипт создаёт `hotpotqa-<tag>-pilot.zip`, `hotpotqa-<tag>-final.zip` и манифесты
+SHA-256 каждого файла. Обычные ошибки Python и дочерних процессов перехватываются
+и записываются в `FAILURE.json`; скрипт завершается штатно, чтобы Kaggle сохранил
+диагностику. Ограничение времени основного прогона оставляет время на архивацию.
+Это не гарантирует сохранность при сбое Kaggle или резкой остановке платформы
+до сохранения; архив пилота внутри сессии становится постоянным только после
+сохранения выходов версии. Ни одну сохранённую версию нельзя удалять или перезаписывать.
 
-After restarting this PC, no resubmission is needed:
+После перезапуска ПК повторная отправка не нужна:
 
 ```powershell
 $PY = '.\pipeline\.venv\Scripts\python.exe'
@@ -134,17 +201,18 @@ $PY = '.\pipeline\.venv\Scripts\python.exe'
 & $PY kaggle\hotpotqa_pair\remote.py kernels output odinodinodin/hotpotqa-nemotron4b-20261203t061141z/1 -p kaggle\hotpotqa_pair\out\nemotron4b-v1
 ```
 
-`remote.py` reads `KAGGLE_API_TOKEN` from ignored `.env` without printing it. The
-token is never uploaded into the private dataset, kernel source or output.
-Download directories are ignored. Check manifests, `SUCCESS.json`, 500 meta rows,
-`verify.json`, and both hidden-array shapes before importing into `pipeline/out`.
-Do not overwrite existing local runs or regenerate just because download was delayed.
+`remote.py` читает `KAGGLE_API_TOKEN` из игнорируемого `.env`, не выводя его.
+Токен не загружается в приватный датасет, исходники сессии или выходы.
+Каталоги скачивания игнорируются. До импорта в `pipeline/out` проверьте манифесты,
+`SUCCESS.json`, 500 строк метаданных, `verify.json` и формы обоих массивов состояний.
+Не перезаписывайте существующие локальные прогоны и не запускайте генерацию
+повторно только из-за задержки скачивания.
 
-For a future explicitly authorized new run, `prepare.py` creates new timestamped
-payloads under `_build/`; it does not submit anything. Installed CLI for this
-submission: Kaggle 2.2.5 in `pipeline/.venv`.
+Для будущего явно разрешённого нового запуска `prepare.py` создаёт новые комплекты
+с временной меткой в `_build/`; сам скрипт ничего не отправляет. Установленный
+клиент командной строки для этой отправки: Kaggle 2.2.5 в `pipeline/.venv`.
 
-Example preparation (quota argument must come from a fresh authenticated check):
+Пример подготовки (значение квоты должно быть взято из свежей проверки с авторизацией):
 `python kaggle/hotpotqa_pair/prepare.py gemma12b gemma26b --quota-hours 28.16`.
-Exactly two distinct supported models and at least 16 remaining GPU-hours are
-required. Do not rerun preparation/submission merely to fetch finished results.
+Требуются ровно две разные поддерживаемые модели и не менее 16 оставшихся GPU-ч.
+Не запускайте подготовку или отправку повторно ради получения готовых результатов.

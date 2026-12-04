@@ -2457,6 +2457,100 @@
         "new_successful_requests": 25,
         "new_input_tokens": 47540
       }
+    },
+    "main_gemma12b_hotpotqa_kaggle_20261203t121026z": {
+      "kind": "main",
+      "family": "gemma4-12b",
+      "model": "Gemma-4-12B-It Q4_K_M",
+      "status": "valid",
+      "canonical": false,
+      "usable_for_analysis": true,
+      "prompt_regime": "default_bos",
+      "restriction": null,
+      "meta_rows": 500,
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "shape": [
+        500,
+        1,
+        3840
+      ],
+      "labels": {
+        "rows": 500,
+        "labeled": 500,
+        "null": 0,
+        "truncated": 0,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.626
+      },
+      "baseline_test_auroc": null,
+      "probe": null,
+      "probe_status": "separate_frozen_and_adapted_readout",
+      "verify": {
+        "status": "passed",
+        "fails": 0,
+        "warns": 0
+      },
+      "notes": "Byte-identical import of verified saved Kaggle outputs. Source-selected C layer, same 500 questions and fixed 300/199 split as local series; target-trained and unchanged source probes stored separately. Jev collection remains immutable; paired comparison uses those exact held-out answers.",
+      "evaluation": {
+        "kind": "hotpotqa_saved_kaggle",
+        "source_run": "main_gemma4_12b_v3",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      },
+      "transfer": null,
+      "holdout_readout": {
+        "directory": "hotpotqa_kaggle_readouts_v1/gemma12b",
+        "train_n": 300,
+        "lambda": 1000.0,
+        "planned_test": 199,
+        "test_n": 199,
+        "test_correct": 132,
+        "methods": {
+          "adapted": {
+            "auroc": 0.7294210764360018,
+            "retained": 100,
+            "wrong": 20
+          },
+          "frozen": {
+            "auroc": 0.5773405698778833,
+            "retained": 100,
+            "wrong": 28
+          }
+        }
+      },
+      "jev_comparison": {
+        "directory": "jev_hotpot_kaggle_comparison_v1/gemma12b",
+        "requested_model": "jev-1.13-free",
+        "n": 199,
+        "em_correct": 132,
+        "jev": {
+          "accepted": 100,
+          "wrong": 28,
+          "risk": 0.28,
+          "auroc": 0.5683514246947082
+        },
+        "paired": {
+          "risk_jev_minus_adapted": 0.08000000000000002,
+          "risk_delta_ci95": [
+            0.010000000000000009,
+            0.18
+          ],
+          "auroc_adapted_minus_jev": 0.16106965174129362,
+          "auroc_delta_ci95": [
+            0.058967770388066165,
+            0.2738956475470647
+          ]
+        },
+        "reused": 170,
+        "new_successful_requests": 29,
+        "new_input_tokens": 54262
+      }
     }
   },
   "pilots": {
@@ -3251,6 +3345,42 @@
       "evaluation": {
         "kind": "hotpotqa_saved_kaggle",
         "source_run": "main_nemotron3nano4b_v2",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      }
+    },
+    "pilot_gemma12b_hotpotqa_kaggle_20261203t121026z": {
+      "kind": "pilot",
+      "status": "valid",
+      "citable": false,
+      "prompt_regime": "default_bos",
+      "meta_rows": 200,
+      "shape": [
+        200,
+        1,
+        3840
+      ],
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "truncated": 0,
+      "labels": {
+        "rows": 200,
+        "labeled": 200,
+        "null": 0,
+        "truncated": 0,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.635
+      },
+      "probe_status": "not_run",
+      "notes": "Saved private Kaggle version /1; disjoint 200-question pilot, full verification and budget gate passed before main.",
+      "evaluation": {
+        "kind": "hotpotqa_saved_kaggle",
+        "source_run": "main_gemma4_12b_v3",
         "label_column": "hotpot_em",
         "required_splits": [
           "test"

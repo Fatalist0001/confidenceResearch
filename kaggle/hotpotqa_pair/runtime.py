@@ -170,9 +170,14 @@ def stage(src, kind):
     require(not target.exists(), 'refuse resume/overwrite of existing run')
     target.parent.mkdir(exist_ok=True)
     args = [BIN, '-m', MODEL, '--batch', src / (kind + '.jsonl'), '--out', target,
-            '--generate', '--max-new-tokens', '64', '--max-len', '8192',
-            '--layers', str(CONFIG['model']['layer']), '-ngl', '99', '-sm', 'layer', '-ts', '1,1']
-    elapsed, _ = command(args, WORK / (kind + '.log'), CONFIG['budget'][kind + '_timeout_s'])
+             '--generate', '--max-new-tokens', '64', '--max-len', '8192',
+             '--layers', str(CONFIG['model']['layer']), '-ngl', str(CONFIG['model'].get('gpu_layers', 99)),
+             '-sm', 'layer', '-ts', '1,1']
+    remaining = CONFIG['budget']['kernel_timeout_s'] - (time.monotonic() - START)
+    timeout = min(CONFIG['budget'][kind + '_timeout_s'],
+                  remaining - CONFIG['budget'].get('archive_reserve_s', 300))
+    require(timeout > 0, 'not enough session time to start ' + kind + ' and save outputs')
+    elapsed, _ = command(args, WORK / (kind + '.log'), timeout)
     cfg = hp.read_json(target / 'config.json')
     meta = hp.read_jsonl(target / 'meta.jsonl')
     questions = hp.read_jsonl(src / (kind + '.questions.jsonl'))
@@ -218,7 +223,9 @@ def run():
     src = setup()
     prompts(src)
     write(WORK / 'profiles.json', {'defaults': {}, 'profiles': {CONFIG['name']: {
-        'pilot_gate': {'max_estimated_hours': CONFIG['budget']['max_main_hours']},
+        'pilot_gate': {'max_estimated_hours': CONFIG['budget']['max_main_hours']
+                       if CONFIG['budget']['max_main_hours'] is not None
+                       else CONFIG['budget']['kernel_timeout_s'] / 3600},
         'evaluation': {'label_column': 'hotpot_em', 'expected_rows': {'pilot': 200, 'main': 500}},
     }}})
     shutil.copyfile(src / 'series-protocol.json', WORK / 'reference-series-protocol.json')
@@ -226,11 +233,16 @@ def run():
         shutil.copyfile(src / name, WORK / name)
     pilot = stage(src, 'pilot')
     archive('pilot')
-    require(pilot['projected_main_hours'] <= CONFIG['budget']['max_main_hours'], 'pilot too slow; full run not authorized by budget')
-    require(time.monotonic() - START + pilot['projected_main_hours'] * 3600 + 300 < CONFIG['budget']['kernel_timeout_s'],
+    limit = CONFIG['budget']['max_main_hours']
+    require(limit is None or pilot['projected_main_hours'] <= limit,
+            'pilot too slow; full run not authorized by budget')
+    require(time.monotonic() - START + pilot['projected_main_hours'] * 3600
+            + CONFIG['budget'].get('archive_reserve_s', 300) < CONFIG['budget']['kernel_timeout_s'],
             'not enough session time for main and final save')
     write(WORK / 'main-authorization.json', {'pilot_passed': True, 'projected_main_hours': pilot['projected_main_hours'],
           'max_main_hours': CONFIG['budget']['max_main_hours'], 'quota_before_hours': CONFIG['budget']['quota_before_hours'],
+          'gpu_layers': CONFIG['model'].get('gpu_layers', 99),
+          'kernel_timeout_s': CONFIG['budget']['kernel_timeout_s'],
           'user_authorized_conditional_main': True, 'jev_called': False})
     main = stage(src, 'main')
     write(WORK / 'SUCCESS.json', {'pilot': pilot, 'main': main, 'tag': CONFIG['tag'], 'jev_called': False})

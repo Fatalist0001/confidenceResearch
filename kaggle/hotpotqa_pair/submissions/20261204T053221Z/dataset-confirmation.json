@@ -1,0 +1,8 @@
+{
+  "dataset": "odinodinodin/hs-hotpot-pair-20261204t053221z",
+  "status": "ready",
+  "private": true,
+  "quota_before_gpu_hours": 26.32,
+  "worst_case_gpu_hours": 24,
+  "checked_date": "2026-12-04"
+}

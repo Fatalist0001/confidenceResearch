@@ -1,0 +1,17 @@
+{
+  "id": "odinodinodin/hotpotqa-yandex8b-20261204t053221z",
+  "title": "HotpotQA yandex8b 20261204T053221Z",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "odinodinodin/hs-hotpot-pair-20261204t053221z"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

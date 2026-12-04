@@ -1,15 +1,15 @@
 # Gemma 4 12B: первый валидный полный прогон
 
-Kaggle kernel v5 (`odinodinodin/hs-gemma4-12b`), 2 x Tesla T4, llama.cpp
+Сессия Kaggle v5 (`odinodinodin/hs-gemma4-12b`), 2 x Tesla T4, llama.cpp
 `d4cff114c` с исправлением ведущего BOS в `llama-hidden-states`.
 
 - easy8: 7/8 (ошибка: `Ballo in Maschera` -> `Wolfgang Amadeus Mozart` вместо Verdi);
 - пилот 40: 40/40, 0 обрезок, 0 мета-текста, 0 `<|channel>`, средний ответ 9.9 символа;
-- полный: 6000/6000, 21 `truncated`, 16 retokenize mismatch;
-- main: 2012.1 s, 2.98 ex/s; вся GPU-сессия 61.1 мин, включая сборку 1526.5 s;
+- полный: 6000/6000, 21 `truncated`, 16 несовпадений повторной токенизации;
+- основной прогон: 2012.1 с, 2.98 примера/с; вся GPU-сессия 61.1 мин, включая сборку 1526.5 с;
 - массивы `[6000, 48, 3840]` f16, по 2109.4 MiB;
 - strict 3432/5979 = 0.574; `filtered_b` 3417/5979 = 0.572;
-- baseline test AUROC: logprob 0.813, entropy 0.826;
+- тестовый AUROC базовых сигналов: logprob 0.813, энтропия 0.826;
 - `verify_run.py --full --input data/main.jsonl`: 0 ошибок, 0 предупреждений.
 
 В 2 завершённых ответах есть `<|channel>thought`, ещё один ответ содержит обычное слово

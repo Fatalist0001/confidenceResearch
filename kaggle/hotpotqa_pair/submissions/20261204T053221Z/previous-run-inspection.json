@@ -1,0 +1,49 @@
+[
+  {
+    "name": "gemma12b",
+    "version": "odinodinodin/hotpotqa-gemma12b-20261203t121026z/1",
+    "kaggle_status": "COMPLETE",
+    "archive_sha256": "86c48c678e01d62205ae5933c8f216ae094814a25072dbaba850917d9a05872a",
+    "manifest_sha256": "b75f1db20a14317586f923685ae3a5cc84d499fa267a3a0f4c2d74623215ff5b",
+    "all_manifest_files_verified": true,
+    "manifest_files": 43,
+    "success": true,
+    "stages": {
+      "pilot": {
+        "rows": 200,
+        "em_correct": 127,
+        "elapsed_s": 892.3582675159998,
+        "verify_fails": 0,
+        "verify_warns": 0,
+        "gate_passed": true,
+        "arrays_verified": true
+      },
+      "main": {
+        "rows": 500,
+        "em_correct": 313,
+        "elapsed_s": 2161.562832671,
+        "verify_fails": 0,
+        "verify_warns": 0,
+        "gate_passed": true,
+        "arrays_verified": true
+      }
+    }
+  },
+  {
+    "name": "gemma26b",
+    "version": "odinodinodin/hotpotqa-gemma26b-20261203t121026z/1",
+    "kaggle_status": "COMPLETE",
+    "archive_sha256": "7a86ede2269ee8658f1a0c26f3ac4c40faf3e823f230e6aab9e95e9ec4cc31ba",
+    "manifest_sha256": "e64aa503cdc7503bb9e52ba1540365ef4f5a64f4e5a3777ae5ed70903d1cc90c",
+    "all_manifest_files_verified": true,
+    "manifest_files": 20,
+    "success": false,
+    "failure": {
+      "error": "command failed or timed out: pilot.log",
+      "traceback": "Traceback (most recent call last):\n  File \"/kaggle/src/script.py\", line 241, in <module>\n    run()\n    ~~~^^\n  File \"/kaggle/src/script.py\", line 227, in run\n    pilot = stage(src, 'pilot')\n  File \"/kaggle/src/script.py\", line 175, in stage\n    elapsed, _ = command(args, WORK / (kind + '.log'), CONFIG['budget'][kind + '_timeout_s'])\n                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/src/script.py\", line 66, in command\n    require(code == 0, 'command failed or timed out: ' + log.name)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/src/script.py\", line 47, in require\n    raise RuntimeError(message)\nRuntimeError: command failed or timed out: pilot.log\n",
+      "tag": "gemma26b_hotpotqa_kaggle_20261203t121026z",
+      "elapsed_s": 1945.6278272820002
+    },
+    "pilot_log": "0.01.147.170 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort\n0.01.577.385 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden\n0.01.577.443 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden\n0.01.577.459 W load: control-looking token:      1 '<eos>' was not control-type; this is probably a bug in the model. its type will be overridden\n0.01.584.323 W load: '</s>' is a normal token here, removing it from EOG list\n1.10.859.882 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 9921.25 MiB on device 1: cudaMalloc failed: out of memory\n1.10.859.895 E ggml_gallocr_reserve_n_impl: failed to allocate CUDA1 buffer of size 10403184640\n1.10.859.897 E graph_reserve: failed to allocate compute buffers\n1.10.859.904 W sched_reserve: compute buffer allocation failed, retrying without pipeline parallelism\n1.11.041.717 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 8544.00 MiB on device 1: cudaMalloc failed: out of memory\n1.11.041.726 E ggml_gallocr_reserve_n_impl: failed to allocate CUDA1 buffer of size 8959033344\n1.11.041.728 E graph_reserve: failed to allocate compute buffers\n1.11.054.065 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers\n1.11.054.078 E run_batch : failed to create context\n"
+  }
+]

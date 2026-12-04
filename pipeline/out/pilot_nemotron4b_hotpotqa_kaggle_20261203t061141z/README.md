@@ -1,9 +1,10 @@
-# Nemotron 3 Nano 4B: saved Kaggle HotpotQA technical pilot
+# Nemotron 3 Nano 4B: сохранённый технический пилот HotpotQA на Kaggle
 
-200 disjoint pilot questions, C/20, arrays `[200,1,3136]`, full verify 0/0 and
-passed quality/budget gates. Wall time: 358.3 seconds. This pilot authorized the
-matching main run; it is not a held-out quality estimate for the adapted probe.
-Original files imported byte-for-byte from saved version
-`odinodinodin/hotpotqa-nemotron4b-20261203t061141z/1` after SHA-256 verification.
-Source summaries and main authorization: `../kaggle_hotpotqa_provenance_v1/nemotron4b/`.
-Protocol: `../../../docs/HOTPOTQA-KAGGLE-JEV.md`.
+200 пилотных вопросов без пересечения с основной выборкой, C/20, массивы
+`[200,1,3136]`, полная проверка: 0 ошибок / 0 предупреждений; гейты качества
+и бюджета пройдены. Полное время: 358.3 с. Пилот разрешил соответствующий
+основной прогон; оценкой качества адаптированной пробы на отложенных данных он не является.
+Исходные файлы побайтово импортированы из сохранённой версии
+`odinodinodin/hotpotqa-nemotron4b-20261203t061141z/1` после проверки SHA-256.
+Исходные сводки и разрешение основного прогона: `../kaggle_hotpotqa_provenance_v1/nemotron4b/`.
+Протокол: `../../../docs/HOTPOTQA-KAGGLE-JEV.md`.

@@ -1,13 +1,13 @@
-# Invalid LFM3 diagnostic input
+# Невалидный диагностический вход LFM3
 
-This is not a 20-question result. `pipeline/data/diag_lfm3_sampler20.jsonl` used
-literal backslash-n separators instead of physical JSONL newlines. The extractor
-received only one example; `config.json` and `meta.jsonl` confirm N=1.
+Это не результат на 20 вопросах. В `pipeline/data/diag_lfm3_sampler20.jsonl`
+использованы буквальные разделители `\n` вместо настоящих переводов строк JSONL.
+Извлекатель получил только один пример; `config.json` и `meta.jsonl` подтверждают N=1.
 
-The configured answer budget was 256 and sampling was `common_sampler`, but the
-single untruncated answer says nothing about completion on the intended 20 rows.
-Do not quote it as 0/20 truncated.
+Бюджет ответа равнялся 256, применялся `common_sampler`, но единственный
+необрезанный ответ ничего не говорит о завершённости на запланированных 20 строках.
+Нельзя цитировать результат как «0/20 обрезанных».
 
-The corrected input is `pipeline/data/diag_lfm3_sampler20_v2.jsonl`; its separate
-output directory is `diag_lfm3_sampler20_n256_v2`. Keep this original input and
-output unchanged as evidence.
+Исправленный вход — `pipeline/data/diag_lfm3_sampler20_v2.jsonl`, его отдельный
+выходной каталог — `diag_lfm3_sampler20_n256_v2`. Исходные вход и выход этого
+невалидного прогона сохраняются без изменений как свидетельство инцидента.

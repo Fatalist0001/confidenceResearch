@@ -5,7 +5,7 @@ import runpy
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -61,6 +61,52 @@ class KaggleHotpotPairTests(unittest.TestCase):
             self.assertTrue(auth['pilot_passed'])
             self.assertFalse(auth['jev_called'])
             self.assertTrue((Path(d) / 'SUCCESS.json').is_file())
+
+    def test_offload_run_over_two_hours_fits_session_budget(self):
+        with tempfile.TemporaryDirectory() as d:
+            g = self.runtime(d)
+            g['CONFIG']['budget'].update(max_main_hours=None, kernel_timeout_s=32400)
+            g['CONFIG']['model']['gpu_layers'] = 18
+            g['stage'] = Mock(side_effect=[{'projected_main_hours': 5.0}, {'rows': 500}])
+            with patch.object(g['time'], 'monotonic', return_value=g['START'] + 8000):
+                g['run']()
+            self.assertEqual([c.args[1] for c in g['stage'].call_args_list], ['pilot', 'main'])
+            auth = json.loads((Path(d) / 'main-authorization.json').read_bytes())
+            self.assertIsNone(auth['max_main_hours'])
+            self.assertEqual(auth['gpu_layers'], 18)
+
+    def test_no_main_limit_still_preserves_session_save_budget(self):
+        with tempfile.TemporaryDirectory() as d:
+            g = self.runtime(d)
+            g['CONFIG']['budget'].update(max_main_hours=None, kernel_timeout_s=32400)
+            g['stage'] = Mock(return_value={'projected_main_hours': 7.0})
+            with patch.object(g['time'], 'monotonic', return_value=g['START'] + 8000):
+                with self.assertRaisesRegex(RuntimeError, 'not enough session time'):
+                    g['run']()
+            self.assertEqual([c.args[1] for c in g['stage'].call_args_list], ['pilot'])
+            g['archive'].assert_called_once_with('pilot')
+            self.assertFalse((Path(d) / 'main-authorization.json').exists())
+
+    def test_offload_changes_gpu_layers_but_keeps_single_ubatch_protocol(self):
+        with tempfile.TemporaryDirectory() as d:
+            g = self.runtime(d)
+            g['CONFIG']['model'].update(layer=16, gpu_layers=18)
+            g['CONFIG']['budget'].update(pilot_timeout_s=10800, kernel_timeout_s=32400)
+            g['command'] = Mock(side_effect=RuntimeError('captured command'))
+            with patch.object(g['time'], 'monotonic', return_value=g['START'] + 1000):
+                with self.assertRaisesRegex(RuntimeError, 'captured command'):
+                    g['stage'](Path(d) / 'input', 'pilot')
+            args, _, timeout = g['command'].call_args.args
+            self.assertEqual(args[args.index('-ngl') + 1], '18')
+            self.assertEqual(args[args.index('--max-len') + 1], '8192')
+            self.assertNotIn('-b', args)
+            self.assertNotIn('-ub', args)
+            self.assertEqual(timeout, 10800)
+
+    def test_extended_pair_budget_requires_twenty_four_gpu_hours(self):
+        prepare = runpy.run_path(str(ROOT / 'kaggle/hotpotqa_pair/prepare.py'))['prepare']
+        with self.assertRaisesRegex(ValueError, '24 GPU-hour'):
+            prepare(('gemma26b', 'yandex8b'), quota_hours=23.99)
 
     def test_archive_contains_arrays_and_hashes_but_no_recursive_zip(self):
         with tempfile.TemporaryDirectory() as d:

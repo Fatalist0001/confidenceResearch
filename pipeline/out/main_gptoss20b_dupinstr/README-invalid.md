@@ -1,20 +1,18 @@
-# Invalid run: duplicated instruction in the prompt
+# Невалидный прогон: дублирование инструкции в промпте
 
-Status: **invalid. Do not cite any number from this directory.**
+Статус: **invalid. Никакие числа из этого каталога цитировать нельзя.**
 
-This directory was produced on 2026-10-22 with the first gpt-oss-20b input. The
-instruction `Answer with just the answer, no explanation.` was already part of
-every `question` in `data/main.jsonl`, and `pipeline/make_gptoss_prompt.py` added
-it a second time inside the harmony prompt. The model saw it twice.
+Каталог создан 2026-10-22 с первым входом gpt-oss-20b. Инструкция
+`Answer with just the answer, no explanation.` уже содержалась в каждом
+`question` файла `data/main.jsonl`, а `pipeline/make_gptoss_prompt.py` добавил
+её повторно в промпт harmony. Модель видела инструкцию дважды.
 
-Why this matters more than the numbers look: the probe, the baseline and the
-labels in this directory are complete and plausible (they were computed before
-anyone noticed the duplicate), so anything that reads `probe.json` from here will
-produce a real-looking result for a prompt that was never intended.
+Проба, базовые сигналы и метки в этом каталоге полны и правдоподобны: их вычислили
+до обнаружения дубликата. Поэтому чтение `probe.json` отсюда даёт внешне корректный
+результат для промпта, который не соответствовал запланированному протоколу.
 
-The valid replacement is `pipeline/out/main_gptoss20b_v2`
-(`probe_status: complete` in `RUNS.json`).
+Валидная замена — `pipeline/out/main_gptoss20b_v2`
+(`probe_status: complete` в `RUNS.json`).
 
-Files are kept as evidence of the incident. They are not regenerated and not
-deleted: see `docs/history/AGENTS-full-2026-11-02.md`, section
-"Инцидент 2026-10-22".
+Файлы сохраняются как свидетельство инцидента, не перегенерируются и не удаляются:
+см. `docs/history/AGENTS-full-2026-11-02.md`, раздел «Инцидент 2026-10-22».

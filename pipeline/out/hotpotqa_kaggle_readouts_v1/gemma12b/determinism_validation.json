@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "repeated_fit_matches": true,
+  "weights_mu_sd_array_equal": true,
+  "lambda": 1000.0,
+  "test_n": 199,
+  "model_sha256": "94d08659815b09a3613fbceb330ea83d432d3844b9d8d31b131fd6f924152075",
+  "scores_sha256": "dbaab9e4f6bc87b0ffd2b8a5535c6370ce3e2a66c445f283b32d35bff2b86afb",
+  "note": "Повторное обучение по тому же фиксированному протоколу точно воспроизвело веса, стандартизацию и тестовые оценки; исходные артефакты сохранены."
+}

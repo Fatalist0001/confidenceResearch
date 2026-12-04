@@ -1,9 +1,10 @@
-# Qwen3.5-9B: saved Kaggle HotpotQA technical pilot
+# Qwen3.5-9B: сохранённый технический пилот HotpotQA на Kaggle
 
-200 disjoint pilot questions, C/16, arrays `[200,1,4096]`, full verify 0/0 and
-passed quality/budget gates. Wall time: 640.8 seconds. This pilot authorized the
-matching main run; it is not a held-out quality estimate for the adapted probe.
-Original files imported byte-for-byte from saved version
-`odinodinodin/hotpotqa-qwen9b-20261203t061141z/1` after SHA-256 verification.
-Source summaries and main authorization: `../kaggle_hotpotqa_provenance_v1/qwen9b/`.
-Protocol: `../../../docs/HOTPOTQA-KAGGLE-JEV.md`.
+200 пилотных вопросов без пересечения с основной выборкой, C/16, массивы
+`[200,1,4096]`, полная проверка: 0 ошибок / 0 предупреждений; гейты качества
+и бюджета пройдены. Полное время: 640.8 с. Пилот разрешил соответствующий
+основной прогон; оценкой качества адаптированной пробы на отложенных данных он не является.
+Исходные файлы побайтово импортированы из сохранённой версии
+`odinodinodin/hotpotqa-qwen9b-20261203t061141z/1` после проверки SHA-256.
+Исходные сводки и разрешение основного прогона: `../kaggle_hotpotqa_provenance_v1/qwen9b/`.
+Протокол: `../../../docs/HOTPOTQA-KAGGLE-JEV.md`.

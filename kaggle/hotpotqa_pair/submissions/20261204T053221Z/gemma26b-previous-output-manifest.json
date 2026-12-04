@@ -1,0 +1,82 @@
+{
+  "FAILURE.json": {
+    "bytes": 941,
+    "sha256": "6b3deecca0ba858f028f2f30bdf2b5fd17abb6c992d8d5043a18fe76d520516f"
+  },
+  "anchor-protocol.json": {
+    "bytes": 37067,
+    "sha256": "f0f1f88cfc277247d97c37f2acf8ec8c0728a7b85a9121e8c9fcbf5d830d0657"
+  },
+  "build.log": {
+    "bytes": 27089,
+    "sha256": "2657a6c996885b046d689bbdaa4a201998d4fe48ba71a366229a1f1cac651977"
+  },
+  "configure.log": {
+    "bytes": 2819,
+    "sha256": "a9ea6b60cf7acdd72c4a504dd9ea6b3c338a0f05f525aa209e481f5917af708a"
+  },
+  "download-model.log": {
+    "bytes": 10667,
+    "sha256": "e89705a52b98eaae3767c00c09c13a02ffdd0d330c63d6d937283c8bdce1bef2"
+  },
+  "download-source.log": {
+    "bytes": 712,
+    "sha256": "ce36088477eec38d8789931c362592b037488b783e4bcd512d7d5695a8b22a31"
+  },
+  "execution-config.json": {
+    "bytes": 4232,
+    "sha256": "239108aa06df6c04ec307609628e7ab32e69e4102a936e713f9c5f8325110db8"
+  },
+  "gpu-info.json": {
+    "bytes": 56,
+    "sha256": "79b91ad7bf764b84412c9433bafebea4537e8470fd92ec5756678e5a24ca30c7"
+  },
+  "main.tokens.jsonl": {
+    "bytes": 65258,
+    "sha256": "44b814e762ae05968284b90fbf11a7d890023f8c043ae8edd5c7aa72a2c1c9a4"
+  },
+  "main.tokens.stderr.log": {
+    "bytes": 526,
+    "sha256": "cf7831838175ce84d0778855d3ec6d4b3fd187bfba148368f15af6c6f3c652b1"
+  },
+  "pilot.log": {
+    "bytes": 1491,
+    "sha256": "86b2aa9cf7bbada8465717e5b5987d33e9b6f0a34a0a1e7e65a86fe0e81426e1"
+  },
+  "pilot.tokens.jsonl": {
+    "bytes": 29851,
+    "sha256": "0e18ce1f6ec6a1295a75b8b0ba003546083f29ae6142702119fcd392cef8ea72"
+  },
+  "pilot.tokens.stderr.log": {
+    "bytes": 526,
+    "sha256": "c8fc98f90e0e6bbc31646f99d9aa1e8b2177ed3053f6e4a0c83f0c895754b510"
+  },
+  "profiles.json": {
+    "bytes": 282,
+    "sha256": "70155649e151ed2fdc8faab56b19eeadcfa7195d8dc383789384d9d1693c0ddb"
+  },
+  "prompt-check.json": {
+    "bytes": 586,
+    "sha256": "f1428e9ead747a095d6f243a5c245a5cd554fdd686bf0e84ae65277a95c5422f"
+  },
+  "reference-series-protocol.json": {
+    "bytes": 65602,
+    "sha256": "f22232207f4ad3624d5c9526395763f922111c53a9a1f5990ca18be1cdc2996b"
+  },
+  "source-manifest.json": {
+    "bytes": 2990,
+    "sha256": "18c44fcbb808ff70941e9680a51ea515c2a9589bc99b703af318d5b166774be4"
+  },
+  "split-reference.json": {
+    "bytes": 44773,
+    "sha256": "f7a7e1baf11caaccd4c34f12b0842720580dd53d16633372e7d5f6adfda6a948"
+  },
+  "unpack.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "version.log": {
+    "bytes": 90,
+    "sha256": "1492b9a596626d95cd89cddd7b14f7de962c3b0a4cf4fc465d7cc49068bc78e0"
+  }
+}

@@ -1,18 +1,19 @@
-# Qwen3.5-9B: saved Kaggle HotpotQA main
+# Qwen3.5-9B: сохранённый основной прогон HotpotQA на Kaggle
 
-Source: private saved version `odinodinodin/hotpotqa-qwen9b-20261203t061141z/1`.
-Imported byte-for-byte from its verified final ZIP; no regeneration or resume.
-500 rows, 311 official EM-correct, C/16, arrays `[500,1,4096]`, full verify 0/0.
-Wall time for main: 1572.2 seconds. Two truncated train candidates are excluded
-from the downstream readout; all 199 fixed test candidates remain eligible.
+Источник: приватная сохранённая версия `odinodinodin/hotpotqa-qwen9b-20261203t061141z/1`.
+Побайтовый импорт из проверенного итогового ZIP, без повторной генерации и возобновления.
+500 строк, 311 правильных по официальной EM, C/16, массивы `[500,1,4096]`,
+полная проверка: 0 ошибок / 0 предупреждений. Полное время основного прогона:
+1572.2 с. Два обрезанных обучающих ответа исключены из последующего обучения
+пробы; все 199 фиксированных тестовых ответов пригодны.
 
-The original metadata labels all 500 rows `test` for dataset evaluation. Readout
-train/test assignments are defined separately by the pre-generation fixed split.
-No fitting outputs or synthetic runner record were added to this directory.
+В исходных метаданных все 500 строк помечены `test` для оценки датасета. Разбиение
+для обучения и тестирования пробы задано отдельно и зафиксировано до генерации.
+Результаты обучения и искусственно созданная запись раннера в этот каталог не добавлялись.
 
-- Provenance: `../kaggle_hotpotqa_provenance_v1/qwen9b/`.
-- Adapted/frozen readout: `../hotpotqa_kaggle_readouts_v1/qwen9b/`.
-- Paired Jev comparison: `../jev_hotpot_kaggle_comparison_v1/qwen9b/`.
-- Protocol: `../../../docs/HOTPOTQA-KAGGLE-JEV.md`.
+- Происхождение: `../kaggle_hotpotqa_provenance_v1/qwen9b/`.
+- Адаптированная/замороженная проба: `../hotpotqa_kaggle_readouts_v1/qwen9b/`.
+- Парное сравнение с Jev: `../jev_hotpot_kaggle_comparison_v1/qwen9b/`.
+- Протокол: `../../../docs/HOTPOTQA-KAGGLE-JEV.md`.
 
-Heavy arrays stay on disk and in the saved Kaggle outputs, outside git.
+Тяжёлые массивы хранятся на диске и в сохранённых выходах Kaggle, вне git.

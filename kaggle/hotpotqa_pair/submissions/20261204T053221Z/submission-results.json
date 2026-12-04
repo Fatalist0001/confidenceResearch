@@ -1,0 +1,18 @@
+[
+  {
+    "name": "gemma26b",
+    "kernel": "odinodinodin/hotpotqa-gemma26b-20261204t053221z",
+    "timeout_s": 32400,
+    "returncode": 0,
+    "stdout": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/odinodinodin/hotpotqa-gemma26b-20261204t053221z\n",
+    "stderr": ""
+  },
+  {
+    "name": "yandex8b",
+    "kernel": "odinodinodin/hotpotqa-yandex8b-20261204t053221z",
+    "timeout_s": 10800,
+    "returncode": 0,
+    "stdout": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/odinodinodin/hotpotqa-yandex8b-20261204t053221z\n",
+    "stderr": ""
+  }
+]

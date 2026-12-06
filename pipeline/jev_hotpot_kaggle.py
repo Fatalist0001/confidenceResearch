@@ -23,7 +23,20 @@ j = series.j
 OUT = hp.PIPELINE / 'out/jev_hotpot_kaggle_v1'
 STAMP = '20261203t061141z'
 SOURCES = {'qwen9b': 'main_qwen35_9b_q4', 'nemotron4b': 'main_nemotron3nano4b_v2',
-           'gemma12b': 'main_gemma4_12b_v3', 'yandex8b': 'main_yandexgpt5lite8b_q4'}
+           'gemma12b': 'main_gemma4_12b_v3', 'yandex8b': 'main_yandexgpt5lite8b_q4',
+           'gptoss20b': 'main_gptoss20b_v2', 'gemma26b': 'main_gemma4_26b_a4b_udq4km',
+           'lfm12b': 'main_lfm25_1p2b_instruct_q4',
+           'lfm12bthinking': 'main_lfm25_1p2b_thinking_r32_q4_v2',
+           'lfm26b': 'main_lfm25_2p6b_q4_final'}
+ARCHIVES = {'qwen9b': ('jev-import-qwen9b-v1', STAMP),
+            'nemotron4b': ('jev-import-nemotron4b-v1', STAMP),
+            'gemma12b': ('recovery-gemma12b-v1-20261204t053221z', '20261203t121026z'),
+            'yandex8b': ('check-yandex8b-20261204T065855Z', '20261204t053221z'),
+            'gptoss20b': ('jev-import-gptoss20b-retry-v1', '20261204t084526z'),
+            'gemma26b': ('check-gemma26b-20261204T075500Z', '20261204t053221z'),
+            'lfm12b': ('check-lfm12b-20261205-v1', '20261205t123422z'),
+            'lfm12bthinking': ('check-lfm12bthinking-20261205-v1', '20261205t123422z'),
+            'lfm26b': ('check-lfm26b-20261206-v1', '20261205t123423z')}
 
 
 def digest(data):
@@ -49,17 +62,80 @@ def verify_archive(archive, external_manifest):
 
 def archive_paths(name):
     """Locate the immutable saved version shared by judge and readout checks."""
-    hp.require(name in SOURCES, 'unsupported saved Kaggle model')
-    directory = hp.ROOT / 'kaggle/hotpotqa_pair/out' / ('jev-import-' + name + '-v1')
-    stamp = STAMP
-    if name == 'gemma12b':
-        stamp = '20261203t121026z'
-        directory = hp.ROOT / 'kaggle/hotpotqa_pair/out/recovery-gemma12b-v1-20261204t053221z'
-    elif name == 'yandex8b':
-        stamp = '20261204t053221z'
-        directory = hp.ROOT / 'kaggle/hotpotqa_pair/out/check-yandex8b-20261204T065855Z'
+    hp.require(name in ARCHIVES, 'unsupported saved Kaggle model')
+    directory_name, stamp = ARCHIVES[name]
+    directory = hp.ROOT / 'kaggle/hotpotqa_pair/out' / directory_name
     archive = directory / ('hotpotqa-' + name + '_hotpotqa_kaggle_' + stamp + '-final.zip')
     return archive, directory / 'output-manifest-final.json', stamp
+
+
+def final_prompt_rows(inputs, reasoning, budget):
+    """Rebuild lfm_reasoning.build_final_prompts in memory for verification."""
+    import lfm_reasoning as lr
+    lr.align_rows(inputs, reasoning, 'questions', 'reasoning')
+    rows = []
+    for question_row, meta in zip(inputs, reasoning):
+        original_question = question_row.get('question') or ''
+        hp.require(original_question.count(lr.INSTRUCTION) == 1, 'source instruction count is not one')
+        hp.require(meta.get('status') == 'ok' and meta.get('generated'), 'reasoning generation failed')
+        text = meta.get('answer') or ''
+        natural_close = '</think>' in text
+        if natural_close:
+            text = text.split('</think>', 1)[0]
+        if not text.lstrip().startswith('<think>'):
+            text = '<think>\n' + text
+        text = text.rstrip()
+        prompt = lr.render_lfm_prompt(original_question) + text + '\n</think>\nFinal answer:'
+        row = dict(question_row)
+        row.update(original_question=original_question, question=prompt, reasoning=text,
+                   reasoning_budget=budget, reasoning_n_tokens=lr.reasoning_token_count(meta),
+                   reasoning_closed_naturally=natural_close,
+                   reasoning_source_truncated=bool(meta.get('truncated')))
+        rows.append(row)
+    return rows
+
+
+def generation_inputs(name, kind, files, inputs, config):
+    """Verify rendered model input while keeping the original evidence for Jev."""
+    model = config['model']
+    lines = lambda path: [json.loads(v) for v in files[path].splitlines() if v.strip()]
+    if name == 'gptoss20b':
+        import make_gptoss_prompt as builder
+        hp.require(model['no_template'] and model['gpu_layers'] == 11 and model['batch_rows'] == 8
+                   and model['prompt_date'] == '2026-10-21' and model['context_size'] == 65536,
+                   'gpt-oss generation flags/context changed')
+        hp.require(config['manifest']['files']['make_gptoss_prompt.py']['sha256'] == hp.sha256(builder.__file__),
+                   'Harmony builder changed')
+        prefix = builder.PREFIX.format(system=builder.SYSTEM_TEMPLATE.format(date=model['prompt_date']))
+        expected = [dict(r, question=prefix + builder.strip_instruction(r['question']) + builder.SUFFIX) for r in inputs]
+        actual = lines(kind + '.harmony.jsonl')
+        hp.require(actual == expected and all(r['question'].count(hp.INSTRUCTION) == 1 for r in actual),
+                   'Harmony input differs from the original evidence/single final instruction')
+        return actual
+    if model.get('prompt_builder') == 'lfm_final':
+        import make_lfm_final_prompt as builder
+        hp.require(model.get('no_template') and model['prompt_builder'] == 'lfm_final',
+                   'LFM final generation flags changed')
+        hp.require(config['manifest']['files']['make_lfm_final_prompt.py']['sha256'] == hp.sha256(builder.__file__),
+                   'LFM final builder changed')
+        expected = [dict(r, question=builder.render(r['question'])) for r in inputs]
+        actual = lines(kind + '.lfm-final.jsonl')
+        hp.require(actual == expected, 'LFM final prompt differs from the original evidence')
+        return actual
+    if model.get('thinking_protocol'):
+        import lfm_reasoning as lr
+        hp.require(config['manifest']['files']['lfm_reasoning.py']['sha256'] == hp.sha256(lr.__file__),
+                   'LFM thinking protocol changed')
+        reasoning_prompts = [dict(r, question=lr.render_lfm_prompt(r['question'])) for r in inputs]
+        hp.require(lines(kind + '.reasoning-prompt.jsonl') == reasoning_prompts,
+                   'reasoning prompt differs from the original evidence')
+        reasoning = lines(kind + '-thinking/reasoning/meta.jsonl')
+        expected = final_prompt_rows(inputs, reasoning, 32)
+        hp.require(lines(kind + '-thinking/final-prompts.jsonl') == expected,
+                   'thinking final prompt differs from the saved reasoning')
+        return expected
+    hp.require(not model.get('no_template'), 'unsupported raw prompt regime')
+    return inputs
 
 
 def prepare(name):
@@ -101,14 +177,19 @@ def prepare(name):
                    [r['id'] for r in inputs] == anchor['stages'][kind]['ids'], 'incomplete/reordered generated rows')
         hp.require([r['row'] for r in meta] == list(range(n)) and all(r['split'] == 'test' and
                    r['dataset'] == 'hotpotqa' and r['status'] == 'ok' for r in meta), 'invalid rows/splits')
+        thinking = bool(model.get('thinking_protocol'))
         hp.require(cfg['layers'] == [model['layer']] and cfg['n_layers_selected'] == 1 and
                    cfg['n_layers'] == model['n_layers'] and cfg['n_embd'] == model['width'] and
-                   cfg['max_len'] == 8192 and cfg['max_new_tokens'] == 64 and cfg['generate'] and
-                   cfg['template'] and not cfg['thinking'] and cfg['sampling']['type'] == 'raw_argmax' and
+                   cfg['max_len'] == 8192 and cfg['max_new_tokens'] == 64 and
+                   cfg['generate'] is (not thinking) and
+                   cfg['template'] is (False if thinking or model.get('prompt_builder') == 'lfm_final'
+                                       else not model.get('no_template', False)) and
+                   not cfg['thinking'] and cfg['sampling']['type'] == 'raw_argmax' and
                    cfg['llama_cpp_commit'] == config['llama_short'] and cfg['llama_cpp_build'] == 12033,
                    'generation/runtime/layer drift')
-        tokens = lines(kind + '.tokens.jsonl')
-        hp.check_token_counts(tokens, inputs, add_bos=model['add_bos'], first_token=model['first_token'])
+        tokens = lines(kind + ('-thinking/final.tokens.jsonl' if thinking else '.tokens.jsonl'))
+        rendered_inputs = generation_inputs(name, kind, files, inputs, config)
+        hp.check_token_counts(tokens, rendered_inputs, add_bos=model['add_bos'], first_token=model['first_token'])
         hp.require(all(r['pos_a'] + 1 == t['n_prompt'] and r['pos_a'] <= r['pos_c'] == r['n_tokens'] - 1
                        and r['n_tokens'] <= 8192 for r, t in zip(meta, tokens)), 'state positions do not match rendered input')
         for point in ('a', 'c'):

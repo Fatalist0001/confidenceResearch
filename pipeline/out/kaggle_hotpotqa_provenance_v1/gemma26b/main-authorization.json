@@ -1,0 +1,10 @@
+{
+  "pilot_passed": true,
+  "projected_main_hours": 0.8686272704125001,
+  "max_main_hours": null,
+  "quota_before_hours": 26.32,
+  "gpu_layers": 18,
+  "kernel_timeout_s": 32400,
+  "user_authorized_conditional_main": true,
+  "jev_called": false
+}

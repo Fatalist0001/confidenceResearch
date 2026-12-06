@@ -1,0 +1,9 @@
+{
+  "dataset": "odinodinodin/hs-hotpot-pair-20261204t075622z",
+  "status": "ready",
+  "private": true,
+  "quota_before_hours": 23.56,
+  "new_kernel_max_gpu_hours": 4,
+  "existing_gptoss_reserve_gpu_hours": 5,
+  "combined_conservative_envelope": 9
+}

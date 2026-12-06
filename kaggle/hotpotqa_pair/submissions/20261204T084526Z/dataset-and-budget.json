@@ -1,0 +1,11 @@
+{
+  "dataset": "odinodinodin/hs-hotpot-pair-20261204t084526z",
+  "status": "ready",
+  "private": true,
+  "quota_before_hours": 23.05,
+  "new_kernel_max_gpu_hours": 5,
+  "existing_lfm_reserve_gpu_hours": 4,
+  "combined_conservative_envelope": 9,
+  "repairs_failed_run": "20261204T070651Z",
+  "context_size": 65536
+}

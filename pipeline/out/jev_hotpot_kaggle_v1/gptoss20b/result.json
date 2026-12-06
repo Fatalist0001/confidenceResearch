@@ -1,0 +1,20 @@
+{
+  "generator": "gptoss20b",
+  "n": 199,
+  "em_correct": 99,
+  "jev": {
+    "accepted": 100,
+    "wrong": 38,
+    "risk": 0.38,
+    "auroc": 0.6713636363636364
+  },
+  "requested_model": "jev-1.13-free",
+  "reported_models": [
+    "jev-1.13-free"
+  ],
+  "new_successful_requests": 90,
+  "reused": 109,
+  "new_input_tokens": 174686,
+  "raw_sha256": "cda4f815f49e95439069418c7e26516ec5c97795690c1d326c7f2105530cb4dd",
+  "protocol_sha256": "1d451f972aa9bd4c9b9294962117addc186278325108790e0b7a945736a95b7a"
+}

@@ -1,0 +1,7 @@
+{
+  "ref": "odinodinodin/hotpotqa-lfm26b-20261205t123423z/1",
+  "status": "QUEUED",
+  "experiment_success_confirmed": false,
+  "quota_before_hours": 28.73,
+  "max_gpu_hours": 4
+}

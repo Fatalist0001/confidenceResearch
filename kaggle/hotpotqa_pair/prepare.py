@@ -14,6 +14,37 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 BUILD = HERE / '_build'
 MODELS = {
+    'lfm12b': {
+        'repo': 'LiquidAI/LFM2.5-1.2B-Instruct-GGUF',
+        'file': 'LFM2.5-1.2B-Instruct-Q4_0.gguf',
+        'revision': '8ed288026e23958ad9dfa92d53ed773a8eee7125',
+        'sha256': '2ea801949d760cdf1a2cc04a54262c22c3c0c54f0769d57760c9adeb0e59233f',
+        'bytes': 695751488, 'source_run': 'main_lfm25_1p2b_instruct_q4',
+        'layer': 9, 'width': 2048, 'n_layers': 16, 'add_bos': True, 'first_token': 1,
+        'gpu_layers': 99, 'session_hours': 2,
+        'model_provenance': 'Размер и SHA-256 совпали с исходным локальным GGUF; BOS проверен локальным prompt dump.',
+    },
+    'lfm12bthinking': {
+        'repo': 'LiquidAI/LFM2.5-1.2B-Thinking-GGUF',
+        'file': 'LFM2.5-1.2B-Thinking-Q4_0.gguf',
+        'revision': 'b71945805f7d4d87dabd73e26098d44bcad6c35f',
+        'sha256': 'b7739ac36c81bb412f93127e5c3ec3af636bd52ef656ea8c4a88289bf9df5608',
+        'bytes': 695755392, 'source_run': 'main_lfm25_1p2b_thinking_r32_q4_v2',
+        'layer': 9, 'width': 2048, 'n_layers': 16, 'add_bos': True, 'first_token': 1,
+        'gpu_layers': 99, 'session_hours': 3, 'thinking_protocol': True,
+        'model_provenance': 'Размер и SHA-256 совпали с исходным локальным GGUF; фиксированный reasoning 32 / final 64 / replay, A после reasoning.',
+    },
+    'lfm26b': {
+        'repo': 'LiquidAI/LFM2.5-2.6B-GGUF',
+        'file': 'LFM2.5-2.6B-Q4_0.gguf',
+        'revision': 'e7caca5d835a3901a8e0d63e94009429bafafdfc',
+        'sha256': 'e1a61bf937bc60726e18626e97f7ee9bfd2574d95744c2ed909de98b78006fbe',
+        'bytes': 1593894912, 'source_run': 'main_lfm25_2p6b_q4_final',
+        'layer': 17, 'width': 2048, 'n_layers': 30, 'add_bos': True, 'first_token': 124894,
+        'gpu_layers': 99, 'session_hours': 2, 'no_template': True,
+        'prompt_builder': 'lfm_final',
+        'model_provenance': 'Размер и SHA-256 совпали с локальным GGUF исходного прогона; тот же commit/build llama.cpp, среда Kaggle отличается.',
+    },
     'gptoss20b': {
         'repo': 'lmstudio-community/gpt-oss-20b-GGUF',
         'file': 'gpt-oss-20b-MXFP4.gguf',
@@ -22,6 +53,7 @@ MODELS = {
         'bytes': 12109565632, 'source_run': 'main_gptoss20b_v2',
         'layer': 16, 'width': 2880, 'n_layers': 24, 'add_bos': False, 'first_token': 200006,
         'gpu_layers': 11, 'session_hours': 2.5, 'no_template': True, 'batch_rows': 8,
+        'context_size': 65536,
         'prompt_date': '2026-10-21',
         'model_provenance': 'Размер и SHA-256 совпали с локальным GGUF исходного прогона; среда llama.cpp отличается.',
     },
@@ -116,13 +148,18 @@ def prepare(names=('qwen9b', 'nemotron4b'), quota_hours=30.0, reserved_gpu_hours
         sources[name] = ROOT / 'pipeline' / name
     if 'gptoss20b' in selected:
         sources['make_gptoss_prompt.py'] = ROOT / 'pipeline/make_gptoss_prompt.py'
+    if 'lfm26b' in selected:
+        sources['make_lfm_final_prompt.py'] = ROOT / 'pipeline/make_lfm_final_prompt.py'
+    if 'lfm12bthinking' in selected:
+        sources['lfm_reasoning.py'] = ROOT / 'pipeline/lfm_reasoning.py'
+        sources['thinking-protocol.md'] = ROOT / 'docs/LFM25-THINKING-PROTOCOL.md'
     registry = json.loads((ROOT / 'RUNS.json').read_bytes())
     for name, m in selected.items():
         src = ROOT / 'pipeline/out' / m['source_run']
         c = json.loads((src / 'config.json').read_bytes())
         p = registry['main_runs'][m['source_run']]['probe']
         assert p['point'] == 'C' and p['layer_id'] == m['layer'] and c['n_embd'] == m['width']
-        if name in ('qwen9b', 'nemotron4b', 'yandex8b', 'gptoss20b'):
+        if name in ('qwen9b', 'nemotron4b', 'yandex8b', 'gptoss20b', 'lfm26b', 'lfm12b', 'lfm12bthinking'):
             assert Path(c['model']).stat().st_size == m['bytes'] and sha(c['model']) == m['sha256']
         else:
             # Historical Kaggle models live in their expired /tmp, not on this PC.

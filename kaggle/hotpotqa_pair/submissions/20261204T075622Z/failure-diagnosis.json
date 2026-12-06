@@ -1,0 +1,16 @@
+{
+  "ref": "odinodinodin/hotpotqa-lfm26b-20261204t075622z/1",
+  "experiment_success_confirmed": false,
+  "failure": "unexpected first prompt token",
+  "cause": "Incorrect expected BOS id 1; the pinned model vocabulary uses BOS id 124894",
+  "observed_add_bos": true,
+  "observed_bos_id": 124894,
+  "observed_first_token": 124894,
+  "local_prompt_dump_confirmed": true,
+  "manifest_files_verified": 14,
+  "generation_started": false,
+  "repair": "Set model first_token expectation to 124894; preserve tokenizer, model, cue and protocol",
+  "preserved_outputs": "kaggle/hotpotqa_pair/out/check-lfm26b-20261205-v1",
+  "jev_called": false,
+  "probe_fitted": false
+}

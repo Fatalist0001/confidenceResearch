@@ -1,0 +1,22 @@
+{
+  "ref": "odinodinodin/hotpotqa-lfm12b-20261205t123422z/1",
+  "experiment_success_confirmed": true,
+  "manifest_files_verified": 43,
+  "pilot_rows": 200,
+  "pilot_em_correct": 48,
+  "pilot_elapsed_s": 94.6889199289999,
+  "main_rows": 500,
+  "main_em_correct": 97,
+  "main_elapsed_s": 241.54552796099983,
+  "truncated": 0,
+  "eligible_heldout": 199,
+  "state_shapes": [[200, 1, 2048], [500, 1, 2048]],
+  "both_gates_passed": true,
+  "verify_fails": 0,
+  "submitted_configuration_and_cohort_validated": true,
+  "official_labels_reproduced": true,
+  "state_positions_and_bos_validated": true,
+  "jev_called": false,
+  "probe_fitted": false,
+  "analysis_deferred_by_user": true
+}

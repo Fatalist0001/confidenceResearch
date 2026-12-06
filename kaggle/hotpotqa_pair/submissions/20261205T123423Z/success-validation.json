@@ -1,0 +1,43 @@
+{
+  "ref": "odinodinodin/hotpotqa-lfm26b-20261205t123423z/1",
+  "experiment_success_confirmed": true,
+  "manifest_files_verified": 46,
+  "archive_sha256": "43bce91a6d5bab55df338afbfbcad038c305c49e89297b0de67ad002eff41aa1",
+  "stages": {
+    "pilot": {
+      "rows": 200,
+      "em_correct": 82,
+      "truncated": 3,
+      "primary_eligible": 197,
+      "elapsed_s": 195.28547687600008,
+      "verify_fails": 0,
+      "gate_passed": true,
+      "state_shape": [
+        200,
+        1,
+        2048
+      ]
+    },
+    "main": {
+      "rows": 500,
+      "em_correct": 194,
+      "truncated": 4,
+      "primary_eligible": 496,
+      "elapsed_s": 496.66138277000005,
+      "verify_fails": 0,
+      "gate_passed": true,
+      "state_shape": [
+        500,
+        1,
+        2048
+      ]
+    }
+  },
+  "jev_called": false,
+  "probe_fitted": false,
+  "analysis_deferred_by_user": true,
+  "eligible_heldout": 198,
+  "excluded_heldout_ids": [
+    "5a7613c15542994ccc9186bf"
+  ]
+}

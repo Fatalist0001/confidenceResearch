@@ -1,0 +1,122 @@
+{
+  "name": "gemma26b",
+  "tag": "gemma26b_hotpotqa_kaggle_20261204t053221z",
+  "model": {
+    "repo": "unsloth/gemma-4-26B-A4B-it-GGUF",
+    "file": "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
+    "revision": "c099eb48e663fd284577b04978a94ffccb261841",
+    "sha256": "f2c28b3dc4776931ac6f879e11f203dec637ea0f14267a86ec8f6165f63f293f",
+    "bytes": 16947541728,
+    "source_run": "main_gemma4_26b_a4b_udq4km",
+    "layer": 16,
+    "width": 2816,
+    "n_layers": 30,
+    "add_bos": true,
+    "first_token": 2,
+    "gpu_layers": 18,
+    "session_hours": 9,
+    "model_provenance": "Exact HF revision, size and SHA-256 inherited from the canonical Kaggle 26B-A4B source run."
+  },
+  "llama_commit": "785322d17f2d51e5185cf996a1f4e46d87640841",
+  "llama_short": "785322d17",
+  "llama_build": 12033,
+  "manifest": {
+    "schema_version": 1,
+    "files": {
+      "hidden-states.cpp": {
+        "bytes": 70675,
+        "sha256": "035929fdd98ec8fcf9075529ac89691807a404c073a4010d50e3bf67b0a4103f"
+      },
+      "hidden-states-CMakeLists.txt": {
+        "bytes": 724,
+        "sha256": "9494e66b6346f383e3e56643e8718cc50e4dd816767c9c9c2a4c9190884f1e8b"
+      },
+      "prompt_dump.cpp": {
+        "bytes": 6268,
+        "sha256": "d02f439373b3bd82d74b896c9308d74c2d68aec419ec20a1f39c2ae1256c0e39"
+      },
+      "examples-CMakeLists.txt": {
+        "bytes": 1086,
+        "sha256": "d5fc71bf0fb6cec550f9d84f4708203be54ec840aea56c50855f5821f5d0e8d1"
+      },
+      "anchor-protocol.json": {
+        "bytes": 37067,
+        "sha256": "f0f1f88cfc277247d97c37f2acf8ec8c0728a7b85a9121e8c9fcbf5d830d0657"
+      },
+      "split-reference.json": {
+        "bytes": 44773,
+        "sha256": "f7a7e1baf11caaccd4c34f12b0842720580dd53d16633372e7d5f6adfda6a948"
+      },
+      "series-protocol.json": {
+        "bytes": 65602,
+        "sha256": "f22232207f4ad3624d5c9526395763f922111c53a9a1f5990ca18be1cdc2996b"
+      },
+      "pilot.jsonl": {
+        "bytes": 1265509,
+        "sha256": "fca3b9290ea3a8811fe6c129c680b9fb754afd604a16de38828f7a22dfa2edcb"
+      },
+      "pilot.questions.jsonl": {
+        "bytes": 36744,
+        "sha256": "2d330103191039f328923e8f8a48eb3b598d0703433923c3a1f950f8348fd82f"
+      },
+      "main.jsonl": {
+        "bytes": 3028553,
+        "sha256": "b0c129dfbc42983189b1f9bf8112142bc32fc2f9757e1914ef2e5a41fd639af5"
+      },
+      "main.questions.jsonl": {
+        "bytes": 91617,
+        "sha256": "0d8c8928b34e6d31fdd2c92344e198e4d127dbba3e993d401a6a25e69ffac5aa"
+      },
+      "hotpotqa.py": {
+        "bytes": 31340,
+        "sha256": "c059eae1a2cb3ca322fed5fdaf7d8730c07a9b6d6aab9d33ee72fa9eb42b70a4"
+      },
+      "apply_probe_model.py": {
+        "bytes": 5551,
+        "sha256": "15e7d7ab8169242da11b58f80579e0c7e90a7444ef0a589e97873f178f7421ed"
+      },
+      "baseline.py": {
+        "bytes": 11071,
+        "sha256": "24d6039c2ea558ab229e54e880bd43cefc244edb7ee403613562a71e6776c74f"
+      },
+      "preflight.py": {
+        "bytes": 7180,
+        "sha256": "5f328be4c8a9ced4129eca92130e4f15a3383a6081054d43f12571d64eb07a31"
+      },
+      "verify_run.py": {
+        "bytes": 16105,
+        "sha256": "a87edb9822b99d629ca76456cbbb3b8de648bd0b225557899bd9488e476a606c"
+      },
+      "gate_report.py": {
+        "bytes": 19822,
+        "sha256": "982447d43eca918b3c3ca7abdd6bb6493337767a8c5af435b6353a4035b0c90d"
+      },
+      "gemma26b-source-config.json": {
+        "bytes": 989,
+        "sha256": "2da74955b4301599939d0b9cc634c6387fe663b888e9be75829870dd753186a7"
+      },
+      "gemma26b-source-probe.npz": {
+        "bytes": 71284,
+        "sha256": "b4123496eebced5e1678ff4fa31dadf9ec75462a6c9e4ed52a2f424576a86a16"
+      },
+      "yandex8b-source-config.json": {
+        "bytes": 1106,
+        "sha256": "9c0e3b727d89719b772fdea096717c5aac5158da59988d7b377d33515da09141"
+      },
+      "yandex8b-source-probe.npz": {
+        "bytes": 101488,
+        "sha256": "797fe761f3ccc8645c3c0a8b471597c54df939745d473fd18d8a3359f562ab4b"
+      }
+    }
+  },
+  "authorization": "Пользователь разрешил параллельные пилоты и условные основные прогоны HotpotQA; без Jev.",
+  "budget": {
+    "quota_before_hours": 26.32,
+    "max_main_hours": null,
+    "pilot_timeout_s": 10800,
+    "main_timeout_s": 32400,
+    "kernel_timeout_s": 32400,
+    "two_kernels_worst_case_gpu_hours": 24,
+    "archive_reserve_s": 300
+  }
+}

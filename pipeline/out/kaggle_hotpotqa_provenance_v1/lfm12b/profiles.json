@@ -1,0 +1,17 @@
+{
+  "defaults": {},
+  "profiles": {
+    "lfm12b": {
+      "pilot_gate": {
+        "max_estimated_hours": 2.0
+      },
+      "evaluation": {
+        "label_column": "hotpot_em",
+        "expected_rows": {
+          "pilot": 200,
+          "main": 500
+        }
+      }
+    }
+  }
+}

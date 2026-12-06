@@ -1,0 +1,12 @@
+[
+  {
+    "ref": "odinodinodin/hotpotqa-lfm12b-20261205t123422z/1",
+    "output": "odinodinodin/hotpotqa-lfm12b-20261205t123422z/1 has status \"KernelWorkerStatus.RUNNING\"\n",
+    "returncode": 0
+  },
+  {
+    "ref": "odinodinodin/hotpotqa-lfm12bthinking-20261205t123422z/1",
+    "output": "odinodinodin/hotpotqa-lfm12bthinking-20261205t123422z/1 has status \"KernelWorkerStatus.RUNNING\"\n",
+    "returncode": 0
+  }
+]

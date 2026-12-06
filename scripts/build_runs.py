@@ -248,6 +248,36 @@ for short, (source, stamp) in {
                               notes="Byte-identical import of verified saved Kaggle outputs. Source-selected C layer, same 500 questions and fixed 300/199 split as local series; target-trained and unchanged source probes stored separately. Jev collection remains immutable; paired comparison uses those exact held-out answers.")
 
 
+# The 2026-12-04..06 gpt-oss/Gemma-26B/LFM series: the prompt regime differs by
+# model and is taken from the local canonical source instead of assuming default_bos.
+KAGGLE_NOTES = {
+    "gptoss20b": "Harmony final channel; all 199 held-out answers usable.",
+    "gemma26b": "C/16 from Gemma 26B; all 199 held-out answers usable, four truncated main rows fall outside the fixed test split.",
+    "lfm12b": "Stock LFM2.5-1.2B-Instruct template; all 199 held-out answers usable.",
+    "lfm12bthinking": "32 reasoning / 64 final / replay protocol; 490/500 main answers extracted, 193/199 held-out answers usable.",
+    "lfm26b": "Final-answer cue without a template; 198/199 held-out answers usable, one truncated held-out answer excluded.",
+}
+for short, (source, stamp) in {
+    "gptoss20b": ("main_gptoss20b_v2", "20261204t084526z"),
+    "gemma26b": ("main_gemma4_26b_a4b_udq4km", "20261204t053221z"),
+    "lfm12b": ("main_lfm25_1p2b_instruct_q4", "20261205t123422z"),
+    "lfm12bthinking": ("main_lfm25_1p2b_thinking_r32_q4_v2", "20261205t123422z"),
+    "lfm26b": ("main_lfm25_2p6b_q4_final", "20261205t123423z"),
+}.items():
+    tag = short + "_hotpotqa_kaggle_" + stamp
+    regime = MAIN[source]["prompt_regime"]
+    evaluation = {"kind": "hotpotqa_saved_kaggle", "source_run": source,
+                  "label_column": "hotpot_em", "required_splits": ["test"]}
+    PILOTS["pilot_" + tag] = dict(status="valid", prompt_regime=regime, evaluation=evaluation,
+                                 notes="Saved private Kaggle version /1; disjoint 200-question pilot, full verification and budget gate passed before main.")
+    MAIN["main_" + tag] = dict(family=MAIN[source]["family"], model=MAIN[source]["model"],
+                              status="valid", canonical=False, usable=True, prompt_regime=regime,
+                              probe_status="separate_frozen_and_adapted_readout", evaluation=evaluation,
+                              holdout_readout="hotpotqa_kaggle_readouts_v1/" + short,
+                              jev_comparison="jev_hotpot_kaggle_comparison_v1/" + short,
+                              notes="Byte-identical import of verified saved Kaggle outputs. Source-selected C layer, same 500 questions and fixed 300/199 split as local series; target-trained and unchanged source probes stored separately. Jev collection remains immutable; paired comparison uses those exact held-out answers. " + KAGGLE_NOTES[short])
+
+
 # Diagnostics with no citable run metrics. Most are intentionally ignored by git.
 # Keep their provenance here because a clean clone cannot inspect the original logs.
 AD_HOC = {
@@ -483,7 +513,7 @@ def pilot_entry(name, curated):
 def build_document():
     return {
         "schema_version": 1,
-        "updated": "2026-12-03",
+        "updated": "2026-12-06",
         "generator": "scripts/build_runs.py",
         "generated_from": "pipeline/out/*/{config.json,meta.jsonl,labels.csv,baseline.json,probe.json,verify.json,transfer.json}",
         "read_this_first": "docs/START-HERE.md",

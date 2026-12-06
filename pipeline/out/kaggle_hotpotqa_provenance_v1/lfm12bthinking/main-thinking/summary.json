@@ -1,0 +1,10 @@
+{
+  "rows": 500,
+  "extracted": 490,
+  "coverage": 0.98,
+  "reasons": {
+    "newline": 383,
+    "no_final_stop": 10,
+    "reasoning_restart": 107
+  }
+}

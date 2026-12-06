@@ -1,0 +1,33 @@
+{
+  "ref": "odinodinodin/hotpotqa-lfm12bthinking-20261205t123422z/1",
+  "experiment_success_confirmed": true,
+  "manifest_files_verified": 80,
+  "pilot_rows": 200,
+  "pilot_em_correct": 36,
+  "pilot_elapsed_s": 309.25281376299995,
+  "pilot_extracted": 199,
+  "pilot_final_generation_truncated": 197,
+  "main_rows": 500,
+  "main_em_correct": 79,
+  "main_elapsed_s": 755.5940671799999,
+  "main_extracted": 490,
+  "main_extraction_coverage": 0.98,
+  "main_final_generation_truncated": 492,
+  "eligible_heldout": 193,
+  "excluded_heldout_ids": [
+    "5ac0d732554299294b219030", "5ade190f55429975fa854e40",
+    "5ae1388e5542997b2ef7d13a", "5ae68a065542991bbc97611e",
+    "5ac2eec55542990b17b154c1", "5a7ed2c655429930675135e5"
+  ],
+  "state_shapes": [[200, 1, 2048], [500, 1, 2048]],
+  "both_gates_passed": true,
+  "verify_fails": 0,
+  "submitted_configuration_and_cohort_validated": true,
+  "official_labels_reproduced": true,
+  "state_positions_and_bos_validated": true,
+  "reasoning_32_final_64_validated": true,
+  "final_prompts_and_extraction_and_finalized_replay_reproduced": true,
+  "jev_called": false,
+  "probe_fitted": false,
+  "analysis_deferred_by_user": true
+}

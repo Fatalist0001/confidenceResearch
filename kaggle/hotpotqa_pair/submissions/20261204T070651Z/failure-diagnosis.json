@@ -1,0 +1,16 @@
+{
+  "ref": "odinodinodin/hotpotqa-gptoss20b-20261204t070651z/1",
+  "experiment_success_confirmed": false,
+  "failure": "invalid hidden states",
+  "pilot_rows": 200,
+  "pilot_ok": 13,
+  "pilot_skipped": 187,
+  "main_started": false,
+  "elapsed_s": 1828.7101759849998,
+  "manifest_files_verified": 27,
+  "archive_sha256": "f67ccca512fb98c2e35b817d1c66f3db599f00b589bed2f281edc1f16309e087",
+  "cause": "n_ctx=8192 divided by n_seq_max=8 gives only 1024 tokens per sequence; HotpotQA rows exceed this capacity",
+  "repair": "Pass -c 65536 to allocate 8192 tokens per sequence; keep --max-len 8192 and --batch-rows 8",
+  "preserved_outputs": "kaggle/hotpotqa_pair/out/jev-import-gptoss20b-v1",
+  "jev_called": false
+}

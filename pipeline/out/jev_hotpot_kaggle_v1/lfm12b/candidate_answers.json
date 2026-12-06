@@ -1,0 +1,1395 @@
+[
+  {
+    "id": "5a7ce0ce554299452d57ba92",
+    "row": 3,
+    "request_sha256": "ccfe43b9c29c5a586e4d3ec6d8f6b6585386e5011808712798794fbf609ea96d",
+    "em": 1,
+    "answer": "William McKinley"
+  },
+  {
+    "id": "5a7d54165542995f4f402256",
+    "row": 5,
+    "request_sha256": "10b8b0083a319cf24a6851467e8dc38f3d3cfb520eb946ae6ff055256f169724",
+    "em": 1,
+    "answer": "Yellowcraig"
+  },
+  {
+    "id": "5ae17a9b5542990adbacf7a2",
+    "row": 8,
+    "request_sha256": "321055ddd1cd9a9b402dced869e27ef9d9b3ec477dc324d77bc214dc6c860e00",
+    "em": 0,
+    "answer": "No, The Shins were formed before Paramore."
+  },
+  {
+    "id": "5a8e06785542995085b37383",
+    "row": 9,
+    "request_sha256": "c8cc9acfbdeaef2d1671255a49d9f2e518f98cc0ec53ae044efa2223a7248b08",
+    "em": 0,
+    "answer": "1971"
+  },
+  {
+    "id": "5a77691455429966f1a36d2b",
+    "row": 10,
+    "request_sha256": "819dd9dc51e8d21fb6364cb973cc3179f6440bed19ee7c20e5746a332a288f2a",
+    "em": 0,
+    "answer": "National Socialist black metal"
+  },
+  {
+    "id": "5ae0504055429942ec259c6a",
+    "row": 11,
+    "request_sha256": "7ac89132a897d33357dd924d2fe7d52df44606618a4efb36a312afd5ec0c3bfc",
+    "em": 0,
+    "answer": "Laurus contains more species."
+  },
+  {
+    "id": "5ab87fa255429934fafe6e00",
+    "row": 15,
+    "request_sha256": "f04906412a0b8c2e51d6ff747d98efae34cc06e6682723b213053b6e46875af9",
+    "em": 0,
+    "answer": "2,660"
+  },
+  {
+    "id": "5a761e855542994ccc9186e0",
+    "row": 18,
+    "request_sha256": "ef6a95a6fa055c58c78ab1510bba0832998a62219129c837d7cebcdddf904b85",
+    "em": 0,
+    "answer": "Catcha Lake is located in Nova Scotia, Canada, and Hedley Mascot Mine is located in Hedley, British Columbia, Canada."
+  },
+  {
+    "id": "5a89df265542992e4fca840d",
+    "row": 19,
+    "request_sha256": "0e07eb08b79e0f58fab28a725d4d37a2ec741956c5216fe249213ee234962c4c",
+    "em": 0,
+    "answer": "Pecom 32"
+  },
+  {
+    "id": "5ae4563e5542996836b02c7f",
+    "row": 23,
+    "request_sha256": "632bd685e8e7f2c21e189c55dc31d5eaf8351f48d584887b03e46325c6bf7d01",
+    "em": 0,
+    "answer": "Spirit Halloween LLC is a seasonal retailer that supplies Halloween decorations, costumes and accessories. It was founded in 1983 and is based in Egg Harbor Township, New Jersey. The answer is not specified in the text, but it refers to a mall retailer."
+  },
+  {
+    "id": "5ab439f055429942dd415eef",
+    "row": 30,
+    "request_sha256": "78b0f2739afd0e894de5c77385a21954a2a0054e41d996157b459270ee9269a3",
+    "em": 0,
+    "answer": "Albany International Airport is closer."
+  },
+  {
+    "id": "5a72224755429971e9dc92be",
+    "row": 32,
+    "request_sha256": "344dc308250452959704249ee1b53db1706fdf24b18a019a4fae33f9b5ccf820",
+    "em": 0,
+    "answer": "Berenberg Bank was founded first."
+  },
+  {
+    "id": "5ac497025542997ea680ca8d",
+    "row": 34,
+    "request_sha256": "f3767d5703e93d7b3fe51d454126f253f6f66d691dff72ed8ca33caafcbe34eb",
+    "em": 0,
+    "answer": "The producers of the show for which Chris McKay made his feature film directorial debut were Dallas Austin and Tionne \"T-Boz\" Watkins."
+  },
+  {
+    "id": "5ae1d656554299234fd04322",
+    "row": 37,
+    "request_sha256": "9a0ff93f8926320ea9775939aa5fe564eade8999da1a04bc414e6860aa4faff6",
+    "em": 1,
+    "answer": "Yes"
+  },
+  {
+    "id": "5ae74eeb5542991bbc9761e1",
+    "row": 39,
+    "request_sha256": "ec9bf729b8adacc33802e415078894ec32492a958ede492dd8cb6798908c8e0f",
+    "em": 1,
+    "answer": "PET"
+  },
+  {
+    "id": "5a7613c15542994ccc9186bf",
+    "row": 41,
+    "request_sha256": "bff3b6ac8fe80e5d781af8cc70512a8dfa9f5185e5f8c8a29fcc95fa717dcea4",
+    "em": 0,
+    "answer": "ARCS"
+  },
+  {
+    "id": "5a8c6342554299240d9c214a",
+    "row": 42,
+    "request_sha256": "1d22cb3f79a3558ec39a99b5611b51c84b651d9460d55fc7335714a9518765cd",
+    "em": 0,
+    "answer": "Christina Applegate played the role of Kelly Bundy on \"Married...with Children\"."
+  },
+  {
+    "id": "5ab9aed855429970cfb8eb6d",
+    "row": 44,
+    "request_sha256": "5737d8fc54092ea89ef878299dda94cc556e866c81ac9f7451749e247476da9a",
+    "em": 0,
+    "answer": "No, the bands named Phoenix and Shearwater do not specialize in the exact same genre."
+  },
+  {
+    "id": "5a7108fa5542994082a3e4ef",
+    "row": 45,
+    "request_sha256": "e2574fcbcf9ab3d4504a1aff61ac5ade85715a653a7a72f3da2fa48a0c636f11",
+    "em": 0,
+    "answer": "The Second Battle of Bull Run was fought first."
+  },
+  {
+    "id": "5a89ab1355429946c8d6e996",
+    "row": 51,
+    "request_sha256": "3eb4b3ee1e53302e4bcfcada9d0d560c3e09a52059fdbe12f6c63201a0906a70",
+    "em": 1,
+    "answer": "Yes"
+  },
+  {
+    "id": "5ac0d732554299294b219030",
+    "row": 55,
+    "request_sha256": "015293440223b92a5ac688864748b4e49714abf0c7f864226fdfcbe02c840541",
+    "em": 0,
+    "answer": "The Lang Labor Party aligned with the policies of the government that followed the Westminster system."
+  },
+  {
+    "id": "5a7f4cb055429969796c1a02",
+    "row": 58,
+    "request_sha256": "41447954d333e6ab3e4b9a0755d3e6c9ead0f916542effa9228bc92fb82bc1ef",
+    "em": 0,
+    "answer": "The HTC U11 is compatible with unlocked carriers such as AT&T, T-Mobile, and Verizon networks."
+  },
+  {
+    "id": "5a90937955429933b8a20568",
+    "row": 59,
+    "request_sha256": "f970ccfee8f1d8b5021b3b20799cb50dc10c4613096013422aeb1a8cc0ad27b6",
+    "em": 0,
+    "answer": "2013"
+  },
+  {
+    "id": "5ae122465542997b2ef7d0f4",
+    "row": 61,
+    "request_sha256": "667cc33e012c30597603e9b859585d9dcc3d64025b600af5f8689cd3bda3c67d",
+    "em": 0,
+    "answer": "The uncle of Paul Capellani died at the Battle of Dunkirk."
+  },
+  {
+    "id": "5a8b2ccf55429971feec4665",
+    "row": 64,
+    "request_sha256": "d5d3c9c8d29978ef8c33fecec0b50df53e25eade54ce5c6486af36d541454ede",
+    "em": 0,
+    "answer": "Summer Magic was released first."
+  },
+  {
+    "id": "5a7f40de5542992e7d278cc8",
+    "row": 71,
+    "request_sha256": "58e17967ed9e3b7735e7efcca2ddf0bd07eb36839fb592099261c60e2c6608b0",
+    "em": 0,
+    "answer": "The Burbs is a Canadian comedy film."
+  },
+  {
+    "id": "5ade190f55429975fa854e40",
+    "row": 72,
+    "request_sha256": "ac121ee1e72225fc71ad17dad9e54f10fe6fea77dc26be9e2d991d0d873b38ec",
+    "em": 0,
+    "answer": "The sponsorship scandal in the province of Quebec is the \"AdScam\" or Sponsorgate."
+  },
+  {
+    "id": "5ae24abc5542994d89d5b3c3",
+    "row": 74,
+    "request_sha256": "b4d4aa62ca8ca32e13b830a164b62d7da01f88a642a2956b0073d15f241fd215",
+    "em": 0,
+    "answer": "Greene King Brewery"
+  },
+  {
+    "id": "5a80840f554299485f59863b",
+    "row": 77,
+    "request_sha256": "f2ebcb72e447b6f1152666ddcec1652bd94e193e16e647abf7977615abe4efc6",
+    "em": 1,
+    "answer": "Charmed"
+  },
+  {
+    "id": "5a8d0efd5542994ba4e3dbc6",
+    "row": 78,
+    "request_sha256": "dcdc1b06f14a0b7c16b267e76b09128fa79d89d6f6eafc30ff32accd72dace9e",
+    "em": 0,
+    "answer": "Warsaw"
+  },
+  {
+    "id": "5ae678915542996d980e7b70",
+    "row": 79,
+    "request_sha256": "b8cc8fe91e50287020fa63371c9dddee8a33783a96f6298a4f5a4c696e6ee396",
+    "em": 0,
+    "answer": "Battle of Etowah"
+  },
+  {
+    "id": "5ae55e6855429960a22e02d0",
+    "row": 80,
+    "request_sha256": "4f83a5dedc5feccc784e8b33b4ee939e9fd03f763606ee30e6677b6e02c23fb0",
+    "em": 0,
+    "answer": "The coach of the 2008 Texas Tech Red Raiders football team was Mike Leach, who was born in 1961."
+  },
+  {
+    "id": "5ae1388e5542997b2ef7d13a",
+    "row": 82,
+    "request_sha256": "89b41909334bc5ed90f7dd5e3d89679e4f39981fddc74bff508e33e60eb9c772",
+    "em": 1,
+    "answer": "more than two decades"
+  },
+  {
+    "id": "5a8031d05542996402f6a47c",
+    "row": 83,
+    "request_sha256": "7c7af8380f2b3063f8b90ede868781ac6b307eb151b5c0afc11daba52a273c22",
+    "em": 0,
+    "answer": "Infectious hematopoietic necrosis virus"
+  },
+  {
+    "id": "5ae3606b5542991a06ce99a8",
+    "row": 84,
+    "request_sha256": "b15343b930014ceb01b80af912840ed6415e60731d3ba6caee4c67a98da67cd3",
+    "em": 0,
+    "answer": "Richard Kuklinski died of amyotrophic lateral sclerosis (ALS)."
+  },
+  {
+    "id": "5a7a59d15542996c55b2dd67",
+    "row": 86,
+    "request_sha256": "87168deb0630bfd4d58671858930093f76d24539c1e69e850d945e7a68a654d9",
+    "em": 0,
+    "answer": "Diamond, Eve, and Trina."
+  },
+  {
+    "id": "5a78a84d554299148911f8fd",
+    "row": 87,
+    "request_sha256": "3e4898851a698f9ddcd05a191d4d482a4b8915a513caee59e599a986cabb24e4",
+    "em": 0,
+    "answer": "The Detroit Lions were older when it had its worst season."
+  },
+  {
+    "id": "5adc985e5542990d50227cb7",
+    "row": 90,
+    "request_sha256": "92c62eb0196c5162a8444ed968c6f3d02d4e2f2453bbef7f61844d25b090488c",
+    "em": 0,
+    "answer": "High school"
+  },
+  {
+    "id": "5ae68a065542991bbc97611e",
+    "row": 92,
+    "request_sha256": "47c11c3e5032ff9b3c745402cbd071989e57d9f796d6b3d605afb9224fa60a3c",
+    "em": 1,
+    "answer": "11"
+  },
+  {
+    "id": "5ab5d43f5542997d4ad1f1f6",
+    "row": 100,
+    "request_sha256": "3fb6dda39d3b5fc0811f2f2ab3ffedc56f31b2f05f0092d76f8619a5c5a6c5cc",
+    "em": 0,
+    "answer": "Poland"
+  },
+  {
+    "id": "5a79f37a5542996a35c17045",
+    "row": 106,
+    "request_sha256": "8d807bde2dfd8c69cdb23231911f65f3fe62861365de6613bfdd8e6b5a08e9b1",
+    "em": 0,
+    "answer": "Butautas tried to depose his uncle Algirdas between 1380 and 1389."
+  },
+  {
+    "id": "5ac1c7605542994ab5c67e14",
+    "row": 108,
+    "request_sha256": "0474cf88f7269cd39e6fdd443af4d403ffc28b4637729467a2cc48cbaed4aa87",
+    "em": 1,
+    "answer": "German"
+  },
+  {
+    "id": "5ac13e195542994ab5c67cc5",
+    "row": 110,
+    "request_sha256": "d6b6abe8a054e94e2b774965089aae4749a3e714b27ec780b2c2dbe11c30a177",
+    "em": 0,
+    "answer": "Damon Dark"
+  },
+  {
+    "id": "5ab3c7df55429969a97a81be",
+    "row": 112,
+    "request_sha256": "bc756997b5b9875963a3190ab54534ccdbcd588a22564b0fc9e39ded2f0c4be3",
+    "em": 0,
+    "answer": "Hunchun"
+  },
+  {
+    "id": "5ae3205c55429928c423961e",
+    "row": 113,
+    "request_sha256": "4a8afcc01c8dbab2e4fba7f223c9457e507d586e2429de7c0072ce6e911476a9",
+    "em": 1,
+    "answer": "Leslie Knope"
+  },
+  {
+    "id": "5adf6aca5542993344016c8d",
+    "row": 115,
+    "request_sha256": "8bc9c1a3efebe2d07815b01887a4fd8f4cc6b973c4e405f4b6e0ac339ac94cd1",
+    "em": 0,
+    "answer": "Mississippi County"
+  },
+  {
+    "id": "5a7fa0d55542995d8a8dded3",
+    "row": 118,
+    "request_sha256": "b203170d003457cac618cf189cd30d1f612fcf497409b5a1e82a68edf5ce7612",
+    "em": 1,
+    "answer": "musician"
+  },
+  {
+    "id": "5a810221554299260e20a1f9",
+    "row": 127,
+    "request_sha256": "c685246e59ce2b3c64e23091f1d792a60c9475e898b13ec50672d30b1c872fba",
+    "em": 0,
+    "answer": "Andrew Lloyd Webber and Tim Rice wrote the 1970 international hit song \"Superstar.\""
+  },
+  {
+    "id": "5ae51fa25542992663a4f11f",
+    "row": 128,
+    "request_sha256": "c3351c0b8bbb1b32e7f0bc89df73dba6cb8510aaa964660c781e0a2640f34b32",
+    "em": 0,
+    "answer": "Indiana"
+  },
+  {
+    "id": "5a77edf955429967ab1052e8",
+    "row": 130,
+    "request_sha256": "e840c8ff0ed5d04d929f1dac7c0ce3869bc4f7587325848768bcfb9226659b77",
+    "em": 0,
+    "answer": "Dick Miller acted in the 2001 movie \"When Billie Beat Bobby\" alongside actor Arnold Schwarzenegger."
+  },
+  {
+    "id": "5a849c1b5542997175ce1ef9",
+    "row": 131,
+    "request_sha256": "2af458c36288e10ab79a1d998cdf965daec9bace883b97e2743e2ca2db3d397b",
+    "em": 0,
+    "answer": "The author of The Irrational Atheist is an atheist activist who challenges irrational claims, particularly those made by theists."
+  },
+  {
+    "id": "5a7f33115542992e7d278c84",
+    "row": 136,
+    "request_sha256": "9a10b766cee6a95d4cefdb09200662d1d7b28c2a91399abe2885ee81613147b6",
+    "em": 0,
+    "answer": "Mary Elizabeth Donaldson"
+  },
+  {
+    "id": "5ac2eec55542990b17b154c1",
+    "row": 137,
+    "request_sha256": "53380cc7532dd72d143db33980fa89e21ce535466c729fde72bd9507e5c64c86",
+    "em": 0,
+    "answer": "The album was released in 2012."
+  },
+  {
+    "id": "5ac18baa5542991316484b33",
+    "row": 139,
+    "request_sha256": "35246283809b1cf3a41efde8112f425a7d4fa08409f518a37ffe4ee0b559c508",
+    "em": 0,
+    "answer": "ABC"
+  },
+  {
+    "id": "5a760ab65542994ccc918697",
+    "row": 141,
+    "request_sha256": "8bf52097bcc2fdd9e13311d5e3e9dedd4c05dc0c5a264720c66930d87491460f",
+    "em": 0,
+    "answer": "Alfred Balk served as the secretary of the Committee on the Employment of Minority Groups in the News Media under President Ronald Reagan."
+  },
+  {
+    "id": "5aba480c55429939ce03dc77",
+    "row": 148,
+    "request_sha256": "df473306f086239eea18c1eec01726b01754643121cfe470b9eb26eb91ead7c5",
+    "em": 0,
+    "answer": "Beauty and the Breast"
+  },
+  {
+    "id": "5ab4341c55429942dd415ede",
+    "row": 151,
+    "request_sha256": "7012af5e525d4d76055dae97f94b2a79568ea4f3bde74f6c92fbe73a0b442ca7",
+    "em": 0,
+    "answer": "Shōgitai"
+  },
+  {
+    "id": "5ae657d55542995703ce8b5b",
+    "row": 152,
+    "request_sha256": "b4f781612e90e2b381dd0196e771c8f7441d415451a719e59a2d2a4b31fbf7b5",
+    "em": 0,
+    "answer": "81,000"
+  },
+  {
+    "id": "5a804e845542992bc0c4a6e9",
+    "row": 156,
+    "request_sha256": "fa34c836c00c6cb06c13b68744afba51b10a99dbeeed77ec6616d67f6ea646c6",
+    "em": 0,
+    "answer": "Cartoon Network"
+  },
+  {
+    "id": "5ab482815542990594ba9c3d",
+    "row": 158,
+    "request_sha256": "d57d5c5a00bd2e4bf4b2e5b1f2f7d861e36cd9c0a48ecdbf7ad72edfba5ac84d",
+    "em": 0,
+    "answer": "Kiernan Shipka"
+  },
+  {
+    "id": "5a89e95c5542992e4fca8474",
+    "row": 161,
+    "request_sha256": "df73d189ce4d239987f0f1545105e670f5e759321905d1b44e0c0f130fb91b8f",
+    "em": 0,
+    "answer": "Tennis commentator"
+  },
+  {
+    "id": "5ab8337a55429919ba4e225f",
+    "row": 163,
+    "request_sha256": "6b5493c87006b21b01ae6c0234fd64d5f775b41daa8c3c58ad134ca1cd62be4b",
+    "em": 0,
+    "answer": "No, the movies \"Monsters, Inc.\" and \"Mary Poppins\" are not by the same company."
+  },
+  {
+    "id": "5ae564a155429960a22e02e4",
+    "row": 166,
+    "request_sha256": "043cb6dab1373a1dd13d135af95eaac4f757fceef5aa8b18ed6b59ac84ff15d6",
+    "em": 0,
+    "answer": "Purple drank"
+  },
+  {
+    "id": "5a83697e5542996488c2e441",
+    "row": 169,
+    "request_sha256": "e7e38734f5e2c64c42823cf4822c6eaa2b1060426b0963de7ad0d544eb5dc052",
+    "em": 0,
+    "answer": "May 22, 2017"
+  },
+  {
+    "id": "5ab720685542993667793f44",
+    "row": 174,
+    "request_sha256": "d47908f88fe3dda2d6c88ee6b6b6e87e51918ba906ef0db2fee069a7031aea97",
+    "em": 0,
+    "answer": "Both Mir Jafar Baghirov and Joseph Stalin were ideologically a Marxist and a Leninist, with Stalin formalising these ideas as Marxism–Leninism."
+  },
+  {
+    "id": "5adeb95d5542992fa25da827",
+    "row": 175,
+    "request_sha256": "2a29b47216273c411ebcc746cf79b17a3c1f38eb2088ff738c8b98234c894b54",
+    "em": 1,
+    "answer": "Yes"
+  },
+  {
+    "id": "5ae701b2554299572ea54680",
+    "row": 176,
+    "request_sha256": "00824bb2a8449bca71c09277c2102715e765ab900bdc2e34204d0eb1776f4797",
+    "em": 1,
+    "answer": "1961"
+  },
+  {
+    "id": "5a8ed30655429917b4a5bdcd",
+    "row": 177,
+    "request_sha256": "028b78e61c4bfce0af0c49b2ebd7ee3d5b794de1e40b597b2b4fdeb91056022e",
+    "em": 0,
+    "answer": "Benfica"
+  },
+  {
+    "id": "5a8e612b5542995085b3741b",
+    "row": 179,
+    "request_sha256": "bdd85c18720fc41b3f243e477279bb3390854d699973960fa330e12944626dd7",
+    "em": 0,
+    "answer": "Both are documentary films about the Nigerian film industry."
+  },
+  {
+    "id": "5ae1b1aa5542997283cd223f",
+    "row": 181,
+    "request_sha256": "400b087cbbe4d5f43e86e8de45cfdf128a5660f21c2f17c82be8a72fec8cd034",
+    "em": 0,
+    "answer": "The 1999 Clippers top draft pick played for the Los Angeles Lakers and won two championships with them."
+  },
+  {
+    "id": "5ab487f55542990594ba9c4f",
+    "row": 183,
+    "request_sha256": "44f7bc24032740bde5bf2ded3bd5abb43cb67b79c30e7e0a62a869003e2ced2f",
+    "em": 0,
+    "answer": "AT&T Stadium"
+  },
+  {
+    "id": "5a7ed2c655429930675135e5",
+    "row": 184,
+    "request_sha256": "3ef042ecc2e12776722292fcba990f98b4e0864c59b389ec8f492cf5f03e8f82",
+    "em": 0,
+    "answer": "Breaking Bad, Brooklyn Nine-Nine, and American Hustle all received multiple awards at the 71st Golden Globe Awards for television in 2013."
+  },
+  {
+    "id": "5a8841a35542994846c1ce69",
+    "row": 186,
+    "request_sha256": "6cad7a7bec9b4bcbcc69cc57c014548fdf811fd04f7b94d888baf1f8107149fc",
+    "em": 0,
+    "answer": "Class A format"
+  },
+  {
+    "id": "5ab3d764554299233954ffc7",
+    "row": 189,
+    "request_sha256": "373bbf6557549d787e156e002d06551bf4c9576e44ee02cf4a48340ecd1dd2a0",
+    "em": 0,
+    "answer": "The spoof of Radiohead's fourth studio album was made by the spoof band The Shirehorses."
+  },
+  {
+    "id": "5a7dec305542995ed0d16679",
+    "row": 192,
+    "request_sha256": "af59d8ee50590d3f23bc49b3afc8b956638e37d74647979b69f939a8311b0003",
+    "em": 0,
+    "answer": "Ken Kwapis"
+  },
+  {
+    "id": "5ae250b45542996483e64977",
+    "row": 193,
+    "request_sha256": "65be5bac10fd96390c5865fe15188ee79d6f53ebe98b4b85ce89f5fb0a3fa964",
+    "em": 0,
+    "answer": "American Solutions for Winning the Future PAC."
+  },
+  {
+    "id": "5ade74285542992fa25da78c",
+    "row": 194,
+    "request_sha256": "d571bcd7c12d702c41c7cffd6a3ce6f75ea76ffb0b93f62e3302ae02543c3d65",
+    "em": 0,
+    "answer": "Browningia is a genus of cacti."
+  },
+  {
+    "id": "5ae37d265542994393b9e6e7",
+    "row": 195,
+    "request_sha256": "24b9242aec13b9b33fa852a5ce068bbd40e41a5071a4718fb805497290a70a65",
+    "em": 0,
+    "answer": "Slavica Ecclestone"
+  },
+  {
+    "id": "5a8e08d35542995085b37395",
+    "row": 197,
+    "request_sha256": "b8cbdcb6e5753538b14775a7ce0b738905d6f1e8f46b9b9c21eb2239a4ae26ba",
+    "em": 0,
+    "answer": "Robert Lewandowski"
+  },
+  {
+    "id": "5a8bae135542996e8ac889b6",
+    "row": 198,
+    "request_sha256": "19e464545abe7378686bff9fd9a78b6be4a8571bc34e8df895e6905c27be0c94",
+    "em": 0,
+    "answer": "Roy Scheider"
+  },
+  {
+    "id": "5ae2dfd155429928c423951b",
+    "row": 199,
+    "request_sha256": "ed4db455696bc2ea3c035dda52bbada274c70c2bf5989318e9baa355a73c43b2",
+    "em": 0,
+    "answer": "City of Cessnock"
+  },
+  {
+    "id": "5a7172105542994082a3e837",
+    "row": 201,
+    "request_sha256": "ac063114bda58eb32b7c6ca839f8b68b414556b492264fc1eed09e954226bddf",
+    "em": 0,
+    "answer": "The Expendables (2010 film)"
+  },
+  {
+    "id": "5ae53b545542990ba0bbb23c",
+    "row": 202,
+    "request_sha256": "1f0d49aaa953f003b33c05996519ac44d08d6bc29c49e47d2d7776039c8385d9",
+    "em": 0,
+    "answer": "Flamingo Las Vegas"
+  },
+  {
+    "id": "5a7dd8cb5542995f4f4022d0",
+    "row": 204,
+    "request_sha256": "e31c66c32e33305d2fc9e154807c0f0802a6ca3d15c03533478f4cc914563ea7",
+    "em": 1,
+    "answer": "Manitowoc County, Wisconsin"
+  },
+  {
+    "id": "5ae759b25542991e8301cc6b",
+    "row": 207,
+    "request_sha256": "298ff4029afd91055694d09bca807d4130f1d062e4c3ac018b825ed6fd4b72b7",
+    "em": 0,
+    "answer": "2015"
+  },
+  {
+    "id": "5a8f979255429918e830d288",
+    "row": 208,
+    "request_sha256": "591780a488b60fe8f7c901cd70de97a352326319b8891798c39d31e2be00efb5",
+    "em": 0,
+    "answer": "Polo Grounds"
+  },
+  {
+    "id": "5a77a7695542997042120ac4",
+    "row": 211,
+    "request_sha256": "e5a4567bc08164a15a7b0563730fef8da0edd1907b86e8044eed864528ea9c06",
+    "em": 0,
+    "answer": "The Private Life of Plants is the oldest."
+  },
+  {
+    "id": "5a86458b5542991e771815ec",
+    "row": 212,
+    "request_sha256": "745b855d006bbf0bdd708d102db0fdbc0c542cf86c4e98105e5d92d0f218d569",
+    "em": 0,
+    "answer": "11 million"
+  },
+  {
+    "id": "5ac3c10a554299204fd21e33",
+    "row": 213,
+    "request_sha256": "d6a04cabf05bc1e2308769a8d2b3cace53fa3e9caa8232550a90ce6ae1532e5e",
+    "em": 0,
+    "answer": "30 million records"
+  },
+  {
+    "id": "5a8481ba5542997175ce1ed4",
+    "row": 220,
+    "request_sha256": "10407408228e995c5b67a11a930077007e62488b7638b7d0c8390e7a6816bd6f",
+    "em": 0,
+    "answer": "Den Tagayasu lived in the town that was bombed on March 31, 1937."
+  },
+  {
+    "id": "5ae20c465542997283cd236a",
+    "row": 223,
+    "request_sha256": "48d5d3719f24561d5cf7c5706c28f24a96edcbcbde43928e7a96a15c25624673",
+    "em": 0,
+    "answer": "3,2,1... Frankie Go Boom is a 2012 film."
+  },
+  {
+    "id": "5ac02880554299012d1db5c0",
+    "row": 226,
+    "request_sha256": "9a48b4c6288dca153d2c7e0f1abea503f2ffae7c86da27ae292f8b2a8c4ce0cd",
+    "em": 0,
+    "answer": "1879"
+  },
+  {
+    "id": "5ab2e84855429929539468a6",
+    "row": 227,
+    "request_sha256": "bd53d243cfd172249582989c922d75fdc841761f2bb3e965d1770182bda4ac86",
+    "em": 0,
+    "answer": "Washington"
+  },
+  {
+    "id": "5ac4fbe255429924173fb53b",
+    "row": 228,
+    "request_sha256": "efbbde272e25eafd6af913eaa87e22c59799d545a2fe5084d4e5727af13a06e5",
+    "em": 0,
+    "answer": "Duff Goldman"
+  },
+  {
+    "id": "5a89d8d055429946c8d6e9df",
+    "row": 229,
+    "request_sha256": "95485364e4db285073137687b2a82e682f43d802b1aa2e40eb0a071608449592",
+    "em": 0,
+    "answer": "Sophie Winkleman"
+  },
+  {
+    "id": "5abce7d755429959677d6b3a",
+    "row": 232,
+    "request_sha256": "6610bda9894be247b7e599ac1ed5204d0a18f8f2faaed1632d0e0075ab6d2b5b",
+    "em": 0,
+    "answer": "Hamburg"
+  },
+  {
+    "id": "5ae123875542997b2ef7d0fa",
+    "row": 234,
+    "request_sha256": "0577cea05851812f5c83e90639ee65f5edc975a491d7f418e09252a7fd9b272f",
+    "em": 0,
+    "answer": "Richmond Oval"
+  },
+  {
+    "id": "5a8f9cdb554299458435d69c",
+    "row": 238,
+    "request_sha256": "56263c0dd6bab19c130169de98c931c0093cc88baf6f4bcc3e22f2a030464782",
+    "em": 0,
+    "answer": "The Boeing 757"
+  },
+  {
+    "id": "5a7b46e55542995eb53be8e5",
+    "row": 239,
+    "request_sha256": "0bae540103c08619fbe70afcf25ead33ef0197eb4491d9015b7af1f03b9e4517",
+    "em": 0,
+    "answer": "Ordos City China"
+  },
+  {
+    "id": "5ab6e848554299710c8d1faa",
+    "row": 241,
+    "request_sha256": "8b98d4efd7dda84b330fe51df1f46a4a84dd1355028c57f45637c4a74f133cd0",
+    "em": 0,
+    "answer": "The advisor of the Alpher–Bethe–Gamow paper died in January 1982."
+  },
+  {
+    "id": "5a8e16a5554299068b959e58",
+    "row": 242,
+    "request_sha256": "ab9b9e820fc6c1c2920d0792d1405d837bbe9d043d7a003c5dc47634d02462d3",
+    "em": 1,
+    "answer": "Shooter Jennings"
+  },
+  {
+    "id": "5a753ff455429916b01642bc",
+    "row": 249,
+    "request_sha256": "5b52c449da1d479809725e3e87df17386b1af0d6323aaaec344d4e60741a7208",
+    "em": 1,
+    "answer": "Monique Wittig"
+  },
+  {
+    "id": "5ab5062f55429942dd415fd1",
+    "row": 251,
+    "request_sha256": "0311212dcb00e8484f01642d905c1f99dff9bda6c3425f0c3f360fe05a274824",
+    "em": 1,
+    "answer": "$60 million"
+  },
+  {
+    "id": "5ac12275554299012d1db6a3",
+    "row": 253,
+    "request_sha256": "11593e027b3064035a59ca1e50daecad0dbab119727fe4c80e5f21bdbf7202ed",
+    "em": 0,
+    "answer": "Charlie Rowe plays Billy Costa in the film based on the novel \"The Golden Compass.\""
+  },
+  {
+    "id": "5ab446875542990594ba9bea",
+    "row": 256,
+    "request_sha256": "03a3cea245728ec7bb236932a4609ffee7b874ea834673ea6579795aa41414a2",
+    "em": 0,
+    "answer": "The soundtrack for Udhayam NH4 was composed by G. V. Prakash Kumar."
+  },
+  {
+    "id": "5a87c0945542996e4f30890b",
+    "row": 259,
+    "request_sha256": "6a2eea3fd74076d0d16e1a764fb7a2e253e1b7fb9b486effdfcc882eaca4d361",
+    "em": 0,
+    "answer": "Yes"
+  },
+  {
+    "id": "5a8aeadc55429950cd6afbe0",
+    "row": 262,
+    "request_sha256": "b987140c9b7a8d15752c4fb9b729e88bffc185974af6359074b6b40c4c2a8dbd",
+    "em": 1,
+    "answer": "January 14, 2010"
+  },
+  {
+    "id": "5a8ad8305542992d82986f9d",
+    "row": 264,
+    "request_sha256": "82bfd3901f0a4f1410a40aa64973317f8902ed9d244fdd11f35e593f1f6044fb",
+    "em": 0,
+    "answer": "No, Todd Haynes and Chris Columbus are not of the same nationality."
+  },
+  {
+    "id": "5aba7e2c55429955dce3ee5a",
+    "row": 265,
+    "request_sha256": "eac8890db46bef028fe63ed455a3d6e2c657affe462f09ae3722a7fca6e4e642",
+    "em": 0,
+    "answer": "No, neither Lewis Allen nor Danny DeVito played Louie De Palma."
+  },
+  {
+    "id": "5a8f25d755429924144829ea",
+    "row": 267,
+    "request_sha256": "4f9ddbd457475e671386168bd6c1a9b3b111c9bdd5d060c0aa416cec4cb2f913",
+    "em": 1,
+    "answer": "Yes"
+  },
+  {
+    "id": "5ae3368b5542991a06ce995b",
+    "row": 268,
+    "request_sha256": "2c2e793f457b47fe6c6d94ecdf40c4b54d11635d01d86f43bf260a2373229208",
+    "em": 0,
+    "answer": "The inventors used a technique that allowed plywood to be bent in three dimensions, which was invented by Charles and Ray Eames."
+  },
+  {
+    "id": "5ae236445542992decbdcc69",
+    "row": 269,
+    "request_sha256": "e8d0d23739ec5ad30df112fbc948e022b8e1d42f565c679317cfcf864636778a",
+    "em": 0,
+    "answer": "Leslie Edwin Miles"
+  },
+  {
+    "id": "5ade56ed5542997c77adee04",
+    "row": 270,
+    "request_sha256": "e1bc03edbdb2b0e661b1237f1cdc7b84d203ebf09864518ed5c6c32c05eb4e70",
+    "em": 0,
+    "answer": "Gérald Genta worked with the Hamilton Watch Company, which was founded by American watchmaker Florentine Ariost Jones."
+  },
+  {
+    "id": "5ab44cd555429942dd415f10",
+    "row": 273,
+    "request_sha256": "37cfabc4d211a7a5621f38170ca257de759d5ec56c8e6b451cf5cc54282107be",
+    "em": 1,
+    "answer": "Liga MX"
+  },
+  {
+    "id": "5abba17a5542992ccd8e7f60",
+    "row": 274,
+    "request_sha256": "62110e6b9f50869c7e2bbd10864f287066075b785745819c8e3b6c24275997cb",
+    "em": 0,
+    "answer": "Nissan Armada"
+  },
+  {
+    "id": "5a8a3dd55542995153361360",
+    "row": 276,
+    "request_sha256": "f3375ee743aed1a104b23aa7741907d6576cc8ce00b69a92673f9c63be37a023",
+    "em": 0,
+    "answer": "No, Nicholas Hytner and Maya Deren did not work in the same role in the film industry."
+  },
+  {
+    "id": "5a88a19a5542997e5c09a64b",
+    "row": 279,
+    "request_sha256": "ef8d2fb3e0a1f55f74af145e1ccd9c1ff9492350fbafba1c44365ffb6df735fe",
+    "em": 0,
+    "answer": "Phyllocnistis liquidambarisella"
+  },
+  {
+    "id": "5abbeb7d554299114383a09b",
+    "row": 282,
+    "request_sha256": "8d110da0f3fce92fc4a7875ecfa9b59cdfc6903fc33c784bea8b26cddfad6d37",
+    "em": 0,
+    "answer": "Oak Ridge National Laboratory"
+  },
+  {
+    "id": "5abc5955554299114383a118",
+    "row": 283,
+    "request_sha256": "827e678b57cc508eebf12bbc0b47607921d965f207cf8580e582f8d280222f7f",
+    "em": 1,
+    "answer": "Midnight Madness"
+  },
+  {
+    "id": "5ae1e9fd5542997f29b3c1a1",
+    "row": 284,
+    "request_sha256": "c2eec39a3ef4bc97bc7022f7f8a7257dbaeccc9550b4cc9ac5dd4a0cf90d5c85",
+    "em": 1,
+    "answer": "John Francis Kelly"
+  },
+  {
+    "id": "5adec62a55429975fa854f89",
+    "row": 285,
+    "request_sha256": "5a6e6df724edcaefa0a584167adfb93e9c9a1767449dcc535ec5c3b53216e40c",
+    "em": 0,
+    "answer": "The song that came out ahead of The Wanted's \"Lightning\" on the UK Singles Chart was released on their second album \"Battleground\"."
+  },
+  {
+    "id": "5ae40b2b55429970de88d8b3",
+    "row": 287,
+    "request_sha256": "6f5d97a43342ad9c8f2bce418a90bcdf52e40e29d7ae00c88fe44ec39726f119",
+    "em": 1,
+    "answer": "California Polytechnic State University"
+  },
+  {
+    "id": "5a82a55955429966c78a6a70",
+    "row": 288,
+    "request_sha256": "2eb9d4a28bbe0b246313b632e08650e23f326b6ef0e3df8e6239848d9972e305",
+    "em": 0,
+    "answer": "Golden Nugget, Inc."
+  },
+  {
+    "id": "5a8a09565542992d82986e66",
+    "row": 289,
+    "request_sha256": "da98bafe8034bc1f88b6f1aed27b802d4df785953cc25eeed2d1c0bc4d6682b8",
+    "em": 0,
+    "answer": "Sunyani"
+  },
+  {
+    "id": "5a7261635542997f8278398a",
+    "row": 295,
+    "request_sha256": "ab6f7be905ee8079d6849f7877da7751d8e63970dd4977b338e7964b95383508",
+    "em": 0,
+    "answer": "Utena"
+  },
+  {
+    "id": "5ae748d1554299572ea547b0",
+    "row": 296,
+    "request_sha256": "6ceff9e9214af24ffce37224ecae42f4720e6b92254432238faf670b685e5190",
+    "em": 0,
+    "answer": "1973"
+  },
+  {
+    "id": "5a7746cf5542994aec3b7263",
+    "row": 297,
+    "request_sha256": "4c9c7eb0b0d044f144ebf4fb80f91ad0814f982dc30a37c7a327b4a59d9a977e",
+    "em": 0,
+    "answer": "The Sisters of the Community of St Mary the Virgin."
+  },
+  {
+    "id": "5a776a7055429966f1a36d32",
+    "row": 298,
+    "request_sha256": "3053ab0b473a4e00f5bf4899149c90f22e8b5fd48b6dfac2f6a8c5056e600f0b",
+    "em": 0,
+    "answer": "Pyotr Kapitsa"
+  },
+  {
+    "id": "5ac2ffea55429921a00ab0cc",
+    "row": 305,
+    "request_sha256": "a451a17386e74ab762508c64efebf5cacffd08d928c498fc85d0fd2239acfcc3",
+    "em": 0,
+    "answer": "Northside of Memphis, Tennessee"
+  },
+  {
+    "id": "5a8173fa554299260e20a28e",
+    "row": 307,
+    "request_sha256": "d87aff7ff606aa7f29438d12adefbd8a88bf724b5a07e450ed1e07dbf0660f1f",
+    "em": 1,
+    "answer": "Yes"
+  },
+  {
+    "id": "5a8be8215542995e66a47518",
+    "row": 308,
+    "request_sha256": "39843604868b65d28cbfa97f524b63f4e6b96346fe7723518b2dae2c7c012404",
+    "em": 1,
+    "answer": "Omega SA"
+  },
+  {
+    "id": "5ae515bb55429913cc204584",
+    "row": 311,
+    "request_sha256": "cc9891af17292d9aa95e8379ce62081373c9e91cadc1de5a189adf459e76d894",
+    "em": 0,
+    "answer": "The British philosopher did not die until 1951."
+  },
+  {
+    "id": "5addf9e05542997dc79070f9",
+    "row": 313,
+    "request_sha256": "685213eecac2d7de2ce01bbbc65042429b3bb2257c030eb9302efa0085c34278",
+    "em": 0,
+    "answer": "Tri Tac Games"
+  },
+  {
+    "id": "5ae1f17e554299234fd04349",
+    "row": 314,
+    "request_sha256": "130bd3d9284a5ce7e67cc86e5617f08b2e5fb2db563570249cb66edcdccf589f",
+    "em": 0,
+    "answer": "Truro Cathedral"
+  },
+  {
+    "id": "5abed4d55542990832d3a0e0",
+    "row": 315,
+    "request_sha256": "6f02573021187e15bf572d81882b06d3f49795074fe08dd11df97a12bcd0941a",
+    "em": 1,
+    "answer": "Yes"
+  },
+  {
+    "id": "5add2dae5542992c1e3a2558",
+    "row": 316,
+    "request_sha256": "160ee3f5aae590d8fe0e9f8d816d9456611e8144926d6c6689ccd07ff51f704f",
+    "em": 0,
+    "answer": "10 Hudson Yards"
+  },
+  {
+    "id": "5a81d92f554299676cceb0f9",
+    "row": 318,
+    "request_sha256": "456843d445a4f0f53fc34baf05e4765219ff04e9149321f3fbb94646c938c7f6",
+    "em": 0,
+    "answer": "The 17th Street Canal and the Beaver and Erie Canal are located in New Orleans, Louisiana."
+  },
+  {
+    "id": "5a7a73e45542996c55b2ddb6",
+    "row": 319,
+    "request_sha256": "d9ae7d457504090921a59abaab196705d08724b0526f04100c7c425f32498167",
+    "em": 0,
+    "answer": "Evan Buliung played the character Aragorn, who is based on the character written by Neil Gaiman."
+  },
+  {
+    "id": "5a8a19c45542992e4fca8501",
+    "row": 324,
+    "request_sha256": "08b096fa3406639ad54721490f8bec8cb06606f1ff6911d54a149b148fcafd98",
+    "em": 0,
+    "answer": "No, neither The Pogues nor Pillar is an electronic dance music group."
+  },
+  {
+    "id": "5abefbc15542990832d3a117",
+    "row": 325,
+    "request_sha256": "a503d51cf38ce61b6454153e08c69624d098cd0c0ef523189563c482cb7d5fef",
+    "em": 0,
+    "answer": "May 7, 2009"
+  },
+  {
+    "id": "5abf42f75542993fe9a41dee",
+    "row": 327,
+    "request_sha256": "3b791f6ab4195923e9af060a5233fb746161cce3c1028b1e5996033aabcff116",
+    "em": 1,
+    "answer": "Panicum"
+  },
+  {
+    "id": "5abe0e4e55429976d4830a62",
+    "row": 328,
+    "request_sha256": "acef862ec45025e67eb669f533c59e816b3b082903cce8ef9904d8540b0ee909",
+    "em": 0,
+    "answer": "Tim O'Kelly was cast in a film because he resembled the killer nicknamed Charles Whitman."
+  },
+  {
+    "id": "5a8f7c9a55429918e830d239",
+    "row": 332,
+    "request_sha256": "8e773b4a5da13fdee467fc6b7930f8cbdd40d4c6c45f175597b68ee821c8ff53",
+    "em": 0,
+    "answer": "Don Looney and DeSean Jackson both played for the Philadelphia Eagles."
+  },
+  {
+    "id": "5add6b595542992200553b0c",
+    "row": 334,
+    "request_sha256": "432b7d5aefab35ef921cfbd41e5293ce4fb7aa2771435a22800c6fab0c780ea4",
+    "em": 1,
+    "answer": "Atlanta, Georgia"
+  },
+  {
+    "id": "5ab4bea15542990594ba9cae",
+    "row": 338,
+    "request_sha256": "b24e5ec56607d10c795217bc71035b8f311734ca273407dfefce5cd1d20bc16e",
+    "em": 1,
+    "answer": "Dublin"
+  },
+  {
+    "id": "5a74994a55429974ef308c2e",
+    "row": 345,
+    "request_sha256": "5e593b3c274f8b0cd3c73e1d7b8eb1614c1748f0b842758dc35ad7d59debdd5a",
+    "em": 1,
+    "answer": "Charlie Wilson"
+  },
+  {
+    "id": "5ac3c264554299204fd21e37",
+    "row": 346,
+    "request_sha256": "09aaf3efd0e18e0f3e24879c2686fcec81b8be3c3f77e0537528e80eaa4efc1c",
+    "em": 0,
+    "answer": "Greenwood"
+  },
+  {
+    "id": "5a8c90db554299653c1aa0bf",
+    "row": 348,
+    "request_sha256": "151d7cd8a76eeec0fce502f142c0cbb76392344e09f8b7ce318c46bc22f189b3",
+    "em": 0,
+    "answer": "No, the building at 200 West Street is not taller than the one at 888 7th Avenue."
+  },
+  {
+    "id": "5a80b0565542996402f6a5f0",
+    "row": 350,
+    "request_sha256": "b14f5e185979aef5fbad39e3d16c62dd520380917ecdfdc7494d9af9b4b040f3",
+    "em": 1,
+    "answer": "Adorable"
+  },
+  {
+    "id": "5ae0f3b955429920d523424e",
+    "row": 353,
+    "request_sha256": "be004105cd916b065655902d1c9a9bfa5912ab037f8a01422b5fdc39fbde16f6",
+    "em": 0,
+    "answer": "No, The Writer is a magazine while Jewish Currents is a progressive, secular Jewish quarterly magazine."
+  },
+  {
+    "id": "5a83438955429966c78a6b61",
+    "row": 354,
+    "request_sha256": "5084a9840b4181c71f0ba29e044a244d31428ab05357d23e976f0b5efda022e3",
+    "em": 0,
+    "answer": "Al Lewis"
+  },
+  {
+    "id": "5ae0847455429945ae959394",
+    "row": 366,
+    "request_sha256": "a94beb875b3d92e0abb5b402717aa95a329b74e4ca5885e333b9765c36ddc5b1",
+    "em": 0,
+    "answer": "Yes"
+  },
+  {
+    "id": "5a78ce5d55429974737f78ac",
+    "row": 370,
+    "request_sha256": "681a2465c971465b9d66fd581824ea1c0f3c498beacff1d6729e35ae50297be2",
+    "em": 0,
+    "answer": "Denmark"
+  },
+  {
+    "id": "5a8d12ca5542994ba4e3dbe2",
+    "row": 377,
+    "request_sha256": "53c45b634ca1130e0e0b7658a0e6c6d6f026cd3775104189711aed27e527c398",
+    "em": 0,
+    "answer": "Nairobi"
+  },
+  {
+    "id": "5adca0845542994d58a2f684",
+    "row": 378,
+    "request_sha256": "09447e3450cf370852fc398c010741018bc21b768ca4c5b4593f8a5c262de77c",
+    "em": 0,
+    "answer": "2009"
+  },
+  {
+    "id": "5ab2e9b4554299340b525565",
+    "row": 379,
+    "request_sha256": "05404f37f69c284e22dc6ceb3a05d64a2db3f624b156dd40606914fc61f472ae",
+    "em": 1,
+    "answer": "Dominican"
+  },
+  {
+    "id": "5add6f975542992200553b18",
+    "row": 381,
+    "request_sha256": "3c37342cc411b8c090c62fa34abcb3e8c635e474dbe3837243561f67d8e92f7d",
+    "em": 0,
+    "answer": "1034"
+  },
+  {
+    "id": "5ac0e0c75542997d64295a6e",
+    "row": 382,
+    "request_sha256": "30d1c20bad12a07d9e27afc3ee8daf7b0d6318a3d14b0e8f18276021e6ed48e8",
+    "em": 0,
+    "answer": "2016"
+  },
+  {
+    "id": "5a846da0554299334474611e",
+    "row": 383,
+    "request_sha256": "c792950651f8b86d492fe89dc426e14a7c49826548b846515c69363e00c0a64b",
+    "em": 1,
+    "answer": "St. Louis Cardinals"
+  },
+  {
+    "id": "5adbe27c55429947ff173854",
+    "row": 389,
+    "request_sha256": "a6838374e89bc0d0208f3e35358ecd69b754626e343b037c67337b87630aa901",
+    "em": 0,
+    "answer": "Cal Poly Pomona University has more campuses."
+  },
+  {
+    "id": "5ab54e145542992aa134a2a1",
+    "row": 391,
+    "request_sha256": "864ae619a48f538fcf69305fc0367cb03b8f11bb75fcd940633cd4e0dcb26555",
+    "em": 0,
+    "answer": "Cumberland Gap"
+  },
+  {
+    "id": "5adc2f53554299438c868d6d",
+    "row": 392,
+    "request_sha256": "c70878f9ce6db1343f6bcab731fd7190b3c7f5f59e1f7923c2d265a966b83ec0",
+    "em": 0,
+    "answer": "No, they were not made in the same year."
+  },
+  {
+    "id": "5a8b6a5155429949d91db5a3",
+    "row": 393,
+    "request_sha256": "3c19625c6e4ff101bfa16532a0e9228652969308c8df4bea61caab153c41353c",
+    "em": 1,
+    "answer": "Nia Sanchez"
+  },
+  {
+    "id": "5ae3f7575542995dadf24277",
+    "row": 396,
+    "request_sha256": "27496845622f4d9de2ce71d4179232a11a83947420d9077de69ac5caa1f44691",
+    "em": 0,
+    "answer": "Pittosporum"
+  },
+  {
+    "id": "5abc19705542993a06baf86e",
+    "row": 399,
+    "request_sha256": "72fb05b3b40a7b3a09311e3bf594478189142878f9a0f32e12e75bab1c68165a",
+    "em": 0,
+    "answer": "Halina Reijn"
+  },
+  {
+    "id": "5adbe1a7554299438c868cc3",
+    "row": 401,
+    "request_sha256": "b5dae9738974f3cd465b062cacf036bebf7a670a52919b31859c3aa4b1f783a6",
+    "em": 1,
+    "answer": "Lowe's"
+  },
+  {
+    "id": "5a8f799d55429918e830d22d",
+    "row": 404,
+    "request_sha256": "7994bde9e775e476fabbff9f3c3e1e5050b4ee4d15332b190f15418816edebba",
+    "em": 1,
+    "answer": "Myrsine"
+  },
+  {
+    "id": "5aba7bb4554299232ef4a2ee",
+    "row": 406,
+    "request_sha256": "25ef7dfcd735c13ea7f1ea5910aa731f7169083527396e8f9ddd9d0798410b7b",
+    "em": 0,
+    "answer": "The 59th Infantry Division covered the deployment of the 35th Infantry during Operation Overlord in World War II."
+  },
+  {
+    "id": "5abbcba05542992ccd8e7fa3",
+    "row": 410,
+    "request_sha256": "d34c08612bd2058aa8662031b29480df6cca708f8f0b81b62b5aa9a5cd28bf38",
+    "em": 0,
+    "answer": "Lever Brothers merged with Lever Zeepfabrieken N.V. to create an Indonesian soap factory."
+  },
+  {
+    "id": "5a7fc70155429969796c1b59",
+    "row": 413,
+    "request_sha256": "78f24008054c7a83e5d86e0e5ddb3d04110fcdb9592591e279f18bc694b18b77",
+    "em": 1,
+    "answer": "AngloGold Ashanti"
+  },
+  {
+    "id": "5a721e0e55429971e9dc928d",
+    "row": 423,
+    "request_sha256": "e337d6a6a43004f0d67ead8353ae118571bcf77eaace76386b793ae1a61df2ae",
+    "em": 0,
+    "answer": "Tufts University was founded first."
+  },
+  {
+    "id": "5a8b57f25542995d1e6f1371",
+    "row": 426,
+    "request_sha256": "76d7e805b01bafd04a5078f21f522b9371f27f6aa1e1a213b24ef721ef84af84",
+    "em": 0,
+    "answer": "No, they were not of the same nationality."
+  },
+  {
+    "id": "5abe65e25542993f32c2a101",
+    "row": 427,
+    "request_sha256": "c21e4ed4caa3142a4de5197fda2dbc4c9c3c318b50dfa4d306102317d9e2a8d8",
+    "em": 0,
+    "answer": "Cincinnati"
+  },
+  {
+    "id": "5a7b68525542997c3ec97151",
+    "row": 430,
+    "request_sha256": "18e9bf932c0130e35cef96aadc1c1a7b4aad5733c230cfbd039dc15a3bcc0e28",
+    "em": 0,
+    "answer": "Mazzy Star of Pendragon has been around longer."
+  },
+  {
+    "id": "5ac532335542994611c8b41c",
+    "row": 433,
+    "request_sha256": "44a10634d15959edd05dcc9baa2cf7176a6e84b05fe4c3e0dca7cdfb1c31fe74",
+    "em": 1,
+    "answer": "Marktown"
+  },
+  {
+    "id": "5ae14cf05542990adbacf742",
+    "row": 438,
+    "request_sha256": "cd244f39478c355283fa2b69d6d68aab16efe25aa700e0e3c8c5f57878359669",
+    "em": 1,
+    "answer": "British"
+  },
+  {
+    "id": "5a8a5c0d554299515336137b",
+    "row": 444,
+    "request_sha256": "46f9247293fa67301ad99218b38504b33d95e977dbb010fa265a40a0ad46adf8",
+    "em": 0,
+    "answer": "Elsie Audrey Mossom"
+  },
+  {
+    "id": "5a7336d05542992359bc3293",
+    "row": 457,
+    "request_sha256": "1f8d88bc87d3bc2d0a6ab8de5c0255dbbd22e705e0724329ae0551da608ea73a",
+    "em": 1,
+    "answer": "Washington, D.C."
+  },
+  {
+    "id": "5ae5086d55429908b63264eb",
+    "row": 458,
+    "request_sha256": "c1e46f9484a9d239e3af06f620868236a03e6f318273bfb3b2051f27bf13de78",
+    "em": 0,
+    "answer": "October 29, 1986"
+  },
+  {
+    "id": "5ae721c15542996d980e7cbc",
+    "row": 459,
+    "request_sha256": "76df9d3812e11818b071077d2b4ba367c48340dd6db059df61de8c8cbe1b677f",
+    "em": 0,
+    "answer": "1954 FIFA World Cup"
+  },
+  {
+    "id": "5a8d9573554299068b959d51",
+    "row": 460,
+    "request_sha256": "bdbc0d07a65843661883dbd48031c62dd669943e0a2074c0806754f40cdfad12",
+    "em": 0,
+    "answer": "The Five Boroughs of the Danelaw commemorates the capturing of the five main towns of Danish Mercia."
+  },
+  {
+    "id": "5a77e9c055429949eeb29fa6",
+    "row": 464,
+    "request_sha256": "31363ebb0ed3b57539fea54f61301b5ac173a49d672f23a23662832a31e10fcd",
+    "em": 0,
+    "answer": "Hazel Keech"
+  },
+  {
+    "id": "5a8901a2554299515336125a",
+    "row": 465,
+    "request_sha256": "a4d5a6f9f36558ab627d9cce10ce0486e02a2206d779580771d36611635286ed",
+    "em": 0,
+    "answer": "Wendigo Psychosis"
+  },
+  {
+    "id": "5a76387d554299109176e6ba",
+    "row": 467,
+    "request_sha256": "be40ea176b9ce8c474ff5a6775eb7d30c848dcff9d3d6b491c8a80016298438e",
+    "em": 0,
+    "answer": "Ava DuVernay was born first."
+  },
+  {
+    "id": "5a83a31c554299123d8c2179",
+    "row": 468,
+    "request_sha256": "23a26c2836e0a3a2e1ee457acb2c9c317c805e271acec01fe9b56bc2cbc5dd0a",
+    "em": 1,
+    "answer": "Adam Levine"
+  },
+  {
+    "id": "5a74701655429979e2882952",
+    "row": 470,
+    "request_sha256": "47085c673cfedd9d09692f70ac269997f8e956df9a82728879c35cfd09067104",
+    "em": 0,
+    "answer": "White Zombie"
+  },
+  {
+    "id": "5ae206c45542994d89d5b311",
+    "row": 472,
+    "request_sha256": "9b098a5977b7a53879f2d7f7414f926b48b3147bf14f29afa25c120824f74bcd",
+    "em": 0,
+    "answer": "Fight for My Way"
+  },
+  {
+    "id": "5ae7b6055542993210983f00",
+    "row": 478,
+    "request_sha256": "930a166f816011d64bf09c77578059700eb9ca5c19a5704b987b0456883d7a28",
+    "em": 1,
+    "answer": "La Familia Michoacana"
+  },
+  {
+    "id": "5ab3c53955429969a97a81b9",
+    "row": 480,
+    "request_sha256": "df8ec2479725de646a48e3a129f08887970b0ffe2c522aef8ef818aac54fc24c",
+    "em": 0,
+    "answer": "Alex Sink won the special election in 2014 to replace Bill Young."
+  },
+  {
+    "id": "5a70f6425542994082a3e44c",
+    "row": 482,
+    "request_sha256": "a2913d8938ad9b940f2b0ee1933f6a052af79f39d08802887332e294f64b9645",
+    "em": 0,
+    "answer": "Chevrolet Corvette (C7)"
+  },
+  {
+    "id": "5ae5e8dc554299546bf82fbe",
+    "row": 483,
+    "request_sha256": "7f6041119f9cb275bbbc2459aef3a63781c22393841f736131564ce95725a064",
+    "em": 0,
+    "answer": "Hakim Jamal"
+  },
+  {
+    "id": "5a8b6eba55429950cd6afcfc",
+    "row": 484,
+    "request_sha256": "a2e26c92974682ff780ce4b7a402d0713d0e9b23a0e35477860f0b1ca7cbf637",
+    "em": 0,
+    "answer": "Sean Frazier served as deputy athletic director at the University of Wisconsin–Madison under athletic director Barry Alvarez, who stepped down after the 2005 season."
+  },
+  {
+    "id": "5a8badef554299240d9c2080",
+    "row": 485,
+    "request_sha256": "525b426eae639708b8160c95aaf282eb8986d95f7b251fcdf317c0c217e5ad9a",
+    "em": 1,
+    "answer": "Elton John"
+  },
+  {
+    "id": "5ac2a41e55429967731025d0",
+    "row": 486,
+    "request_sha256": "5fd37c3fb5eea50e9f9a00bdebce812dad01b160f182d5d5718cacd13ddb39d4",
+    "em": 0,
+    "answer": "1926"
+  },
+  {
+    "id": "5ab9c3e1554299753720f852",
+    "row": 487,
+    "request_sha256": "1c310c12f20519befc05e65265e6d8aec0fde9cb8357275e2fdee22e6e02210a",
+    "em": 0,
+    "answer": "Norway"
+  },
+  {
+    "id": "5a86769c5542994775f60776",
+    "row": 488,
+    "request_sha256": "69aced03fa255bf677a35f518284d33836834109117ad683acbb7573c8cce435",
+    "em": 0,
+    "answer": "Kurt Vonnegut"
+  },
+  {
+    "id": "5a74c3f455429979e2882a0a",
+    "row": 490,
+    "request_sha256": "8d2912b3877593c619f2574dfe2d5208f7e8974635ca57eac94272796739245a",
+    "em": 0,
+    "answer": "FLEXcon is a worldwide manufacturer of pressure-sensitive film products, but no specific product by FLEXcon represents data by geometric patterns as described in the text."
+  },
+  {
+    "id": "5abd6db755429933744ab7d0",
+    "row": 497,
+    "request_sha256": "52714c5e8307f0e9f7cb72d5e3ed0dcbc038893353d35f5035e66ae10b932aba",
+    "em": 0,
+    "answer": "The author of \"The Sunlight on the Garden\" is American."
+  },
+  {
+    "id": "5add2eab5542992ae4cec4da",
+    "row": 498,
+    "request_sha256": "6da1ed02c728986da3bb7782d2ae2a6c9e3380879c9a261bd865c41002791573",
+    "em": 0,
+    "answer": "Taiwanese"
+  }
+]

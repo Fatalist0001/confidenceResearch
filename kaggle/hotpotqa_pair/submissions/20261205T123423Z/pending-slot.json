@@ -1,0 +1,11 @@
+{
+  "submitted": false,
+  "reason": "Maximum batch GPU session count of 2 reached",
+  "intended_kernel": "odinodinodin/hotpotqa-lfm26b-20261205t123423z",
+  "dataset_status": "ready",
+  "corrected_bos_id": 124894,
+  "kernel_timeout_s": 7200,
+  "max_gpu_hours": 4,
+  "user_authorized_retry": true,
+  "jev_and_probe_deferred": true
+}

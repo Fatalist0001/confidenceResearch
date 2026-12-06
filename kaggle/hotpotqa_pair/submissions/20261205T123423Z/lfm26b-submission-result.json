@@ -1,0 +1,6 @@
+{
+  "name": "lfm26b",
+  "returncode": 0,
+  "stdout": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+  "stderr": ""
+}

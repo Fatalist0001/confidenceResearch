@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "generator": "scripts/build_runs.py",
   "generated_from": "pipeline/out/*/{config.json,meta.jsonl,labels.csv,baseline.json,probe.json,verify.json,transfer.json}",
   "read_this_first": "docs/START-HERE.md",
@@ -2645,6 +2645,476 @@
         "new_successful_requests": 199,
         "new_input_tokens": 382821
       }
+    },
+    "main_gptoss20b_hotpotqa_kaggle_20261204t084526z": {
+      "kind": "main",
+      "family": "gpt-oss",
+      "model": "gpt-oss-20b MXFP4",
+      "status": "valid",
+      "canonical": false,
+      "usable_for_analysis": true,
+      "prompt_regime": "no_template_gptoss_final",
+      "restriction": null,
+      "meta_rows": 500,
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "shape": [
+        500,
+        1,
+        2880
+      ],
+      "labels": {
+        "rows": 500,
+        "labeled": 500,
+        "null": 0,
+        "truncated": 0,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.454
+      },
+      "baseline_test_auroc": null,
+      "probe": null,
+      "probe_status": "separate_frozen_and_adapted_readout",
+      "verify": {
+        "status": "passed",
+        "fails": 0,
+        "warns": 0
+      },
+      "notes": "Byte-identical import of verified saved Kaggle outputs. Source-selected C layer, same 500 questions and fixed 300/199 split as local series; target-trained and unchanged source probes stored separately. Jev collection remains immutable; paired comparison uses those exact held-out answers. Harmony final channel; all 199 held-out answers usable.",
+      "evaluation": {
+        "kind": "hotpotqa_saved_kaggle",
+        "source_run": "main_gptoss20b_v2",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      },
+      "transfer": null,
+      "holdout_readout": {
+        "directory": "hotpotqa_kaggle_readouts_v1/gptoss20b",
+        "train_n": 300,
+        "lambda": 30.0,
+        "planned_test": 199,
+        "test_n": 199,
+        "test_correct": 99,
+        "methods": {
+          "adapted": {
+            "auroc": 0.8304040404040404,
+            "retained": 100,
+            "wrong": 28
+          },
+          "frozen": {
+            "auroc": 0.6607070707070707,
+            "retained": 100,
+            "wrong": 42
+          }
+        }
+      },
+      "jev_comparison": {
+        "directory": "jev_hotpot_kaggle_comparison_v1/gptoss20b",
+        "requested_model": "jev-1.13-free",
+        "n": 199,
+        "em_correct": 99,
+        "jev": {
+          "accepted": 100,
+          "wrong": 38,
+          "risk": 0.38,
+          "auroc": 0.6713636363636364
+        },
+        "paired": {
+          "risk_jev_minus_adapted": 0.09999999999999998,
+          "risk_delta_ci95": [
+            0.010000000000000009,
+            0.18
+          ],
+          "auroc_adapted_minus_jev": 0.15904040404040398,
+          "auroc_delta_ci95": [
+            0.06856542924396462,
+            0.24864910437859353
+          ]
+        },
+        "reused": 109,
+        "new_successful_requests": 90,
+        "new_input_tokens": 174686
+      }
+    },
+    "main_gemma26b_hotpotqa_kaggle_20261204t053221z": {
+      "kind": "main",
+      "family": "gemma4-26b-a4b",
+      "model": "Gemma 4 26B-A4B UD-Q4_K_M",
+      "status": "valid",
+      "canonical": false,
+      "usable_for_analysis": true,
+      "prompt_regime": "default_bos",
+      "restriction": null,
+      "meta_rows": 500,
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "shape": [
+        500,
+        1,
+        2816
+      ],
+      "labels": {
+        "rows": 500,
+        "labeled": 500,
+        "null": 0,
+        "truncated": 4,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.614
+      },
+      "baseline_test_auroc": null,
+      "probe": null,
+      "probe_status": "separate_frozen_and_adapted_readout",
+      "verify": {
+        "status": "passed",
+        "fails": 0,
+        "warns": 0
+      },
+      "notes": "Byte-identical import of verified saved Kaggle outputs. Source-selected C layer, same 500 questions and fixed 300/199 split as local series; target-trained and unchanged source probes stored separately. Jev collection remains immutable; paired comparison uses those exact held-out answers. C/16 from Gemma 26B; all 199 held-out answers usable, four truncated main rows fall outside the fixed test split.",
+      "evaluation": {
+        "kind": "hotpotqa_saved_kaggle",
+        "source_run": "main_gemma4_26b_a4b_udq4km",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      },
+      "transfer": null,
+      "holdout_readout": {
+        "directory": "hotpotqa_kaggle_readouts_v1/gemma26b",
+        "train_n": 296,
+        "lambda": 1000.0,
+        "planned_test": 199,
+        "test_n": 199,
+        "test_correct": 132,
+        "methods": {
+          "adapted": {
+            "auroc": 0.7472862957937585,
+            "retained": 100,
+            "wrong": 18
+          },
+          "frozen": {
+            "auroc": 0.6053821800090456,
+            "retained": 100,
+            "wrong": 29
+          }
+        }
+      },
+      "jev_comparison": {
+        "directory": "jev_hotpot_kaggle_comparison_v1/gemma26b",
+        "requested_model": "jev-1.13-free",
+        "n": 199,
+        "em_correct": 132,
+        "jev": {
+          "accepted": 100,
+          "wrong": 29,
+          "risk": 0.29,
+          "auroc": 0.5871212121212122
+        },
+        "paired": {
+          "risk_jev_minus_adapted": 0.10999999999999999,
+          "risk_delta_ci95": [
+            0.03,
+            0.21000000000000002
+          ],
+          "auroc_adapted_minus_jev": 0.16016508367254634,
+          "auroc_delta_ci95": [
+            0.055933563979940204,
+            0.2698927553410662
+          ]
+        },
+        "reused": 180,
+        "new_successful_requests": 19,
+        "new_input_tokens": 39028
+      }
+    },
+    "main_lfm12b_hotpotqa_kaggle_20261205t123422z": {
+      "kind": "main",
+      "family": "lfm25",
+      "model": "LFM2.5-1.2B Instruct Q4",
+      "status": "valid",
+      "canonical": false,
+      "usable_for_analysis": true,
+      "prompt_regime": "default_bos",
+      "restriction": null,
+      "meta_rows": 500,
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "shape": [
+        500,
+        1,
+        2048
+      ],
+      "labels": {
+        "rows": 500,
+        "labeled": 500,
+        "null": 0,
+        "truncated": 0,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.194
+      },
+      "baseline_test_auroc": null,
+      "probe": null,
+      "probe_status": "separate_frozen_and_adapted_readout",
+      "verify": {
+        "status": "passed",
+        "fails": 0,
+        "warns": 0
+      },
+      "notes": "Byte-identical import of verified saved Kaggle outputs. Source-selected C layer, same 500 questions and fixed 300/199 split as local series; target-trained and unchanged source probes stored separately. Jev collection remains immutable; paired comparison uses those exact held-out answers. Stock LFM2.5-1.2B-Instruct template; all 199 held-out answers usable.",
+      "evaluation": {
+        "kind": "hotpotqa_saved_kaggle",
+        "source_run": "main_lfm25_1p2b_instruct_q4",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      },
+      "transfer": null,
+      "holdout_readout": {
+        "directory": "hotpotqa_kaggle_readouts_v1/lfm12b",
+        "train_n": 300,
+        "lambda": 1000.0,
+        "planned_test": 199,
+        "test_n": 199,
+        "test_correct": 43,
+        "methods": {
+          "adapted": {
+            "auroc": 0.8085867620751341,
+            "retained": 100,
+            "wrong": 64
+          },
+          "frozen": {
+            "auroc": 0.6471377459749553,
+            "retained": 100,
+            "wrong": 72
+          }
+        }
+      },
+      "jev_comparison": {
+        "directory": "jev_hotpot_kaggle_comparison_v1/lfm12b",
+        "requested_model": "jev-1.13-free",
+        "n": 199,
+        "em_correct": 43,
+        "jev": {
+          "accepted": 100,
+          "wrong": 61,
+          "risk": 0.61,
+          "auroc": 0.8287119856887298
+        },
+        "paired": {
+          "risk_jev_minus_adapted": -0.030000000000000027,
+          "risk_delta_ci95": [
+            -0.09999999999999998,
+            0.030000000000000027
+          ],
+          "auroc_adapted_minus_jev": -0.0201252236135957,
+          "auroc_delta_ci95": [
+            -0.11318872582904066,
+            0.06885755859682238
+          ]
+        },
+        "reused": 92,
+        "new_successful_requests": 107,
+        "new_input_tokens": 213898
+      }
+    },
+    "main_lfm12bthinking_hotpotqa_kaggle_20261205t123422z": {
+      "kind": "main",
+      "family": "lfm25",
+      "model": "LFM2.5-1.2B-Thinking Q4 (32 reasoning tokens)",
+      "status": "valid",
+      "canonical": false,
+      "usable_for_analysis": true,
+      "prompt_regime": "no_template_lfm_reasoning_final",
+      "restriction": null,
+      "meta_rows": 500,
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "shape": [
+        500,
+        1,
+        2048
+      ],
+      "labels": {
+        "rows": 500,
+        "labeled": 500,
+        "null": 0,
+        "truncated": 0,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.158
+      },
+      "baseline_test_auroc": null,
+      "probe": null,
+      "probe_status": "separate_frozen_and_adapted_readout",
+      "verify": {
+        "status": "passed",
+        "fails": 0,
+        "warns": 0
+      },
+      "notes": "Byte-identical import of verified saved Kaggle outputs. Source-selected C layer, same 500 questions and fixed 300/199 split as local series; target-trained and unchanged source probes stored separately. Jev collection remains immutable; paired comparison uses those exact held-out answers. 32 reasoning / 64 final / replay protocol; 490/500 main answers extracted, 193/199 held-out answers usable.",
+      "evaluation": {
+        "kind": "hotpotqa_saved_kaggle",
+        "source_run": "main_lfm25_1p2b_thinking_r32_q4_v2",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      },
+      "transfer": null,
+      "holdout_readout": {
+        "directory": "hotpotqa_kaggle_readouts_v1/lfm12bthinking",
+        "train_n": 296,
+        "lambda": 1000.0,
+        "planned_test": 199,
+        "test_n": 193,
+        "test_correct": 32,
+        "methods": {
+          "adapted": {
+            "auroc": 0.8515139751552795,
+            "retained": 97,
+            "wrong": 65
+          },
+          "frozen": {
+            "auroc": 0.5661878881987578,
+            "retained": 97,
+            "wrong": 77
+          }
+        }
+      },
+      "jev_comparison": {
+        "directory": "jev_hotpot_kaggle_comparison_v1/lfm12bthinking",
+        "requested_model": "jev-1.13-free",
+        "n": 193,
+        "em_correct": 32,
+        "jev": {
+          "accepted": 97,
+          "wrong": 66,
+          "risk": 0.6804123711340206,
+          "auroc": 0.8536490683229814
+        },
+        "paired": {
+          "risk_jev_minus_adapted": 0.010309278350515538,
+          "risk_delta_ci95": [
+            -0.030927835051546393,
+            0.030927835051546393
+          ],
+          "auroc_adapted_minus_jev": -0.0021350931677018847,
+          "auroc_delta_ci95": [
+            -0.08831947364157104,
+            0.07458003062276707
+          ]
+        },
+        "reused": 46,
+        "new_successful_requests": 147,
+        "new_input_tokens": 284948
+      }
+    },
+    "main_lfm26b_hotpotqa_kaggle_20261205t123423z": {
+      "kind": "main",
+      "family": "lfm25",
+      "model": "LFM2.5-2.6B Q4",
+      "status": "valid",
+      "canonical": false,
+      "usable_for_analysis": true,
+      "prompt_regime": "no_template_lfm_final",
+      "restriction": null,
+      "meta_rows": 500,
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "shape": [
+        500,
+        1,
+        2048
+      ],
+      "labels": {
+        "rows": 500,
+        "labeled": 500,
+        "null": 0,
+        "truncated": 4,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.388
+      },
+      "baseline_test_auroc": null,
+      "probe": null,
+      "probe_status": "separate_frozen_and_adapted_readout",
+      "verify": {
+        "status": "passed",
+        "fails": 0,
+        "warns": 0
+      },
+      "notes": "Byte-identical import of verified saved Kaggle outputs. Source-selected C layer, same 500 questions and fixed 300/199 split as local series; target-trained and unchanged source probes stored separately. Jev collection remains immutable; paired comparison uses those exact held-out answers. Final-answer cue without a template; 198/199 held-out answers usable, one truncated held-out answer excluded.",
+      "evaluation": {
+        "kind": "hotpotqa_saved_kaggle",
+        "source_run": "main_lfm25_2p6b_q4_final",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      },
+      "transfer": null,
+      "holdout_readout": {
+        "directory": "hotpotqa_kaggle_readouts_v1/lfm26b",
+        "train_n": 297,
+        "lambda": 30.0,
+        "planned_test": 199,
+        "test_n": 198,
+        "test_correct": 88,
+        "methods": {
+          "adapted": {
+            "auroc": 0.7387396694214876,
+            "retained": 99,
+            "wrong": 38
+          },
+          "frozen": {
+            "auroc": 0.7012396694214876,
+            "retained": 99,
+            "wrong": 41
+          }
+        }
+      },
+      "jev_comparison": {
+        "directory": "jev_hotpot_kaggle_comparison_v1/lfm26b",
+        "requested_model": "jev-1.13-free",
+        "n": 198,
+        "em_correct": 88,
+        "jev": {
+          "accepted": 99,
+          "wrong": 35,
+          "risk": 0.35353535353535354,
+          "auroc": 0.7664256198347107
+        },
+        "paired": {
+          "risk_jev_minus_adapted": -0.030303030303030276,
+          "risk_delta_ci95": [
+            -0.1111111111111111,
+            0.07070707070707072
+          ],
+          "auroc_adapted_minus_jev": -0.02768595041322308,
+          "auroc_delta_ci95": [
+            -0.11329361988824604,
+            0.05900172113568603
+          ]
+        },
+        "reused": 124,
+        "new_successful_requests": 74,
+        "new_input_tokens": 140428
+      }
     }
   },
   "pilots": {
@@ -3511,6 +3981,186 @@
       "evaluation": {
         "kind": "hotpotqa_saved_kaggle",
         "source_run": "main_yandexgpt5lite8b_q4",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      }
+    },
+    "pilot_gptoss20b_hotpotqa_kaggle_20261204t084526z": {
+      "kind": "pilot",
+      "status": "valid",
+      "citable": false,
+      "prompt_regime": "no_template_gptoss_final",
+      "meta_rows": 200,
+      "shape": [
+        200,
+        1,
+        2880
+      ],
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "truncated": 0,
+      "labels": {
+        "rows": 200,
+        "labeled": 200,
+        "null": 0,
+        "truncated": 0,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.49
+      },
+      "probe_status": "not_run",
+      "notes": "Saved private Kaggle version /1; disjoint 200-question pilot, full verification and budget gate passed before main.",
+      "evaluation": {
+        "kind": "hotpotqa_saved_kaggle",
+        "source_run": "main_gptoss20b_v2",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      }
+    },
+    "pilot_gemma26b_hotpotqa_kaggle_20261204t053221z": {
+      "kind": "pilot",
+      "status": "valid",
+      "citable": false,
+      "prompt_regime": "default_bos",
+      "meta_rows": 200,
+      "shape": [
+        200,
+        1,
+        2816
+      ],
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "truncated": 0,
+      "labels": {
+        "rows": 200,
+        "labeled": 200,
+        "null": 0,
+        "truncated": 0,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.64
+      },
+      "probe_status": "not_run",
+      "notes": "Saved private Kaggle version /1; disjoint 200-question pilot, full verification and budget gate passed before main.",
+      "evaluation": {
+        "kind": "hotpotqa_saved_kaggle",
+        "source_run": "main_gemma4_26b_a4b_udq4km",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      }
+    },
+    "pilot_lfm12b_hotpotqa_kaggle_20261205t123422z": {
+      "kind": "pilot",
+      "status": "valid",
+      "citable": false,
+      "prompt_regime": "default_bos",
+      "meta_rows": 200,
+      "shape": [
+        200,
+        1,
+        2048
+      ],
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "truncated": 0,
+      "labels": {
+        "rows": 200,
+        "labeled": 200,
+        "null": 0,
+        "truncated": 0,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.24
+      },
+      "probe_status": "not_run",
+      "notes": "Saved private Kaggle version /1; disjoint 200-question pilot, full verification and budget gate passed before main.",
+      "evaluation": {
+        "kind": "hotpotqa_saved_kaggle",
+        "source_run": "main_lfm25_1p2b_instruct_q4",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      }
+    },
+    "pilot_lfm12bthinking_hotpotqa_kaggle_20261205t123422z": {
+      "kind": "pilot",
+      "status": "valid",
+      "citable": false,
+      "prompt_regime": "no_template_lfm_reasoning_final",
+      "meta_rows": 200,
+      "shape": [
+        200,
+        1,
+        2048
+      ],
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "truncated": 0,
+      "labels": {
+        "rows": 200,
+        "labeled": 200,
+        "null": 0,
+        "truncated": 0,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.18
+      },
+      "probe_status": "not_run",
+      "notes": "Saved private Kaggle version /1; disjoint 200-question pilot, full verification and budget gate passed before main.",
+      "evaluation": {
+        "kind": "hotpotqa_saved_kaggle",
+        "source_run": "main_lfm25_1p2b_thinking_r32_q4_v2",
+        "label_column": "hotpot_em",
+        "required_splits": [
+          "test"
+        ]
+      }
+    },
+    "pilot_lfm26b_hotpotqa_kaggle_20261205t123423z": {
+      "kind": "pilot",
+      "status": "valid",
+      "citable": false,
+      "prompt_regime": "no_template_lfm_final",
+      "meta_rows": 200,
+      "shape": [
+        200,
+        1,
+        2048
+      ],
+      "binary": {
+        "commit": "785322d17",
+        "build": 12033
+      },
+      "truncated": 3,
+      "labels": {
+        "rows": 200,
+        "labeled": 200,
+        "null": 0,
+        "truncated": 3,
+        "base_rate_filtered_b": null,
+        "label_column": "hotpot_em",
+        "base_rate": 0.41
+      },
+      "probe_status": "not_run",
+      "notes": "Saved private Kaggle version /1; disjoint 200-question pilot, full verification and budget gate passed before main.",
+      "evaluation": {
+        "kind": "hotpotqa_saved_kaggle",
+        "source_run": "main_lfm25_2p6b_q4_final",
         "label_column": "hotpot_em",
         "required_splits": [
           "test"

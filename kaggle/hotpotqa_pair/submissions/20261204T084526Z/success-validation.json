@@ -1,0 +1,20 @@
+{
+  "ref": "odinodinodin/hotpotqa-gptoss20b-20261204t084526z/1",
+  "experiment_success_confirmed": true,
+  "manifest_files_verified": 46,
+  "pilot_rows": 200,
+  "pilot_em_correct": 98,
+  "pilot_elapsed_s": 844.767518853,
+  "main_rows": 500,
+  "main_em_correct": 227,
+  "main_elapsed_s": 2125.2148664859997,
+  "truncated": 0,
+  "eligible_heldout": 199,
+  "state_shapes": [[200, 1, 2880], [500, 1, 2880]],
+  "both_gates_passed": true,
+  "verify_fails": 0,
+  "source_and_harmony_and_labels_validated": true,
+  "jev_called": false,
+  "probe_fitted": false,
+  "analysis_deferred_by_user": true
+}

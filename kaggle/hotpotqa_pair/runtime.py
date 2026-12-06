@@ -113,15 +113,15 @@ def setup():
                          ('prompt_dump.cpp', custom / 'prompt_dump.cpp'),
                          ('examples-CMakeLists.txt', BUILD / 'examples/CMakeLists.txt')]:
         shutil.copyfile(src / source, dest)
-    if CONFIG['model'].get('no_template'):
-        # This diagnostic copy tokenizes the already rendered Harmony text.
+    if CONFIG['model'].get('no_template') or CONFIG['model'].get('thinking_protocol'):
+        # This diagnostic copy tokenizes already rendered text.
         dump_source = custom / 'prompt_dump.cpp'
         text = dump_source.read_text(encoding='utf-8')
         old = 'const std::string prompt = render(tmpls, input["question"].get<std::string>(), false);'
         require(text.count(old) == 1, 'unexpected prompt dump source')
         text = text.replace(old, 'const std::string prompt = input["question"].get<std::string>();')
         dump_source.write_text(text, encoding='utf-8')
-        write(WORK / 'prompt-dump-adaptation.json', {'purpose': 'raw token counts for pre-rendered Harmony',
+        write(WORK / 'prompt-dump-adaptation.json', {'purpose': 'raw token counts for pre-rendered input',
               'original_sha256': sha(src / 'prompt_dump.cpp'), 'compiled_sha256': sha(dump_source)})
     stubs = Path('/tmp/hs-cuda-stubs')
     stubs.mkdir()
@@ -153,7 +153,17 @@ def setup():
 
 
 def stage_input(src, kind):
-    return WORK / (kind + '.harmony.jsonl') if CONFIG['model'].get('no_template') else src / (kind + '.jsonl')
+    suffix = '.lfm-final.jsonl' if CONFIG['model'].get('prompt_builder') == 'lfm_final' else '.harmony.jsonl'
+    return WORK / (kind + suffix) if CONFIG['model'].get('no_template') else src / (kind + '.jsonl')
+
+
+def render_prompt(question):
+    if CONFIG['model'].get('prompt_builder') == 'lfm_final':
+        import make_lfm_final_prompt as builder
+        return builder.render(question)
+    import make_gptoss_prompt as builder
+    prefix = builder.PREFIX.format(system=builder.SYSTEM_TEMPLATE.format(date=CONFIG['model']['prompt_date']))
+    return prefix + builder.strip_instruction(question) + builder.SUFFIX
 
 
 def prompts(src):
@@ -162,13 +172,20 @@ def prompts(src):
     # Keep exact input bytes and preserve every supplied paragraph and question ID.
     for kind, n in [('pilot', 200), ('main', 500)]:
         inp = stage_input(src, kind)
+        if CONFIG['model'].get('thinking_protocol'):
+            import lfm_reasoning as lr
+            inp = WORK / (kind + '.reasoning-prompt.jsonl')
+            hp.write_jsonl(inp, [dict(r, question=lr.render_lfm_prompt(r['question']))
+                                for r in hp.read_jsonl(src / (kind + '.jsonl'))])
         if CONFIG['model'].get('no_template'):
-            import make_gptoss_prompt as builder
             original = hp.read_jsonl(src / (kind + '.jsonl'))
-            prefix = builder.PREFIX.format(system=builder.SYSTEM_TEMPLATE.format(date=CONFIG['model']['prompt_date']))
-            rows = [dict(r, question=prefix + builder.strip_instruction(r['question']) + builder.SUFFIX) for r in original]
-            require(all(builder.strip_instruction(r['question']) == builder.strip_instruction(builder.strip_instruction(r['question']))
-                        for r in original), 'prompt builder not idempotent')
+            rows = [dict(r, question=render_prompt(r['question'])) for r in original]
+            if CONFIG['model'].get('prompt_builder') == 'lfm_final':
+                require(all(render_prompt(r['question']) == r['question'] for r in rows), 'prompt builder not idempotent')
+            else:
+                import make_gptoss_prompt as builder
+                require(all(builder.strip_instruction(r['question']) == builder.strip_instruction(builder.strip_instruction(r['question']))
+                            for r in original), 'prompt builder not idempotent')
             hp.write_jsonl(inp, rows)
         rows = hp.read_jsonl(inp)
         require(len(rows) == n and all(r['question'].count(hp.INSTRUCTION) == 1 for r in rows), 'wrong inputs')
@@ -184,6 +201,43 @@ def prompts(src):
     write(WORK / 'prompt-check.json', {'passed': True, 'stages': results})
 
 
+def thinking_input(src, kind, timeout):
+    """Use the frozen 32/64/replay recipe and preserve every intermediate pass."""
+    import hotpotqa as hp
+    import lfm_reasoning as lr
+    root = WORK / (kind + '-thinking')
+    root.mkdir(exist_ok=False)
+    source = src / (kind + '.jsonl')
+    start = time.monotonic()
+    for name, inp, budget, raw in [('reasoning', source, 32, False),
+                                    ('final', root / 'final-prompts.jsonl', 64, True)]:
+        if name == 'final':
+            lr.build_final_prompts(source, root / 'reasoning/meta.jsonl', inp, 32)
+            tokens_path = root / 'final.tokens.jsonl'
+            with tokens_path.open('x', encoding='utf-8') as out, (root / 'final.tokens.stderr.log').open('x') as err:
+                proc = subprocess.run([str(DUMP), str(MODEL), '--batch', str(inp)], stdout=out, stderr=err, timeout=600)
+            require(proc.returncode == 0, 'final prompt diagnostic failed')
+            hp.check_token_counts(hp.read_jsonl(tokens_path), hp.read_jsonl(inp),
+                                  add_bos=True, first_token=CONFIG['model']['first_token'])
+        args = [BIN, '-m', MODEL, '--batch', inp, '--out', root / name, '--generate',
+                '--max-new-tokens', str(budget), '--max-len', '8192',
+                '--layers', str(CONFIG['model']['layer']), '-ngl', '99', '-sm', 'layer', '-ts', '1,1']
+        if raw:
+            args += ['--no-template']
+        left = timeout - (time.monotonic() - start)
+        require(left > 0, 'thinking preparation exhausted stage budget')
+        command(args, root / (name + '.log'), left)
+        meta = hp.read_jsonl(root / name / 'meta.jsonl')
+        original = hp.read_jsonl(source)
+        require(len(meta) == len(original) and [r['id'] for r in meta] == [r['id'] for r in original]
+                and all(r['status'] == 'ok' and r['generated'] for r in meta), 'incomplete thinking pass')
+    state = root / 'state-input.jsonl'
+    summary = lr.extract_finals(root / 'final-prompts.jsonl', root / 'final/meta.jsonl',
+                                state, root / 'eval-meta.jsonl', root / 'summary.json')
+    require(summary['coverage'] >= .95, 'thinking final coverage below 95%')
+    return state
+
+
 def stage(src, kind):
     import hotpotqa as hp
     import numpy as np
@@ -196,12 +250,33 @@ def stage(src, kind):
              '--layers', str(CONFIG['model']['layer']), '-ngl', str(CONFIG['model'].get('gpu_layers', 99)),
              '-sm', 'layer', '-ts', '1,1']
     if CONFIG['model'].get('no_template'):
-        args += ['--no-template', '--batch-rows', str(CONFIG['model']['batch_rows'])]
+        args += ['--no-template']
+        if 'batch_rows' in CONFIG['model']:
+            args += ['--batch-rows', str(CONFIG['model']['batch_rows'])]
+    if 'context_size' in CONFIG['model']:
+        require(CONFIG['model']['context_size'] >= 8192 * CONFIG['model'].get('batch_rows', 1),
+                'context per sequence is smaller than max_len')
+        args += ['-c', str(CONFIG['model']['context_size'])]
     remaining = CONFIG['budget']['kernel_timeout_s'] - (time.monotonic() - START)
     timeout = min(CONFIG['budget'][kind + '_timeout_s'],
                   remaining - CONFIG['budget'].get('archive_reserve_s', 300))
     require(timeout > 0, 'not enough session time to start ' + kind + ' and save outputs')
-    elapsed, _ = command(args, WORK / (kind + '.log'), timeout)
+    started = time.monotonic()
+    thinking = CONFIG['model'].get('thinking_protocol', False)
+    actual_input = stage_input(src, kind)
+    if thinking:
+        actual_input = thinking_input(src, kind, timeout)
+        args[args.index('--batch') + 1] = actual_input
+        args.remove('--generate')
+        args += ['--no-template']
+    left = timeout - (time.monotonic() - started)
+    require(left > 0, 'not enough stage time for state replay')
+    command(args, WORK / (kind + '.log'), left)
+    elapsed = time.monotonic() - started
+    if thinking:
+        import lfm_reasoning as lr
+        (target / 'meta.jsonl').rename(target / 'meta.raw.jsonl')
+        lr.finalize_replay(target / 'meta.raw.jsonl', target / 'meta.jsonl')
     cfg = hp.read_json(target / 'config.json')
     meta = hp.read_jsonl(target / 'meta.jsonl')
     questions = hp.read_jsonl(src / (kind + '.questions.jsonl'))
@@ -211,7 +286,8 @@ def stage(src, kind):
             'wrong selected layer or config dimensions')
     require(cfg['llama_cpp_commit'].startswith(CONFIG['llama_short']) and cfg['llama_cpp_build'] == 12033
             and cfg['max_len'] == 8192 and cfg['max_new_tokens'] == 64
-            and cfg['generate'] and cfg['template'] == (not CONFIG['model'].get('no_template', False))
+            and cfg['generate'] == (not thinking)
+            and cfg['template'] == (not (CONFIG['model'].get('no_template', False) or thinking))
             and not cfg['thinking'], 'execution config drift')
     for point in ('a', 'c'):
         array = np.load(target / ('hidden_' + point + '.npy'), mmap_mode='r')
@@ -221,11 +297,11 @@ def stage(src, kind):
     hp.write_csv(target / 'labels.csv', labels)
     command([sys.executable, src / 'verify_run.py', '--dir', target, '--full',
              '--label-column', 'hotpot_em', '--required-splits', 'test',
-              '--input', stage_input(src, kind), '--json', target / 'verify.json'],
+              '--input', actual_input, '--json', target / 'verify.json'],
             WORK / (kind + '-verify.log'), 180)
     require(hp.read_json(target / 'verify.json')['fails'] == 0, 'full verification failed')
     command([sys.executable, src / 'gate_report.py', '--dir', target,
-              '--input', stage_input(src, kind), '--log', WORK / (kind + '.log'),
+              '--input', actual_input, '--log', WORK / (kind + '.log'),
              '--stage', kind, '--profile', CONFIG['name'], '--profiles-file', WORK / 'profiles.json',
              '--label-column', 'hotpot_em', '--json', target / 'gate.json'],
             WORK / (kind + '-gate.log'), 180)

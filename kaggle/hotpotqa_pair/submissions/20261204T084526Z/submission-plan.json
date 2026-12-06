@@ -1,0 +1,135 @@
+{
+  "stamp": "20261204T084526Z",
+  "dataset": "odinodinodin/hs-hotpot-pair-20261204t084526z",
+  "dataset_folder": "D:\\VScode_pr\\confidenceResearch\\kaggle\\hotpotqa_pair\\_build\\20261204T084526Z\\dataset",
+  "kernels": [
+    {
+      "name": "gptoss20b",
+      "kernel": "odinodinodin/hotpotqa-gptoss20b-20261204t084526z",
+      "folder": "D:\\VScode_pr\\confidenceResearch\\kaggle\\hotpotqa_pair\\_build\\20261204T084526Z\\gptoss20b",
+      "config": {
+        "name": "gptoss20b",
+        "tag": "gptoss20b_hotpotqa_kaggle_20261204t084526z",
+        "model": {
+          "repo": "lmstudio-community/gpt-oss-20b-GGUF",
+          "file": "gpt-oss-20b-MXFP4.gguf",
+          "revision": "21f8a86825e36be34d24601e6d5ab45e2d366f4b",
+          "sha256": "65d06d31a3977d553cb3af137b5c26b5f1e9297a6aaa29ae7caa98788cde53ab",
+          "bytes": 12109565632,
+          "source_run": "main_gptoss20b_v2",
+          "layer": 16,
+          "width": 2880,
+          "n_layers": 24,
+          "add_bos": false,
+          "first_token": 200006,
+          "gpu_layers": 11,
+          "session_hours": 2.5,
+          "no_template": true,
+          "batch_rows": 8,
+          "context_size": 65536,
+          "prompt_date": "2026-10-21",
+          "model_provenance": "Размер и SHA-256 совпали с локальным GGUF исходного прогона; среда llama.cpp отличается."
+        },
+        "llama_commit": "785322d17f2d51e5185cf996a1f4e46d87640841",
+        "llama_short": "785322d17",
+        "llama_build": 12033,
+        "manifest": {
+          "schema_version": 1,
+          "files": {
+            "hidden-states.cpp": {
+              "bytes": 70675,
+              "sha256": "035929fdd98ec8fcf9075529ac89691807a404c073a4010d50e3bf67b0a4103f"
+            },
+            "hidden-states-CMakeLists.txt": {
+              "bytes": 724,
+              "sha256": "9494e66b6346f383e3e56643e8718cc50e4dd816767c9c9c2a4c9190884f1e8b"
+            },
+            "prompt_dump.cpp": {
+              "bytes": 6268,
+              "sha256": "d02f439373b3bd82d74b896c9308d74c2d68aec419ec20a1f39c2ae1256c0e39"
+            },
+            "examples-CMakeLists.txt": {
+              "bytes": 1086,
+              "sha256": "d5fc71bf0fb6cec550f9d84f4708203be54ec840aea56c50855f5821f5d0e8d1"
+            },
+            "anchor-protocol.json": {
+              "bytes": 37067,
+              "sha256": "f0f1f88cfc277247d97c37f2acf8ec8c0728a7b85a9121e8c9fcbf5d830d0657"
+            },
+            "split-reference.json": {
+              "bytes": 44773,
+              "sha256": "f7a7e1baf11caaccd4c34f12b0842720580dd53d16633372e7d5f6adfda6a948"
+            },
+            "series-protocol.json": {
+              "bytes": 65602,
+              "sha256": "f22232207f4ad3624d5c9526395763f922111c53a9a1f5990ca18be1cdc2996b"
+            },
+            "pilot.jsonl": {
+              "bytes": 1265509,
+              "sha256": "fca3b9290ea3a8811fe6c129c680b9fb754afd604a16de38828f7a22dfa2edcb"
+            },
+            "pilot.questions.jsonl": {
+              "bytes": 36744,
+              "sha256": "2d330103191039f328923e8f8a48eb3b598d0703433923c3a1f950f8348fd82f"
+            },
+            "main.jsonl": {
+              "bytes": 3028553,
+              "sha256": "b0c129dfbc42983189b1f9bf8112142bc32fc2f9757e1914ef2e5a41fd639af5"
+            },
+            "main.questions.jsonl": {
+              "bytes": 91617,
+              "sha256": "0d8c8928b34e6d31fdd2c92344e198e4d127dbba3e993d401a6a25e69ffac5aa"
+            },
+            "hotpotqa.py": {
+              "bytes": 31340,
+              "sha256": "c059eae1a2cb3ca322fed5fdaf7d8730c07a9b6d6aab9d33ee72fa9eb42b70a4"
+            },
+            "apply_probe_model.py": {
+              "bytes": 5551,
+              "sha256": "15e7d7ab8169242da11b58f80579e0c7e90a7444ef0a589e97873f178f7421ed"
+            },
+            "baseline.py": {
+              "bytes": 11071,
+              "sha256": "24d6039c2ea558ab229e54e880bd43cefc244edb7ee403613562a71e6776c74f"
+            },
+            "preflight.py": {
+              "bytes": 7180,
+              "sha256": "5f328be4c8a9ced4129eca92130e4f15a3383a6081054d43f12571d64eb07a31"
+            },
+            "verify_run.py": {
+              "bytes": 16105,
+              "sha256": "a87edb9822b99d629ca76456cbbb3b8de648bd0b225557899bd9488e476a606c"
+            },
+            "gate_report.py": {
+              "bytes": 19822,
+              "sha256": "982447d43eca918b3c3ca7abdd6bb6493337767a8c5af435b6353a4035b0c90d"
+            },
+            "make_gptoss_prompt.py": {
+              "bytes": 2880,
+              "sha256": "0576d1c2e622a7dedccb9c5c1b74a9780b2b266676a42e9788e60c5027b3df45"
+            },
+            "gptoss20b-source-config.json": {
+              "bytes": 1010,
+              "sha256": "a1ba9728c9406211d7128338041464f6e20bb4f42c2273747eb24fea41459008"
+            },
+            "gptoss20b-source-probe.npz": {
+              "bytes": 72156,
+              "sha256": "5a3d3319e97809be294c599d74f06d43a94716447dda91c2228e862763236842"
+            }
+          }
+        },
+        "authorization": "Пользователь разрешил параллельные пилоты и условные основные прогоны HotpotQA; без Jev.",
+        "budget": {
+          "quota_before_hours": 23.05,
+          "max_main_hours": null,
+          "pilot_timeout_s": 3000,
+          "main_timeout_s": 9000,
+          "kernel_timeout_s": 9000,
+          "two_kernels_worst_case_gpu_hours": 5.0,
+          "reserved_existing_gpu_hours": 4.0,
+          "archive_reserve_s": 300
+        }
+      }
+    }
+  ]
+}

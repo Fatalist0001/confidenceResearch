@@ -402,12 +402,17 @@ def check_registry(rep, runs_doc):
             paired = read_json(os.path.join(paired_dir, "paired_scores.json"))
             judge_dir = os.path.join(OUT, "jev_hotpot_kaggle_v1", report["generator"])
             judge = read_json(os.path.join(judge_dir, "result.json"))
+            # Ineligible answers leave the fixed test cohort without replacement,
+            # so the paired comparison covers the declared eligible subset only.
+            excluded = set(read_json(os.path.join(holdout_dir, "result.json")).get("excluded_test_ids") or [])
+            expected_test = [q for q in protocol["readout_split"]["test_ids"] if q not in excluded]
             rep.add(f"{name}: paired Kaggle comparison and judge archive intact",
                     sha256(os.path.join(paired_dir, "protocol.json")) == report["protocol_sha256"] and
                     sha256(os.path.join(paired_dir, "paired_scores.json")) == report["paired_scores_sha256"] and
                     sha256(os.path.join(judge_dir, "jev_scores.jsonl")) == report["raw_sha256"] == judge["raw_sha256"] and
                     sha256(os.path.join(judge_dir, "protocol.json")) == judge["protocol_sha256"] and
-                    [r["id"] for r in paired] == protocol["readout_split"]["test_ids"] and
+                    excluded <= set(protocol["readout_split"]["test_ids"]) and
+                    [r["id"] for r in paired] == expected_test and
                     report["jev"] == judge["jev"])
 
         if entry.get("holdout_readout"):

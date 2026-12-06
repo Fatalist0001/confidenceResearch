@@ -13,6 +13,40 @@ sys.path.insert(0, str(ROOT / 'pipeline'))
 
 
 class KaggleHotpotPairTests(unittest.TestCase):
+    def test_thinking_preparation_preserves_reasoning_final_and_extracted_replay(self):
+        import hotpotqa as hp
+        with tempfile.TemporaryDirectory() as d:
+            g = self.runtime(d)
+            g['CONFIG']['model'].update(layer=9, first_token=1, thinking_protocol=True)
+            src = Path(d) / 'input'
+            hp.write_jsonl(src / 'pilot.jsonl', [{'id': 'q1', 'question': 'Evidence. ' + hp.INSTRUCTION}])
+            calls = []
+            def command(args, log, timeout):
+                calls.append(args)
+                dest = Path(args[args.index('--out') + 1]);dest.mkdir()
+                answer = '<think>\nA little reasoning' if dest.name == 'reasoning' else 'Correct answer\nExtra text'
+                hp.write_jsonl(dest / 'meta.jsonl', [{'id': 'q1', 'row': 0, 'status': 'ok', 'generated': True,
+                    'answer': answer, 'truncated': True, 'pos_a': 20, 'pos_c': 52,
+                    'logprobs': [-.5], 'entropies': [.8]}])
+            def diagnostic(args, **kwargs):
+                rows = hp.read_jsonl(args[-1])
+                for i, row in enumerate(rows):
+                    kwargs['stdout'].write(json.dumps(dict(row=i, id=row['id'], add_bos=True,
+                        bos_id=1, first_token=1, n_prompt=100, rendered_prompt=row['question'])) + '\n')
+                return Mock(returncode=0)
+            g['command'] = command
+            with patch.object(g['subprocess'], 'run', side_effect=diagnostic):
+                state = g['thinking_input'](src, 'pilot', 1000)
+            rows = hp.read_jsonl(state)
+            self.assertEqual(rows[0]['answer'], 'Correct answer')
+            self.assertTrue(rows[0]['question'].endswith('</think>\nFinal answer:'))
+            self.assertIn('Evidence.', rows[0]['question'])
+            self.assertEqual([a[a.index('--max-new-tokens') + 1] for a in calls], ['32', '64'])
+            self.assertNotIn('--no-template', calls[0])
+            self.assertIn('--no-template', calls[1])
+            self.assertEqual(rows[0]['final_logprobs'], [-.5])
+            self.assertEqual(rows[0]['final_entropies'], [.8])
+
     def runtime(self, directory):
         config = {'tag': 'unit-test', 'name': 'unit', 'model': {'file': 'unused.gguf'},
                   'budget': {'max_main_hours': 2., 'kernel_timeout_s': 14400,
@@ -118,7 +152,7 @@ class KaggleHotpotPairTests(unittest.TestCase):
     def test_harmony_uses_raw_input_and_required_generation_flags(self):
         with tempfile.TemporaryDirectory() as d:
             g = self.runtime(d)
-            g['CONFIG']['model'].update(layer=16, gpu_layers=11, no_template=True, batch_rows=8)
+            g['CONFIG']['model'].update(layer=16, gpu_layers=11, no_template=True, batch_rows=8, context_size=65536)
             g['CONFIG']['budget'].update(pilot_timeout_s=3000, kernel_timeout_s=9000)
             g['command'] = Mock(side_effect=RuntimeError('captured command'))
             with self.assertRaisesRegex(RuntimeError, 'captured command'):
@@ -128,6 +162,16 @@ class KaggleHotpotPairTests(unittest.TestCase):
             self.assertIn('--no-template', args)
             self.assertEqual(args[args.index('--batch-rows') + 1], '8')
             self.assertEqual(args[args.index('-ngl') + 1], '11')
+            self.assertEqual(args[args.index('-c') + 1], '65536')
+
+    def test_multirow_context_too_small_fails_before_generation(self):
+        with tempfile.TemporaryDirectory() as d:
+            g = self.runtime(d)
+            g['CONFIG']['model'].update(layer=16, batch_rows=8, context_size=8192)
+            g['command'] = Mock()
+            with self.assertRaisesRegex(RuntimeError, 'context per sequence'):
+                g['stage'](Path(d) / 'input', 'pilot')
+            g['command'].assert_not_called()
 
     def test_archive_contains_arrays_and_hashes_but_no_recursive_zip(self):
         with tempfile.TemporaryDirectory() as d:
@@ -143,3 +187,25 @@ class KaggleHotpotPairTests(unittest.TestCase):
                 self.assertEqual(z.read('hidden_c.npy'), b'test-states')
                 self.assertNotIn('old.zip', z.namelist())
                 self.assertIn('output-manifest-test.json', z.namelist())
+
+    def test_lfm_final_preserves_context_and_uses_raw_prompt_without_batch_override(self):
+        import make_lfm_final_prompt as builder
+        with tempfile.TemporaryDirectory() as d:
+            g = self.runtime(d)
+            g['CONFIG']['model'].update(layer=17, gpu_layers=99, no_template=True, prompt_builder='lfm_final')
+            question = 'Paragraph [1]: content.\nQuestion: who?\nAnswer with just the answer, no explanation.'
+            rendered = g['render_prompt'](question)
+            self.assertEqual(rendered, builder.PREFIX + question + builder.SUFFIX)
+            self.assertEqual(g['render_prompt'](rendered), rendered)
+            self.assertEqual(rendered.count(question), 1)
+            self.assertTrue(rendered.endswith('<think></think>\nFinal answer:'))
+            g['CONFIG']['budget'].update(pilot_timeout_s=2400, kernel_timeout_s=7200)
+            g['command'] = Mock(side_effect=RuntimeError('captured command'))
+            with self.assertRaisesRegex(RuntimeError, 'captured command'):
+                g['stage'](Path(d) / 'input', 'pilot')
+            args = g['command'].call_args.args[0]
+            self.assertEqual(args[args.index('--batch') + 1], Path(d) / 'pilot.lfm-final.jsonl')
+            self.assertIn('--no-template', args)
+            self.assertNotIn('--batch-rows', args)
+            self.assertNotIn('-b', args)
+            self.assertNotIn('-ub', args)

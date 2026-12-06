@@ -1,0 +1,57 @@
+{
+  "generator": "gemma26b",
+  "n": 199,
+  "em_correct": 132,
+  "adapted": {
+    "accepted": 100,
+    "wrong": 18,
+    "risk": 0.18,
+    "auroc": 0.7472862957937585
+  },
+  "frozen": {
+    "accepted": 100,
+    "wrong": 29,
+    "risk": 0.29,
+    "auroc": 0.6053821800090456
+  },
+  "logprob": {
+    "accepted": 100,
+    "wrong": 22,
+    "risk": 0.22,
+    "auroc": 0.6465400271370421
+  },
+  "negative_entropy": {
+    "accepted": 100,
+    "wrong": 22,
+    "risk": 0.22,
+    "auroc": 0.6492537313432836
+  },
+  "jev": {
+    "accepted": 100,
+    "wrong": 29,
+    "risk": 0.29,
+    "auroc": 0.5871212121212122
+  },
+  "paired": {
+    "risk_jev_minus_adapted": 0.10999999999999999,
+    "risk_delta_ci95": [
+      0.03,
+      0.21000000000000002
+    ],
+    "auroc_adapted_minus_jev": 0.16016508367254634,
+    "auroc_delta_ci95": [
+      0.055933563979940204,
+      0.2698927553410662
+    ]
+  },
+  "requested_model": "jev-1.13-free",
+  "reported_models": [
+    "jev-1.13-free"
+  ],
+  "reused": 180,
+  "new_successful_requests": 19,
+  "new_input_tokens": 39028,
+  "raw_sha256": "14d9a11d8369a0e814d6567f2295ba1b9e8f06287f7822e69fa7b871c4ac486e",
+  "protocol_sha256": "eaef8361876e1e37f9348a37d777604b578870cbb8a8298cb3f28473ad2190d0",
+  "paired_scores_sha256": "27f77104371ee3a793512d7eba11b0d090be6ef12b2872de27b6be38b263ab60"
+}

@@ -1,0 +1,20 @@
+{
+  "generator": "lfm12b",
+  "n": 199,
+  "em_correct": 43,
+  "jev": {
+    "accepted": 100,
+    "wrong": 61,
+    "risk": 0.61,
+    "auroc": 0.8287119856887298
+  },
+  "requested_model": "jev-1.13-free",
+  "reported_models": [
+    "jev-1.13-free"
+  ],
+  "new_successful_requests": 107,
+  "reused": 92,
+  "new_input_tokens": 213898,
+  "raw_sha256": "58e84370e9c09fe69fff095c782486114ef1f4a537cae3b6bba1acdf1f9064cb",
+  "protocol_sha256": "da0ebd202e931647ff9b2953c38794dc4aa4c8708052c1c44d05a885f0283d5c"
+}

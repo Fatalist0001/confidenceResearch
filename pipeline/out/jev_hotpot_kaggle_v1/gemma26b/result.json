@@ -1,0 +1,20 @@
+{
+  "generator": "gemma26b",
+  "n": 199,
+  "em_correct": 132,
+  "jev": {
+    "accepted": 100,
+    "wrong": 29,
+    "risk": 0.29,
+    "auroc": 0.5871212121212122
+  },
+  "requested_model": "jev-1.13-free",
+  "reported_models": [
+    "jev-1.13-free"
+  ],
+  "new_successful_requests": 19,
+  "reused": 180,
+  "new_input_tokens": 39028,
+  "raw_sha256": "14d9a11d8369a0e814d6567f2295ba1b9e8f06287f7822e69fa7b871c4ac486e",
+  "protocol_sha256": "fb6bec71e2ce6c420b5c6afcfa7767f61da6908f5cef30f99960ed16b5c804d8"
+}

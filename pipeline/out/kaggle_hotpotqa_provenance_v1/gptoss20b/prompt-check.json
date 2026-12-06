@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "stages": {
+    "pilot": {
+      "rows": 200,
+      "min": 279,
+      "max": 3321,
+      "median": 1460.0,
+      "answer_budget": 64,
+      "first_token": 200006,
+      "add_bos": false,
+      "first_rendered_sha256": "f00ad4db9a99d7d474b6c6d24984e0053abfc80c1fab17b11f2eb3ad152d0bce"
+    },
+    "main": {
+      "rows": 500,
+      "min": 188,
+      "max": 2692,
+      "median": 1392.0,
+      "answer_budget": 64,
+      "first_token": 200006,
+      "add_bos": false,
+      "first_rendered_sha256": "2da26121df3048b11b119dfdf67a8f65982d6dbe46a42185b0710c636637659e"
+    }
+  }
+}

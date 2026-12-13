@@ -18,6 +18,9 @@
 # Локальная исследовательская заметка для ВКР (не коммитим)
 /docs/DECISION-MODELS-LOCAL.md
 
+# Локальное задание серверному агенту (не коммитим)
+/docs/DECISION-MODELS-HOTPOTQA-AGENT-TASK.md
+
 # Python-пайплайн: артефакты окружения; под out/ — только тяжёлые бинарники и логи
 /pipeline/.venv/
 /pipeline/__pycache__/

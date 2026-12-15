@@ -24,6 +24,7 @@
 | `docs/HOTPOTQA-KAGGLE-JEV.md` | сохранённые Qwen 9B/Nemotron с Kaggle: импорт, адаптированная/замороженная проба, парное сравнение с Jev |
 | `docs/HOTPOTQA-SOURCE-AUDIT.md` | побайтовая проверка источника и коротких контекстов HotpotQA |
 | `docs/ANSWER-TOKEN-BASELINES.md` | exploratory score уверенности по всем токенам TriviaQA-ответа |
+| `docs/DECISION-MODELS-HOTPOTQA.md` | четыре открытые decision-модели на HotpotQA: протокол, итоги, сверка |
 | `docs/history/AGENTS-full-2026-11-02.md` | старый подробный `AGENTS.md` (история) |
 
 ---

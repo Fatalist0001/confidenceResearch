@@ -1,0 +1,437 @@
+{
+  "results": {
+    "d1": {},
+    "td08": {},
+    "td4": {},
+    "clef": {}
+  },
+  "controls": {
+    "gemma12b": {
+      "adapted": {
+        "accepted": 100,
+        "wrong": 20,
+        "risk": 0.2,
+        "auroc": 0.7294210764360018
+      },
+      "frozen": {
+        "accepted": 100,
+        "wrong": 28,
+        "risk": 0.28,
+        "auroc": 0.5773405698778833
+      },
+      "logprob": {
+        "accepted": 100,
+        "wrong": 19,
+        "risk": 0.19,
+        "auroc": 0.666214382632293
+      },
+      "negative_entropy": {
+        "accepted": 100,
+        "wrong": 19,
+        "risk": 0.19,
+        "auroc": 0.6659882406151063
+      },
+      "jev": {
+        "accepted": 100,
+        "wrong": 28,
+        "risk": 0.28,
+        "auroc": 0.5683514246947082
+      }
+    },
+    "gemma26b": {
+      "adapted": {
+        "accepted": 100,
+        "wrong": 18,
+        "risk": 0.18,
+        "auroc": 0.7472862957937585
+      },
+      "frozen": {
+        "accepted": 100,
+        "wrong": 29,
+        "risk": 0.29,
+        "auroc": 0.6053821800090456
+      },
+      "logprob": {
+        "accepted": 100,
+        "wrong": 22,
+        "risk": 0.22,
+        "auroc": 0.6465400271370421
+      },
+      "negative_entropy": {
+        "accepted": 100,
+        "wrong": 22,
+        "risk": 0.22,
+        "auroc": 0.6492537313432836
+      },
+      "jev": {
+        "accepted": 100,
+        "wrong": 29,
+        "risk": 0.29,
+        "auroc": 0.5871212121212122
+      }
+    },
+    "gemmae2b": {
+      "adapted": {
+        "accepted": 100,
+        "wrong": 38,
+        "risk": 0.38,
+        "auroc": 0.719611848825332
+      },
+      "frozen": {
+        "accepted": 100,
+        "wrong": 55,
+        "risk": 0.55,
+        "auroc": 0.5267620020429009
+      },
+      "jev": {
+        "accepted": 100,
+        "wrong": 37,
+        "risk": 0.37,
+        "auroc": 0.7127170582226762
+      },
+      "logprob": {
+        "accepted": 100,
+        "wrong": 44,
+        "risk": 0.44,
+        "auroc": 0.6091930541368744
+      },
+      "negative_entropy": {
+        "accepted": 100,
+        "wrong": 44,
+        "risk": 0.44,
+        "auroc": 0.6131767109295199
+      }
+    },
+    "gemmae4b": {
+      "adapted": {
+        "accepted": 100,
+        "wrong": 31,
+        "risk": 0.31,
+        "auroc": 0.7117227319062182
+      },
+      "frozen": {
+        "accepted": 100,
+        "wrong": 37,
+        "risk": 0.37,
+        "auroc": 0.5885830784913354
+      },
+      "jev": {
+        "accepted": 100,
+        "wrong": 35,
+        "risk": 0.35,
+        "auroc": 0.6398063200815495
+      },
+      "logprob": {
+        "accepted": 100,
+        "wrong": 37,
+        "risk": 0.37,
+        "auroc": 0.626401630988787
+      },
+      "negative_entropy": {
+        "accepted": 100,
+        "wrong": 36,
+        "risk": 0.36,
+        "auroc": 0.6290519877675841
+      }
+    },
+    "gptoss20b": {
+      "adapted": {
+        "accepted": 100,
+        "wrong": 28,
+        "risk": 0.28,
+        "auroc": 0.8304040404040404
+      },
+      "frozen": {
+        "accepted": 100,
+        "wrong": 42,
+        "risk": 0.42,
+        "auroc": 0.6607070707070707
+      },
+      "logprob": {
+        "accepted": 100,
+        "wrong": 37,
+        "risk": 0.37,
+        "auroc": 0.6487878787878788
+      },
+      "negative_entropy": {
+        "accepted": 100,
+        "wrong": 36,
+        "risk": 0.36,
+        "auroc": 0.6526262626262627
+      },
+      "jev": {
+        "accepted": 100,
+        "wrong": 38,
+        "risk": 0.38,
+        "auroc": 0.6713636363636364
+      }
+    },
+    "lfm12b": {
+      "adapted": {
+        "accepted": 100,
+        "wrong": 64,
+        "risk": 0.64,
+        "auroc": 0.8085867620751341
+      },
+      "frozen": {
+        "accepted": 100,
+        "wrong": 72,
+        "risk": 0.72,
+        "auroc": 0.6471377459749553
+      },
+      "logprob": {
+        "accepted": 100,
+        "wrong": 74,
+        "risk": 0.74,
+        "auroc": 0.5597793679189028
+      },
+      "negative_entropy": {
+        "accepted": 100,
+        "wrong": 69,
+        "risk": 0.69,
+        "auroc": 0.6095706618962433
+      },
+      "jev": {
+        "accepted": 100,
+        "wrong": 61,
+        "risk": 0.61,
+        "auroc": 0.8287119856887298
+      }
+    },
+    "lfm12bthinking": {
+      "adapted": {
+        "accepted": 97,
+        "wrong": 65,
+        "risk": 0.6701030927835051,
+        "auroc": 0.8515139751552795
+      },
+      "frozen": {
+        "accepted": 97,
+        "wrong": 77,
+        "risk": 0.7938144329896907,
+        "auroc": 0.5661878881987578
+      },
+      "logprob": {
+        "accepted": 97,
+        "wrong": 80,
+        "risk": 0.8247422680412371,
+        "auroc": 0.5945263975155279
+      },
+      "negative_entropy": {
+        "accepted": 97,
+        "wrong": 75,
+        "risk": 0.7731958762886598,
+        "auroc": 0.6527562111801242
+      },
+      "jev": {
+        "accepted": 97,
+        "wrong": 66,
+        "risk": 0.6804123711340206,
+        "auroc": 0.8536490683229814
+      }
+    },
+    "lfm26b": {
+      "adapted": {
+        "accepted": 99,
+        "wrong": 38,
+        "risk": 0.3838383838383838,
+        "auroc": 0.7387396694214876
+      },
+      "frozen": {
+        "accepted": 99,
+        "wrong": 41,
+        "risk": 0.41414141414141414,
+        "auroc": 0.7012396694214876
+      },
+      "logprob": {
+        "accepted": 99,
+        "wrong": 41,
+        "risk": 0.41414141414141414,
+        "auroc": 0.7101239669421487
+      },
+      "negative_entropy": {
+        "accepted": 99,
+        "wrong": 39,
+        "risk": 0.3939393939393939,
+        "auroc": 0.7167355371900826
+      },
+      "jev": {
+        "accepted": 99,
+        "wrong": 35,
+        "risk": 0.35353535353535354,
+        "auroc": 0.7664256198347107
+      }
+    },
+    "nemotron4b": {
+      "adapted": {
+        "accepted": 100,
+        "wrong": 27,
+        "risk": 0.27,
+        "auroc": 0.6461571215669576
+      },
+      "frozen": {
+        "accepted": 100,
+        "wrong": 37,
+        "risk": 0.37,
+        "auroc": 0.5630189482648499
+      },
+      "logprob": {
+        "accepted": 100,
+        "wrong": 28,
+        "risk": 0.28,
+        "auroc": 0.6385991058122206
+      },
+      "negative_entropy": {
+        "accepted": 100,
+        "wrong": 26,
+        "risk": 0.26,
+        "auroc": 0.6601021928890781
+      },
+      "jev": {
+        "accepted": 100,
+        "wrong": 33,
+        "risk": 0.33,
+        "auroc": 0.5663721524377262
+      }
+    },
+    "qwen08": {
+      "frozen": {
+        "accepted": 100,
+        "wrong": 55,
+        "risk": 0.55,
+        "auroc": 0.6765046296296297
+      }
+    },
+    "qwen2b": {
+      "adapted": {
+        "accepted": 100,
+        "wrong": 43,
+        "risk": 0.43,
+        "auroc": 0.6379554655870445
+      },
+      "frozen": {
+        "accepted": 100,
+        "wrong": 44,
+        "risk": 0.44,
+        "auroc": 0.641497975708502
+      },
+      "jev": {
+        "accepted": 100,
+        "wrong": 38,
+        "risk": 0.38,
+        "auroc": 0.7051619433198381
+      },
+      "logprob": {
+        "accepted": 100,
+        "wrong": 40,
+        "risk": 0.4,
+        "auroc": 0.6765182186234818
+      },
+      "negative_entropy": {
+        "accepted": 100,
+        "wrong": 36,
+        "risk": 0.36,
+        "auroc": 0.6842105263157895
+      }
+    },
+    "qwen4b": {
+      "adapted": {
+        "accepted": 100,
+        "wrong": 32,
+        "risk": 0.32,
+        "auroc": 0.6503164556962026
+      },
+      "frozen": {
+        "accepted": 100,
+        "wrong": 33,
+        "risk": 0.33,
+        "auroc": 0.6158227848101265
+      },
+      "jev": {
+        "accepted": 100,
+        "wrong": 30,
+        "risk": 0.3,
+        "auroc": 0.6307489451476793
+      },
+      "logprob": {
+        "accepted": 100,
+        "wrong": 26,
+        "risk": 0.26,
+        "auroc": 0.679324894514768
+      },
+      "negative_entropy": {
+        "accepted": 100,
+        "wrong": 26,
+        "risk": 0.26,
+        "auroc": 0.6912447257383966
+      }
+    },
+    "qwen9b": {
+      "adapted": {
+        "accepted": 100,
+        "wrong": 23,
+        "risk": 0.23,
+        "auroc": 0.6592469545957919
+      },
+      "frozen": {
+        "accepted": 100,
+        "wrong": 30,
+        "risk": 0.3,
+        "auroc": 0.6067552602436324
+      },
+      "logprob": {
+        "accepted": 100,
+        "wrong": 27,
+        "risk": 0.27,
+        "auroc": 0.6403100775193798
+      },
+      "negative_entropy": {
+        "accepted": 100,
+        "wrong": 27,
+        "risk": 0.27,
+        "auroc": 0.6433001107419712
+      },
+      "jev": {
+        "accepted": 100,
+        "wrong": 28,
+        "risk": 0.28,
+        "auroc": 0.5894795127353267
+      }
+    },
+    "yandex8b": {
+      "adapted": {
+        "accepted": 100,
+        "wrong": 33,
+        "risk": 0.33,
+        "auroc": 0.7346938775510204
+      },
+      "frozen": {
+        "accepted": 100,
+        "wrong": 41,
+        "risk": 0.41,
+        "auroc": 0.6246716508385532
+      },
+      "logprob": {
+        "accepted": 100,
+        "wrong": 39,
+        "risk": 0.39,
+        "auroc": 0.5933521923620934
+      },
+      "negative_entropy": {
+        "accepted": 100,
+        "wrong": 39,
+        "risk": 0.39,
+        "auroc": 0.5929480703172358
+      },
+      "jev": {
+        "accepted": 100,
+        "wrong": 40,
+        "risk": 0.4,
+        "auroc": 0.636340674883815
+      }
+    }
+  },
+  "gpu_hours": 0.5149702777777778,
+  "as_of": "2026-12-14T02:59:01.650440+00:00",
+  "estimated_full_stage_hours": {}
+}

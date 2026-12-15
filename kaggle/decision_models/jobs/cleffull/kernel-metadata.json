@@ -1,0 +1,19 @@
+{
+  "id": "odinodinodin/hotpotqa-cleffull-2612131924",
+  "title": "hotpotqa cleffull 2612131924",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "odinodinodin/hs-hotpot-decision-inputs-2612131924"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "odinodinodin/hotpotqa-build4-2612131924"
+  ]
+}

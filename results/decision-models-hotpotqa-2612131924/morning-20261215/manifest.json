@@ -1,0 +1,41 @@
+{
+  "as_of": "2026-12-15T02:58:04.194645+00:00",
+  "repo": "dac99ee12dd46de02799601486e5e49415965fc6",
+  "python": "3.13.14",
+  "numpy": "2.5.5",
+  "kaggle": "2.2.5",
+  "models": {
+    "d1": [
+      "LiquidAI/d1-omni-600M-GGUF",
+      "8eb2d2a1c5404bba8a34a88bd8e159c242197d51",
+      "d1-omni-600M-Q8_0.gguf",
+      407207584,
+      "cd94463f4cac9c700ec6750df8df005bb6846de410e159d1f5e985e1171693d3"
+    ],
+    "td08": [
+      "t-tech/T-Decision-1-0.8B-GGUF",
+      "03bbed48a65b0df9afcba4e767935ca888fa46e3",
+      "T-Decision-1-0.8B-Q4_K_M.gguf",
+      977704832,
+      "728c15b52446c314fa93dd1af28d94ad6aefd163499afaf0749be8d7111f0e49"
+    ],
+    "td4": [
+      "t-tech/T-Decision-1-4B-GGUF",
+      "400edda1f311ee966cce8598ba74c9bba85fae1c",
+      "T-Decision-1-4B-Q4_K_M.gguf",
+      3848749152,
+      "93ddea9aa39fa915928d3165c876739a60d7e9637472502748b9ebb51b6bcc35"
+    ],
+    "clef": [
+      "ggml-org/Clef-GGUF",
+      "415c1d23f2355fb087cfd4cdb2c04ff6422f4970",
+      "Clef-Q4_K_M.gguf",
+      19540136096,
+      "06a819954debafc9664ac6bf3898818185d21d7efe36d0f01009d9958bf6e1fd"
+    ]
+  },
+  "sha256": {
+    "results/decision-models-hotpotqa-2612131924/morning-20261215/SUMMARY.md": "d8d8b3b9cc2476f398cd1dbb6549aa437f63d11d9d3e6ab5104784a91f2db45a",
+    "results/decision-models-hotpotqa-2612131924/morning-20261215/comparison.json": "726d183b72bb0e9808a5b288a2f366345dccba415fc4b14d27ba481138686458"
+  }
+}

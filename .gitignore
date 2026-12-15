@@ -64,6 +64,9 @@
 /pipeline/data/hotpotqa_series_v*/*/*.tokens.jsonl
 /pipeline/data/hotpotqa_series_v*/*/*.tokens.stderr.txt
 
+# Входы decision-моделей собираются локально и не входят в git.
+/work/
+
 .env
 .vscode
 

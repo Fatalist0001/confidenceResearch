@@ -1,0 +1,91 @@
+{
+  "runs": {
+    "d1full": {
+      "model": "d1-omni-600M-Q8_0.gguf",
+      "revision": "8eb2d2a1c5404bba8a34a88bd8e159c242197d51",
+      "commit": "785322d17",
+      "build": 12033,
+      "args": [
+        "bin/llama-server",
+        "-m",
+        "d1-omni-600M-Q8_0.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8080",
+        "-c",
+        "8192",
+        "-b",
+        "8192",
+        "-ub",
+        "8192",
+        "--n-gpu-layers",
+        "99",
+        "--flash-attn",
+        "on",
+        "--no-cache-prompt",
+        "--parallel",
+        "1"
+      ],
+      "n": 2580,
+      "errors": 0,
+      "groups": [
+        "gemma26b",
+        "gemmae2b",
+        "gemmae4b",
+        "gptoss20b",
+        "lfm12b",
+        "lfm12bthinking",
+        "lfm26b",
+        "nemotron4b",
+        "qwen08",
+        "qwen2b",
+        "qwen4b",
+        "qwen9b",
+        "yandex8b"
+      ],
+      "sha256": "cd94463f4cac9c700ec6750df8df005bb6846de410e159d1f5e985e1171693d3",
+      "setup_s": 13.551784268000006,
+      "elapsed_s": 915.3290394340002
+    },
+    "d1pilot": {
+      "model": "d1-omni-600M-Q8_0.gguf",
+      "revision": "8eb2d2a1c5404bba8a34a88bd8e159c242197d51",
+      "commit": "785322d17",
+      "build": 12033,
+      "args": [
+        "bin/llama-server",
+        "-m",
+        "d1-omni-600M-Q8_0.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8080",
+        "-c",
+        "8192",
+        "-b",
+        "8192",
+        "-ub",
+        "8192",
+        "--n-gpu-layers",
+        "99",
+        "--flash-attn",
+        "on",
+        "--no-cache-prompt",
+        "--parallel",
+        "1"
+      ],
+      "n": 199,
+      "errors": 0,
+      "groups": [
+        "gemma12b"
+      ],
+      "sha256": "cd94463f4cac9c700ec6750df8df005bb6846de410e159d1f5e985e1171693d3",
+      "setup_s": 16.55695891899998,
+      "elapsed_s": 86.22020838999998
+    }
+  },
+  "n": 2779,
+  "errors": 0,
+  "elapsed_s": 1001.5492478240001
+}
